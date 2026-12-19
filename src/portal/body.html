@@ -21,14 +21,13 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
  <symbol id="i-tilt" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" transform="rotate(-18 12 12)"/><path d="M3 8.5a10 10 0 0 0 0 7M21 8.5a10 10 0 0 1 0 7"/></symbol>
  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
 </svg>
-<div id="scrollbar" aria-hidden="true"></div><div id="bubbles" aria-hidden="true"></div>
 <header>
  <div class="wrap hb">
-  <a class="brand" href="#" data-go="home" aria-label="Miv Games home"><svg class="bm" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset=".5" stop-color="#ff9a3d"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#bmg)"/><path d="M10 27V14.5l5.2 7 4.8-7 4.8 7 5.2-7V27" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bw">MIV<b>GAMES</b></span></a>
+  <a class="brand" href="#" data-go="home" aria-label="Miv Games home"><svg class="bm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM18 2h4v4h-4zM6 6h4v4H6zM14 6h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4zM18 10h4v4h-4zM2 18h4v4H2zM10 14h4v4h-4zM18 18h4v4h-4z" fill="currentColor"/></svg><span class="bw">miv<b>games</b></span></a>
   <a class="homeb" href="#" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <nav class="main" aria-label="Main"><span class="navpill" id="navPill" aria-hidden="true"></span><a href="#" data-go="home" id="navHome">Home</a><a href="#library" id="navLib">Library</a><a href="#updates" id="navUpd">What's new<em class="nb">11</em></a><a href="#stats" id="navStats">Your stats</a></nav>
   <label class="search"><span class="sr">Search games</span><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search __N__ games" autocomplete="off" enterkeyhint="search"></label>
-  <div class="corner"><a class="cstat" href="#updates" id="cGames" title="Games you have played"><i>🎮</i><b id="cGamesN">0</b><small id="cGamesT">/122 played</small></a><a class="cstat pts" href="#stats" id="cPts" title="Points from wins"><i>⭐</i><b id="cPtsN">0</b><small>points</small></a></div><a class="lvl" href="#stats" id="lvl" style="--p:0" aria-label="Your player level"><i><span id="lvlN">1</span></i><small id="lvlT">Level 1</small></a>
+  <div class="corner"><a class="cstat" href="#updates" id="cGames" title="Games you have played"><b id="cGamesN">0</b><small id="cGamesT">/122 played</small></a><a class="cstat pts" href="#stats" id="cPts" title="Points from wins"><b id="cPtsN">0</b><small>points</small></a></div><a class="lvl" href="#stats" id="lvl" style="--p:0" aria-label="Your player level"><i><span id="lvlN">1</span></i><small id="lvlT">Level 1</small></a>
  </div>
 </header>
 
@@ -51,22 +50,22 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
  <main class="wrap">
   <section class="bhero" id="bhero" aria-labelledby="bhT">
    <div class="bhc">
-    <div class="bhk"><i></i>__N__ original 3D games · free · no download</div>
-    <h1 id="bhT">Play something <span>brilliant</span> in one tap.</h1>
-    <p>Racing, cricket, puzzles, board classics and more, built from scratch in Three.js. Works on your phone with touch, arrow pad and tilt controls.</p>
-    <div class="bha"><button class="btn pri" id="bhPlay"><svg class="ico"><use href="#i-play"/></svg>Surprise me</button><a class="btn" href="#library">Browse all games</a></div>
-    <div class="bhs"><div><b>__N__</b><span>games</span></div><div><b>18</b><span>genres</span></div><div><b>0</b><span>installs</span></div></div>
+    <div class="bhk">__N__ games · free · nothing to install</div>
+    <h1 id="bhT">Small 3D games,<br>free in your browser.</h1>
+    <p>Cricket, carrom, racing, chess and a hundred more, each one built from scratch. Play with a mouse, a keyboard or your thumbs. Your scores stay on this device.</p>
+    <div class="bha"><button class="btn pri" id="bhPlay"><svg class="ico"><use href="#i-play"/></svg>Play a random game</button><a class="btn" href="#library">Browse the library</a></div>
+    <div class="bhs"><div><b>__N__</b><span>games</span></div><div><b id="bhGenres">14</b><span>genres</span></div><div><b>0 MB</b><span>to download</span></div></div>
    </div>
    <div class="bhm" id="bhMosaic" aria-hidden="true"></div>
   </section>
-  <section class="sec pick" id="secPick"><div class="sh"><div><h2>Choose a game</h2><p>Pick a genre, then tap any game to play.</p></div><a class="more" href="#library" id="pickAll">See all</a></div><div class="pchips" id="pickChips" role="tablist" aria-label="Genres"></div><div class="grid" id="pickGrid"></div></section>
+  <section class="sec catsec" aria-labelledby="catT"><div class="sh"><div><h2 id="catT">Browse categories</h2></div><a class="more" href="#library">All __N__ games</a></div><div class="cats" id="cats"></div></section>
+  <section class="sec pick" id="secPick"><div class="sh"><div><h2>Pick a game</h2><p>Filter by genre, then tap a cover to start.</p></div><a class="more" href="#library" id="pickAll">See all</a></div><div class="pchips" id="pickChips" role="tablist" aria-label="Genres"></div><div class="grid" id="pickGrid"></div></section>
 <section class="sec" id="secCont" hidden><div class="sh"><div><h2>Continue playing</h2><p>Pick up where you left off. Progress is saved in your browser.</p></div><div class="nav"></div></div><div class="row" id="rowCont"></div></section>
   <section class="sec" id="secDaily"><div class="sh"><div><h2>Daily challenge</h2><p>A new game every day. Complete it to keep your streak.</p></div></div><div class="daily" id="daily"></div><div class="mis" id="mis"></div></section>
   <section class="sec"><div class="sh"><div><h2>Trending now</h2><p>The ten games getting the most attention this week, refreshed daily.</p></div><div class="nav"></div></div><div class="row top" id="rowTrend"></div></section>
   <div class="ad adtop" role="complementary" aria-label="Advertisement"><strong>Advertisement</strong>Google AdSense · 728×90 responsive</div>
   <section class="sec"><div class="sh"><div><h2>New and updated</h2><p>The latest arrivals and games that just got bigger.</p></div><div class="nav"></div></div><div class="row" id="rowNew"></div></section>
   <section class="sec" id="secRec"><div class="sh"><div><h2 id="recTitle">Recommended for you</h2><p id="recSub">Based on the games you play and love.</p></div><div class="nav"></div></div><div class="row" id="rowRec"></div></section>
-  <section class="sec"><div class="sh"><div><h2>Browse by category</h2><p>Eighteen genres, every one built from scratch.</p></div><a class="more" href="#library">All __N__ games</a></div><div class="cats" id="cats"></div></section>
   <section class="sec"><div class="sh"><div><h2>Most popular</h2><p>All-time favourites with Miv players.</p></div><div class="nav"></div></div><div class="row" id="rowPop"></div></section>
   <section class="sec" id="secFav" hidden><div class="sh"><div><h2>Your favourites</h2><p>Tap the heart in any game to keep it here.</p></div><div class="nav"></div></div><div class="row" id="rowFav"></div></section>
   <section class="sec"><div class="sh"><div><h2>Your progress</h2><p>Level up by playing, setting personal bests and unlocking achievements.</p></div><a class="more" href="#stats">See all stats</a></div><div class="stats" id="statMini"></div></section>

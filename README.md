@@ -25,6 +25,7 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 | `data/games.txt` | Game list in library order: `id\|name\|category\|core loop\|hook\|controls` |
 | `data/shelves.json` | Featured, trending, popular, new and updated shelves |
 | `tools/build.py` | Builds `index.html` from the sources |
+| `tools/make_cat_art.py` | Makes the dithered category tiles in `covers/cat/` (needs Pillow) |
 
 ## Editing
 
@@ -32,6 +33,6 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 2. Run `python3 tools/build.py --check` (the check needs Node.js; it syntax-checks every game).
 3. Commit the updated `index.html` with your changes. Vercel redeploys on push.
 
-To add a game: create `src/games/<id>.js`, add a line to `data/games.txt`, add `covers/<id>.jpg`, then rebuild.
+To add a game: create `src/games/<id>.js`, add a line to `data/games.txt`, add `covers/<id>.jpg`, then rebuild. For a new category, also add it to `CATS` in `src/portal/portal.js` and to `CAT_PAL` in `tools/make_cat_art.py`, then run that script.
 
 Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL`.

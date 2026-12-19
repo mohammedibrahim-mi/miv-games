@@ -159,3 +159,28 @@ body.padlive #padt{display:grid}
 /* phones: roomier start card and readable HUD */
 body.mob .cd .acts .pri{min-height:52px;padding:0 30px;font-size:17px}
 body.mob #hud2{top:max(10px,env(safe-area-inset-top))}
+
+/* ===== Portal v4: dark, flat start / result card and HUD (matches the site) ===== */
+#msg{background:rgba(8,9,12,.7);-webkit-backdrop-filter:none;backdrop-filter:none;color:#ecebe6}
+#msg .cd{background:#12141a;border:1px solid rgba(255,255,255,.13);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);color:#ecebe6;font-family:Geist,Inter,system-ui,sans-serif}
+#msg .cd b{font:600 clamp(26px,4.6vw,36px)/1.08 Geist,Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#ecebe6}
+#msg .cd .kick{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#9a9ca5;font:500 11px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+#msg .cd.won .kick,#msg .cd.nb .kick{color:#ff8a5c}
+#msg .cd small,#msg .cd .fb{color:#9a9ca5}
+#msg .cd .ctl em,#msg .cd .pb,#msg .cd .hint{color:#686b75;font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.02em}
+#msg .cd .ctl span{background:#181b23;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#ecebe6;box-shadow:none}
+#msg .cd .pb strong{color:#ff8a5c}
+#msg .pri{height:44px;padding:0 22px;border-radius:6px;background:#ecebe6;color:#111216;border:1px solid #ecebe6;font:500 15px Geist,Inter,system-ui,sans-serif;box-shadow:none;animation:none;text-shadow:none}
+#msg .pri:hover{background:#fff}
+#msg .sec{height:44px;padding:0 18px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,.14);color:#ecebe6;font:500 14px Geist,Inter,system-ui,sans-serif;box-shadow:none}
+#msg .stats div{background:#181b23;border:1px solid rgba(255,255,255,.07);border-radius:6px;box-shadow:none}
+#msg .stats span{color:#686b75;font:500 10.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.04em}
+#msg .stats strong{color:#ecebe6;font:500 22px "Geist Mono",ui-monospace,monospace}
+#msg .nb .stats div:first-child{border-color:rgba(255,138,92,.5);background:rgba(255,138,92,.08)}
+#msg .ach{background:#181b23;border:1px solid rgba(255,255,255,.1);border-radius:6px;box-shadow:none;color:#ecebe6}
+#msg .ach strong{color:#ecebe6}#msg .ach span{color:#9a9ca5}
+#msg .loop .xb{background:#22262f}#msg .loop .xb i{background:#ff8a5c}
+#msg .loop .xpr span,#msg .loop .nx strong{color:#ff8a5c}#msg .loop .xpr em,#msg .loop .nx{color:#9a9ca5}
+#hud2 .ch{background:rgba(12,13,18,.8);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#ecebe6;box-shadow:none;text-shadow:none;font-family:Geist,Inter,system-ui,sans-serif;font-weight:500}
+#hud2 .ch em{color:#9a9ca5;font-family:"Geist Mono",ui-monospace,monospace;font-weight:500}
+#hud2 .c0{background:rgba(12,13,18,.88);border-color:rgba(255,138,92,.55);color:#fff}
