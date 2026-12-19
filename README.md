@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Miv Games
 
 122 original 3D browser games built with Three.js, in a bright glass-style portal with medals, daily missions, points and achievements. Made by **MIV Apps**.
@@ -36,7 +35,3 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 To add a game: create `src/games/<id>.js`, add a line to `data/games.txt`, add `covers/<id>.jpg`, then rebuild.
 
 Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL`.
-=======
-# miv-games
-122 original 3D browser games built with Three.js, in a bright glass-style portal with medals, daily missions, points and achievements. Made by MIV Apps.
->>>>>>> 64f252e8837bd1cac08c1674d826034b59ed6056
