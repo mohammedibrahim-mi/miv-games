@@ -1,6 +1,6 @@
 # id|name|category|core loop|hook|controls  (order = library order)
 sky-stack|Sky Stack|Skill|Tower climb|Stack through five sky stages to reach space; perfect streaks earn slow-mo, a guide line and mega blocks.|Tap/Space to drop
-orbit-drift|Orbit Drift|Racing|Zig-zag drift|One-tap drifting on a floating sky road, with gems that reward risky corners.|Tap or Space to switch direction
+orbit-drift|Orbit Drift|Racing|Zig-zag drift|One-tap drifting on a glowing glass sky road high above a neon city.|Tap or Space to switch direction
 black-hole-bloom|Black Hole Bloom|Action|Hole swallowing|Eat a miniature city in 60 seconds. Growing changes which objects you can swallow and which ones block you.|Drag or WASD
 crystal-slice|Crystal Slice|Arcade|Fruit slicing|Swipe through 3D crystals. Every extra crystal in one swipe is worth more. Dark bombs end the run.|Swipe
 sumo-bumpers|Sumo Bumpers|Action|Party brawler|Shove bots off a shrinking arena with a dash. Every wave adds one more bot.|WASD or drag, Space or double-tap to dash
@@ -10,7 +10,7 @@ block-bloom|Block Bloom 3D|Puzzle|Block puzzle|Drop shapes into a 3D cube and cl
 trick-door|Trick Door|Skill|Troll platformer|A platformer whose rules change every attempt, and it tells you the rule after you fail.|Arrows or buttons · Space jump
 crowd-gates|Crowd Gates|Arcade|Crowd runner|Grow your crowd through maths gates, beat red squads, storm the castle and climb the bonus stairs.|Drag or arrows to steer
 hill-hopper|Hill Hopper|Driving|Hill climb|Drive a wobbly buggy over endless hills. Manage fuel, flip in the air for bonus points and don't land on your head.|Right/D gas, Left/A brake, or hold screen sides
-garage-tune|Garage Tune|Racing|Car tuning|Tune grip, weight and gearing and see the change instantly on a ghost lap.|Sliders, then steer
+garage-tune|Garage Tune|Racing|Car tuning|Tune grip, weight and gearing, then run a neon street lap against your own ghost.|Sliders, then A/D steer, S brake
 goal-duel|Goal Duel|Sports|Penalty shooters|Take turns shooting and diving in one-screen penalty duels.|Swipe to shoot · tap to dive
 rooftop-hop|Rooftop Hop|Skill|Climbing|Climb a tower of rooftops by timing jumps while a tide rises below.|Hold left/right side, release to jump
 neon-dodge|Neon Dodge|Arcade|Neon dodger|Dodge patterns synced to the beat of a procedural soundtrack.|Arrows/WASD or drag
@@ -21,7 +21,7 @@ cliff-hotel|Cliff Hotel|Strategy|Hotel tycoon|Build a hotel down a cliff; guests
 juice-cannon|Juice Cannon|Arcade|Fruit games|Fire fruit into blenders on moving belts to fill exact recipes.|Aim and tap
 mad-hauler|Mad Hauler|Physics|Drive mad|Haul fragile cargo over collapsing bridges you can partly rebuild.|Gas and brake · F fix
 dojo-duel|Dojo Duel|Sports|Karate fighter|Two-button martial arts where a well-timed block reflects the hit.|Strike and Block buttons (F/D)
-track-sketch|Track Sketch|Racing|Racing masters|Draw your own track and race AI drivers on it seconds later.|Draw, then steer
+track-sketch|Track Sketch|Racing|Racing masters|Draw a loop on a blueprint and race AI drivers on the neon street that grows around it.|Draw, then A/D steer, S brake
 paint-prank|Paint Prank|Casual|Prankster|Splash paint on a moving parade without the guards seeing you.|Tap a float
 style-studio|Style Studio|Casual|Dress up|Design outfits on a turntable model and send them down a runway.|Tap the panel · Runway
 planet-pop|Planet Pop|Physics|Planet destruction|Crack planets with gravity tools and watch the debris form rings.|Tap the planet with tools
@@ -31,12 +31,12 @@ salon-spin|Salon Spin|Casual|Beauty salon|Cut and style hair with physics strand
 long-shot|Long Shot|Action|Sniper|Sniper puzzles in a toy diorama where the dart flies slowly and you steer it.|Aim, tap, then steer the dart
 shape-carve|Shape Carve|Skill|Perfect shape|Burn away a spinning wooden block with a laser until it matches a silhouette.|Hold to burn with the laser
 flag-front|Flag Front|Strategy|Country war|Territory war on a hex globe in 5-minute matches.|Tap yours, then a neighbour
-wall-rider|Wall Rider|Racing|Stunt car|Collect stars in a car that can drive up walls and across ceilings.|Steer · gas and brake
+wall-rider|Wall Rider|Racing|Stunt car|Drive up the walls and across the ceiling of a neon tube to grab stars.|A/D steer, W/S gas and brake
 ludo-loop|Ludo Loop|2 Player|Ludo|Ludo on a circular track with power tiles and a 10-minute cap.|Tap to roll, tap a token
 serpent-lanes|Serpent Arena|Action|Snake arena|Slither, eat and grow; make rivals crash into your body and feast on what they leave behind.|Steer with mouse/finger/arrows, hold to boost
 needle-hunt|Needle Hunt|Puzzle|Hidden object|Find a hidden item in a haystack you can rake and blow apart.|Drag tools · tap the needle
 dead-zone|Dead Zone|Action|Zombie io|Survive a zombie horde with an AI partner while the safe zone moves every minute.|WASD and mouse or two thumbs
-slipstream|Slipstream|Racing|3D racing|Racing where drafting behind rivals charges a boost.|Steer · Space boost
+slipstream|Slipstream|Racing|3D racing|Three laps through a neon city circuit; drafting behind rivals charges nitro.|A/D steer, S brake, Shift nitro
 chain-pals|Chain Pals|2 Player|Co-op bomber|Co-op bomb puzzles where two players chain explosions.|WASD+F and arrows+Enter
 key-escape|Key Escape|Skill|Keyboard escape|Escape a rising slime by typing words that become platforms.|Type
 prism-obby|Prism Obby|Adventure|Obby|An obstacle course where platforms only appear when you match their colour.|WASD · Space · Q/E colours
@@ -51,7 +51,7 @@ dig-front|Dig Front|Action|Block shooter|A voxel shooter where every wall can be
 spin-pong|Spin Pong|Sports|Ping pong|Table tennis with real topspin and backspin from the shape of your swipe.|Move bat · swipe to hit
 fog-town|Fog Town Mystery|Adventure|Mystery|Detective puzzles in a foggy seaside carnival.|WASD or drag · tap a suspect
 dino-romp|Dino Romp|Adventure|Dino simulator|Grow from a baby dino through three eras.|WASD or drag
-drag-street|Drag Street|Racing|Street racing|Drag racing decided by launch control and shift timing.|Tap on green · tap to shift
+drag-street|Drag Street|Racing|Street racing|Night drag racing down a neon strip, decided by launch reaction and shift timing.|Tap or Space on green, then tap to shift
 shadow-dash|Shadow Dash|Arcade|Tap runner|A tap-to-jump runner where your shadow is a second runner you also control.|Tap top half or bottom half
 crash-derby|Crash Derby|Physics|Demolition cars|Destruction derby with parts that fall off and quick repairs.|Steer · gas and reverse
 flop-shot|Flop Shot|Physics|Ragdoll|Launch a ragdoll through a trick-shot course for distance and style.|Drag back and release
@@ -73,10 +73,10 @@ stump-cam|Stump Cam|Cricket|Third umpire|Be the third umpire: scrub run-out and 
 cricket-quiz-arena|Cricket Quiz Arena|Cricket|Cricket trivia|Rules questions acted out on the pitch first: LBWs, stumpings, run outs and umpire signals.|Tap an answer
 rain-delay|Rain Delay|Cricket|Groundsman|Be the groundsman: read the rain radar, pull the covers, send the super-sopper and squeeze the overs in before close of play.|C covers · Space play · tap puddles
 book-cricket|Book Cricket 3D|Cricket|Book cricket|The classroom game on a real desk: curling pages, gold edges, bookmarks, and a tiny pitch that plays every ball out.|Tap or Space to flip, tap again to stop
-traffic-rush|Traffic Rush|Racing|Traffic racer|Weave through highway traffic at sunset; close passes score near-miss bonuses.|Arrows/A-D or hold a side, Up boost, Down brake
+traffic-rush|Traffic Rush|Racing|Traffic racer|Weave through night highway traffic; close passes score and charge nitro.|A/D steer, W push, S brake, Shift nitro
 parking-pro|Parking Pro|Driving|Parking|Park in tighter spots each level with real steering, mirrors and cones.|Arrows/WASD or on-screen pedals
 taxi-time|Taxi Time|Driving|Taxi driver|Pick up passengers in a living city; tips depend on smooth driving.|Arrows/WASD or drag to drive
-drift-school|Drift School|Racing|Drift lessons|Learn to drift through lessons scored on angle, line and smoke.|Arrows/WASD, Space for handbrake
+drift-school|Drift School|Racing|Drift lessons|Drift lessons in a neon lot: chain slides for combos and thread the glowing arches.|W/S drive, A/D steer, Space handbrake, R reset
 license-test|License Test|Driving|Driving test|Pass a driving test with signals, lane discipline and a strict examiner.|Gas/brake, Q/E to signal, arrows to change lane
 tow-truck|Tow Truck|Driving|Towing|Tow broken cars through traffic without swinging into anyone.|Arrows/WASD or the pedals
 pipe-flow|Pipe Flow|Puzzle|Pipe connect|Rotate 3D pipe pieces so water reaches every house before the timer runs out.|Tap pipes to rotate
@@ -121,3 +121,4 @@ sky-glide|Sky Glide|Skill|Flap through gaps|Tap to flap a paper plane through ti
 brick-breaker|Brick Breaker|Arcade|Paddle and ball|Smash brick patterns with a paddle and ball; catch multi-ball, laser and wide-paddle power-ups.|Move mouse/finger or arrows, tap/Space to launch
 mole-mayhem|Mole Mayhem|Arcade|Whack-a-mole|Whack moles before they hide: gold pays big, helmets take two hits, clocks add time and bombs cost it.|Tap moles, or Q W E / A S D / Z X C
 color-hop|Color Hop|Skill|Colour matching hops|Hop upward through spinning rings, bars and crosses, passing only through your own colour.|Tap/Space to hop
+night-courier|Night Courier|Racing|Open-city courier|Deliver across a neon night city against the shift clock, chaining drifts for combos and nitro.|W/S gas and brake, A/D steer, Space drift, Shift nitro, R reset, M mute

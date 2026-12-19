@@ -1,6 +1,6 @@
 # Miv Games
 
-122 original 3D browser games built with Three.js, in a bright glass-style portal with medals, daily missions, points and achievements. Made by **MIV Apps**.
+123 original 3D browser games built with Three.js, in a bright glass-style portal with medals, daily missions, points and achievements. Made by **MIV Apps**.
 
 ## Deploy on Vercel
 
@@ -18,7 +18,7 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 | --- | --- |
 | `index.html` | The built site (generated, do not edit by hand) |
 | `covers/` | Cover art for every game |
-| `src/games/` | One file per game (122) |
+| `src/games/` | One file per game (123) |
 | `src/archive/` | 89 games removed because their gameplay repeated another game; kept for reference |
 | `src/engine/` | Shared game engine (`kit.js`) and in-game styles (`kit.css`) |
 | `src/portal/` | Website shell: `head.html` (styles), `body.html` (markup), `portal.js` (logic) |
@@ -45,5 +45,16 @@ The engine adds a shared look layer to every game: boxes get rounded bevels, sph
 - `CK.player({bat, pads, helmet, gloves, keeper, kit, trim})`: a jointed cricketer. `p.pose('drive')` blends to a named pose (stance, backlift, drive, cut, pull, sweep, defend, leave, keep, bowlLoad, bowlRel, throwRel, celebrate and more); arms follow the bat or hand targets by two-bone IK. `p.run` drives a run cycle. `CK.umpire()` adds an umpire with signals.
 - `CK.delivery({bx, bz, speed, swing, turn})`: a ball that swings in the air and seams or spins off the pitch; `CK.aiBat` and `CK.strike` turn timing and shot choice into a struck ball, and `CK.simHit` plays it against the fielders to decide catches, runs, fours and sixes. `CK.bowlGame` is the full bowling game shared by Fast Bowler and Spin Wizard.
 - `CK.sb`, `CK.call`, `CK.com`: scoreboard strip, big call banner and commentary line. `CK.cheer` makes the crowd stand up and roar; `CK.cam.to` moves the camera smoothly.
+
+### Neon racing kit
+
+`src/engine/neon.js` is appended after the cricket kit and gives every Racing game the same night-city look and handling, as the global `NR`:
+
+- `NR.night()` sets a deep violet sky with exponential fog, stars and a neon reflection map; `NR.post()` adds bloom, chromatic aberration and radial blur that grow with `NR.speed` and `NR.nitro`, speed lines and a vignette (off on the "low" setting).
+- `NR.path(points)` makes a closed or open route; `NR.road(path)` lays wet asphalt with glowing curbs and lane dashes; `NR.cityAlong(path)` lines it with instanced towers (lit window grids), neon signs, light strips, beacons, street lamps, arches and wet-road reflections. `NR.cityGrid()` builds an open street grid with collision (`city.collide`), and `NR.traffic(city, n)` fills it with cars.
+- `NR.car({color, accent})` is the cyber car: wedge body, glass, louvers, wing, LED tail bar, underglow, steering wheels and nitro flames, updated with `car.update(dt, state)`. `NR.drive()` is the arcade model with handbrake drifts, nitro and an automatic gearbox; `NR.cam.chase()` is the spring chase camera with FOV kick, bank and nitro shake.
+- `NR.hud.make({drift, compass})` draws the SVG tach with gear, nitro and TCS/ABS, a minimap, a drift combo panel, a compass and dispatch toasts; `NR.pad()` reads WASD, Space, Shift, R and M plus touch buttons; `NR.audio` is the procedural engine, tyre and nitro sound; `NR.sparks` and `NR.trail` add sparks and light trails.
+
+Racing games read keys through `NR.pad()` rather than naming key codes, so the engine's automatic touch pad does not appear on top of the racing buttons.
 
 Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL`.
