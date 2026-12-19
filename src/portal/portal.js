@@ -169,7 +169,7 @@ function renderStats(){const s=stats(),L=lvlOf(D.xp);$('#statFull').innerHTML=st
 /* ---- Pages and routing ---- */
 let page='home';
 function showPage(p){const changed=page!==p;page=p;$('#pgHome').hidden=p!=='home';$('#pgLib').hidden=p!=='lib';$('#pgStats').hidden=p!=='stats';$('#pgUpd').hidden=p!=='upd';$('#navHome').setAttribute('aria-current',p==='home'?'page':'false');$('#navLib').setAttribute('aria-current',p==='lib'?'page':'false');$('#navStats').setAttribute('aria-current',p==='stats'?'page':'false');$('#navUpd').setAttribute('aria-current',p==='upd'?'page':'false');
- if(p==='home')renderHome();if(p==='lib')renderLib();if(p==='stats')renderStats();if(p==='upd')renderUpd();movePill();if(changed)pageIn({home:'#pgHome',lib:'#pgLib',stats:'#pgStats',upd:'#pgUpd'}[p])}
+ if(p==='home')renderHome();if(p==='lib')renderLib();if(p==='stats')renderStats();if(p==='upd')renderUpd();movePill();document.querySelectorAll('.tabbar [data-tab]').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===p?'page':'false'));if(changed)pageIn({home:'#pgHome',lib:'#pgLib',stats:'#pgStats',upd:'#pgUpd'}[p])}
 function go(h){if(location.hash===h)route();else location.hash=h}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go=home]');if(a){e.preventDefault();q='';$('#q').value='';lcat='All';if(cur)close(true);try{history.pushState(null,'',location.pathname+location.search)}catch(x){location.hash=''}showPage('home');scrollTo({top:0})}});
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('library')){const c=h.split('/')[1];if(c&&CATS.includes(c))lcat=c;if(cur)close(true);if(page!=='lib'){showPage('lib');scrollTo({top:0})}else renderLib();return}
@@ -181,7 +181,9 @@ addEventListener('hashchange',route);
 let cur=null,frame=null,overs=0,adTimer=null,isPaused=false,t0=0,autoLow=false,lastScore=0;
 const view=$('#view'),stage=$('#stage');
 function post(t,d){if(frame&&frame.contentWindow)frame.contentWindow.postMessage({miv:1,t:t,d:d},'*')}
-function meta(g){return JSON.stringify({id:g.id,name:g.name,cat:g.cat,ctl:g.ctl,best:D.best[g.id]!=null?D.best[g.id]:null,music:D.music!==false,q:D.q||'high',nomusic:NOMUSIC.includes(g.id),calm:matchMedia('(prefers-reduced-motion: reduce)').matches}).replace(/</g,'\\u003c')}
+const KEYC={};function keysOf(id){if(KEYC[id])return KEYC[id];const src=$('#src-'+id).textContent;const k=new Set(src.match(/\b(Arrow(?:Up|Down|Left|Right)|Key[A-Z]|Space|Enter|Shift(?:Left|Right)|Digit[0-9])\b/g)||[]);if(/\bjoy\(\)/.test(src))['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(x=>k.add(x));k.delete('KeyP');return KEYC[id]={keys:[...k],asp:/C\.aspect|innerWidth\s*<\s*innerHeight|innerHeight\s*>\s*innerWidth/.test(src)}}
+const TOUCH=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
+function meta(g){const kk=keysOf(g.id);return JSON.stringify({keys:kk.keys,asp:kk.asp,pad:(D.pad||{})[g.id],id:g.id,name:g.name,cat:g.cat,ctl:g.ctl,best:D.best[g.id]!=null?D.best[g.id]:null,music:D.music!==false,q:D.q||'high',nomusic:NOMUSIC.includes(g.id),calm:matchMedia('(prefers-reduced-motion: reduce)').matches}).replace(/</g,'\\u003c')}
 function doc(g){return'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500&family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet"><style>'+$('#kitcss').textContent+'</style></head><body><div id="hud"></div><div id="msg"></div><script src="'+THREE_URL+'"><\/script><script>const MIVMETA='+meta(g)+';\n'+$('#kit').textContent+'\n'+$('#src-'+g.id).textContent+'<\/script></body></html>'}
 function rel(g){const r=seeded(hashS(g.id));return GAMES.filter(x=>x.id!==g.id&&x.cat===g.cat).sort((a,b)=>(D.plays[a.id]?1:0)-(D.plays[b.id]?1:0)||r()-.5).slice(0,6)}
 function fmtT(s){const m=Math.round((s||0)/60);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'}
@@ -194,16 +196,26 @@ function syncProxy(){$$('[data-proxy]').forEach(b=>{const t=$('#'+b.dataset.prox
 function setPause(p){if($('#adbreak').classList.contains('on'))return;syncProxy();if(!cur)return;isPaused=p;$('#pauseOv').classList.toggle('on',p);post(p?'pause':'resume');$('#bPause').innerHTML=ico(p?'play':'pause');$('#bPause').setAttribute('aria-label',p?'Resume':'Pause');if(!p){try{frame.focus()}catch(e){}}}
 function load(g){clearTimeout(window._ab);clearInterval(adTimer);flushTime();if(frame){frame.remove();frame=null}$$('#stage .over').forEach(o=>o.classList.remove('on'));isPaused=false;autoLow=false;$('#bPause').innerHTML=ico('pause');
  $('#vScore').textContent='0';$('#vLvBox').hidden=true;lastScore=0;
- frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('allow','autoplay; gamepad; fullscreen');frame.title=g.name;frame.srcdoc=doc(g);stage.prepend(frame);frame.addEventListener('load',()=>{post('mute',D.muted);try{frame.focus()}catch(e){}})}
+ frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('allow','autoplay; gamepad; fullscreen');frame.title=g.name;frame.srcdoc=doc(g);stage.prepend(frame);Tilt.sync(g);frame.addEventListener('load',()=>{post('mute',D.muted);if(Tilt.on)post('tilt',{on:true,x:0,y:0});try{frame.focus()}catch(e){}})}
 function open(id){const g=BY[id];if(!g)return;cur=g;$('#vTitle').textContent=g.name;$('#vCat').textContent=g.cat;$('#vHook').textContent=g.hook;$('#vCtl').innerHTML='<strong style="color:var(--tx)">Controls:</strong> '+esc(g.ctl);
  $('#pTitle').textContent=g.name;$('#pCtl').textContent='Controls: '+g.ctl;$('#hTitle').textContent=g.name;$('#hCat').textContent=g.cat+' · How to play';$('#hHook').textContent=g.hook;$('#hCtl').textContent=g.ctl;$('#hImp').textContent='A fresh take on the classic '+g.imp.toLowerCase()+' game.';
  $('#vRel').innerHTML=rel(g).map(x=>`<button data-id="${x.id}" title="${esc(x.name)}" aria-label="Play ${esc(x.name)}"><img src="${cover(x.id)}" alt="" loading="lazy"></button>`).join('');
  updateSide(g);clearTimeout(window._vc);view.classList.remove('closing');view.classList.add('on');document.body.style.overflow='hidden';load(g);
  D.recent=[g.id,...D.recent.filter(x=>x!==g.id)];Store.save()}
 function flushTime(){if(cur&&t0){const s=Math.min(1800,(performance.now()-t0)/1000);D.time[cur.id]=Math.round((D.time[cur.id]||0)+s);t0=0;Store.save()}}
-function close(silent){flushTime();if(frame){frame.remove();frame=null}clearInterval(adTimer);clearTimeout(window._ab);if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){}view.classList.add('closing');clearTimeout(window._vc);window._vc=setTimeout(()=>view.classList.remove('on','fs','closing'),280);document.body.style.overflow='';cur=null;
+function close(silent){flushTime();if(Tilt.on)Tilt.stop();if(frame){frame.remove();frame=null}clearInterval(adTimer);clearTimeout(window._ab);if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){}view.classList.add('closing');clearTimeout(window._vc);window._vc=setTimeout(()=>view.classList.remove('on','fs','closing'),280);document.body.style.overflow='';cur=null;
  if(!silent&&BY[decodeURIComponent(location.hash.slice(1))]){try{history.replaceState(null,'',location.pathname+location.search+(page==='lib'?'#library':page==='stats'?'#stats':''))}catch(e){location.hash=''}}showPage(page)}
 $('#vRel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id});
+/* ---- Tilt steering: the game frame cannot read motion sensors, so the site does and forwards them ---- */
+const Tilt={on:false,z:null,last:0,x:0,y:0,
+ can(){return TOUCH&&('DeviceOrientationEvent' in window)},
+ ev(e){if(!Tilt.on||e.beta==null)return;const a=((screen.orientation&&screen.orientation.angle)!=null?screen.orientation.angle:(window.orientation||0))|0;let lr,fb;if(a===90){lr=e.beta;fb=-e.gamma}else if(a===-90||a===270){lr=-e.beta;fb=e.gamma}else{lr=e.gamma;fb=e.beta}
+  if(!Tilt.z)Tilt.z={lr:lr,fb:fb};const cl=v=>Math.max(-1,Math.min(1,v));Tilt.x=cl((lr-Tilt.z.lr)/24);Tilt.y=cl(-(fb-Tilt.z.fb)/24);const now=performance.now();if(now-Tilt.last>33){Tilt.last=now;post('tilt',{on:true,x:Tilt.x,y:Tilt.y})}},
+ async toggle(){if(this.on){this.stop();return}try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){toast('📱','Tilt needs motion access','Allow motion and orientation access in your browser settings, then try again.');return}}}catch(e){}
+  this.on=true;this.z=null;addEventListener('deviceorientation',this.ev);$('#bTilt').setAttribute('aria-pressed','true');toast('📱','Tilt steering on','Hold the phone the way you like, then tilt to steer. Tap the tilt button again to switch off.')},
+ stop(){this.on=false;removeEventListener('deviceorientation',this.ev);post('tilt',{on:false,x:0,y:0});const b=$('#bTilt');if(b)b.setAttribute('aria-pressed','false')},
+ sync(g){const b=$('#bTilt');if(!b)return;const k=keysOf(g.id).keys;const ok=this.can()&&k.some(x=>/^(Arrow(Left|Right)|Key[AD])$/.test(x));b.hidden=!ok;if(!ok&&this.on)this.stop();if(this.on){this.z=null}}};
+$('#bTilt').onclick=()=>Tilt.toggle();
 $('#bClose').onclick=()=>close();$('#pExit').onclick=()=>close();
 $('#bRestart').onclick=$('#pRestart').onclick=()=>{if(cur)load(cur)};
 $('#bPause').onclick=()=>setPause(!isPaused);$('#pResume').onclick=()=>setPause(false);
@@ -228,6 +240,7 @@ addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
  else if(m.t==='reqPause'){if(!$('#adbreak').classList.contains('on'))setPause(!isPaused)}
  else if(m.t==='exit'){close()}
  else if(m.t==='autolow'){autoLow=true;updateSide(cur)}
+ else if(m.t==='pad'){D.pad=D.pad||{};D.pad[id]=!!m.d;Store.save()}
  else if(m.t==='over'){const s=+m.d||0;$('#vScore').textContent=fmt(s);const prev=D.best[id]!=null?D.best[id]:null;const nb=s>0&&(prev==null||s>prev);const m0=medalOf(id);if(s>0&&D.first[id]==null)D.first[id]=s;if(prev==null||s>prev)D.best[id]=s;const m1=medalOf(id),medalUp=m1>m0;D.last[id]=s;flushTime();t0=performance.now();
   let xp=10+(s>0?5:0)+(nb?25:0);syncDaily();const dg=dailyGame();let dailyNow=false;if(dg.id===id&&!D.daily.done&&(nb||(prev!=null&&s>=prev&&s>0))){D.daily.done=true;D.daily.count=(D.daily.count||0)+1;const y=new Date(Date.now()-864e5);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();D.daily.streak=D.daily.last===yd?(D.daily.streak||0)+1:1;D.daily.last=today();xp+=100;dailyNow=true}
   let medXP=medalUp?[0,30,60,120][m1]:0;const firstPlay=!(D.plays[id]>1);xp+=medXP;const mr=misUpdate({id:id,nb:nb,medalUp:medalUp});xp+=mr.xp;const L0=lvlOf(D.xp);Store.save();addXP(xp);const L1=lvlOf(D.xp);const un=checkAch({score:s,prev:prev});if(medalUp){toast(MED[m1],MEDN[m1]+' medal',BY[id].name+' · +'+medXP+' XP');un.unshift({n:MEDN[m1]+' medal won',d:'+'+medXP+' XP',ic:MED[m1]})}un.push(...mr.done);renderMis();if(dailyNow){toast('📅','Daily challenge complete','+100 XP. Streak: '+D.daily.streak+(D.daily.streak===1?' day':' days'));un.unshift({n:'Daily challenge complete',d:'+100 XP',ic:'📅'})}
@@ -238,3 +251,8 @@ addEventListener('pagehide',flushTime);
 
 renderCorner(false);setTimeout(movePill,60);$('#footCats').textContent=CATS.map(c=>c+' '+GAMES.filter(g=>g.cat===c).length).join(' · ');
 renderLvl();showMode();showPage('home');route();
+
+/* ---- Brand hero: cover mosaic and "Surprise me" ---- */
+(function(){const m=$('#bhMosaic');if(!m)return;const pool=[...new Set([].concat(FEATURED,POPULAR,TREND_POOL))].filter(id=>BY[id]).slice(0,12);while(pool.length<12)pool.push(GAMES[pool.length%GAMES.length].id);
+ m.innerHTML=[0,1,2].map(c=>'<div class="col">'+pool.slice(c*4,c*4+4).concat(pool.slice(c*4,c*4+4)).map(id=>`<a href="#${id}" tabindex="-1"><img src="${cover(id)}" alt="" loading="lazy" decoding="async"><span>${esc(BY[id].name)}</span></a>`).join('')+'</div>').join('');
+ $('#bhPlay').onclick=()=>{const g=GAMES[Math.floor(Math.random()*GAMES.length)];location.hash=g.id}})();

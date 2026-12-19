@@ -1,8 +1,8 @@
 S.background=new THREE.Color(0x1e2a4a);lights(1.05);
 const table=new THREE.Mesh(new THREE.CylinderGeometry(9,9,.6,40),mat(0x6b4226));table.position.y=-.65;S.add(table);
 const frame=new THREE.Mesh(new THREE.BoxGeometry(8.8,.5,8.8),mat(0x3b2416));frame.position.y=-.3;S.add(frame);
-const tiles=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const t=new THREE.Mesh(new THREE.BoxGeometry(1,.2,1),mat((x+y)%2?0xf0d9b5:0xa86f43));t.position.set(x-3.5,-.1,3.5-y);t.userData={x:x,y:y};S.add(t);tiles.push(t)}
-const WM=mat(0xf7f3ea,{roughness:.45}),BM=mat(0x26283a,{roughness:.45});
+const tiles=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const t=new THREE.Mesh(new THREE.BoxGeometry(1,.2,1),mat((x+y)%2?0xe3c393:0x9a6338));t.position.set(x-3.5,-.1,3.5-y);t.userData={x:x,y:y};S.add(t);tiles.push(t)}
+const WM=mat(0xf6f8fc,{roughness:.35}),BM=mat(0x26283a,{roughness:.45});
 function part(g,geo,y,m){const p=new THREE.Mesh(geo,m);p.position.y=y;g.add(p);return p}
 function piece(t,c){const g=new THREE.Group(),m=c==='w'?WM:BM;part(g,new THREE.CylinderGeometry(.34,.38,.14,18),.07,m);
  if(t==='p'){part(g,new THREE.CylinderGeometry(.13,.25,.45,14),.36,m);part(g,new THREE.SphereGeometry(.17,14,10),.68,m)}

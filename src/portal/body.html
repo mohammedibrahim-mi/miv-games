@@ -18,11 +18,13 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
  <symbol id="i-gfx" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+ <symbol id="i-tilt" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2" transform="rotate(-18 12 12)"/><path d="M3 8.5a10 10 0 0 0 0 7M21 8.5a10 10 0 0 1 0 7"/></symbol>
  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
 </svg>
 <div id="scrollbar" aria-hidden="true"></div><div id="bubbles" aria-hidden="true"></div>
 <header>
  <div class="wrap hb">
+  <a class="brand" href="#" data-go="home" aria-label="Miv Games home"><svg class="bm" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset=".5" stop-color="#ff9a3d"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#bmg)"/><path d="M10 27V14.5l5.2 7 4.8-7 4.8 7 5.2-7V27" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bw">MIV<b>GAMES</b></span></a>
   <a class="homeb" href="#" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <nav class="main" aria-label="Main"><span class="navpill" id="navPill" aria-hidden="true"></span><a href="#" data-go="home" id="navHome">Home</a><a href="#library" id="navLib">Library</a><a href="#updates" id="navUpd">What's new<em class="nb">11</em></a><a href="#stats" id="navStats">Your stats</a></nav>
   <label class="search"><span class="sr">Search games</span><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search __N__ games" autocomplete="off" enterkeyhint="search"></label>
@@ -47,6 +49,16 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
   </div>
  </section>
  <main class="wrap">
+  <section class="bhero" id="bhero" aria-labelledby="bhT">
+   <div class="bhc">
+    <div class="bhk"><i></i>__N__ original 3D games · free · no download</div>
+    <h1 id="bhT">Play something <span>brilliant</span> in one tap.</h1>
+    <p>Racing, cricket, puzzles, board classics and more, built from scratch in Three.js. Works on your phone with touch, arrow pad and tilt controls.</p>
+    <div class="bha"><button class="btn pri" id="bhPlay"><svg class="ico"><use href="#i-play"/></svg>Surprise me</button><a class="btn" href="#library">Browse all games</a></div>
+    <div class="bhs"><div><b>__N__</b><span>games</span></div><div><b>18</b><span>genres</span></div><div><b>0</b><span>installs</span></div></div>
+   </div>
+   <div class="bhm" id="bhMosaic" aria-hidden="true"></div>
+  </section>
   <section class="sec pick" id="secPick"><div class="sh"><div><h2>Choose a game</h2><p>Pick a genre, then tap any game to play.</p></div><a class="more" href="#library" id="pickAll">See all</a></div><div class="pchips" id="pickChips" role="tablist" aria-label="Genres"></div><div class="grid" id="pickGrid"></div></section>
 <section class="sec" id="secCont" hidden><div class="sh"><div><h2>Continue playing</h2><p>Pick up where you left off. Progress is saved in your browser.</p></div><div class="nav"></div></div><div class="row" id="rowCont"></div></section>
   <section class="sec" id="secDaily"><div class="sh"><div><h2>Daily challenge</h2><p>A new game every day. Complete it to keep your streak.</p></div></div><div class="daily" id="daily"></div><div class="mis" id="mis"></div></section>
@@ -120,6 +132,7 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
    <button class="ib opt" id="bGfx" aria-label="Graphics quality" title="Graphics: high"><svg class="ico"><use href="#i-gfx"/></svg></button>
    <button class="ib opt" id="bHelp" aria-label="How to play" title="How to play"><svg class="ico"><use href="#i-help"/></svg></button>
    <button class="ib opt" id="bFav" aria-label="Favourite" aria-pressed="false" title="Favourite"><svg class="ico"><use href="#i-heart"/></svg></button>
+   <button class="ib" id="bTilt" hidden aria-label="Tilt steering" aria-pressed="false" title="Tilt to steer"><svg class="ico"><use href="#i-tilt"/></svg></button>
    <button class="ib" id="bFull" aria-label="Fullscreen" title="Fullscreen"><svg class="ico"><use href="#i-full"/></svg></button>
   </div>
  </div>
@@ -139,6 +152,7 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
   </aside>
  </div>
 </div>
+<nav class="tabbar" aria-label="Sections"><a href="#" data-go="home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg><span>Home</span></a><a href="#library" data-tab="lib"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Library</span></a><a href="#updates" data-tab="upd"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.4L12 15.5l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg><span>New</span></a><a href="#stats" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>Stats</span></a></nav>
 <div id="toasts" aria-live="polite"></div>
 
 <!-- ===== Shared game kit (runs inside each sandboxed game frame) ===== -->

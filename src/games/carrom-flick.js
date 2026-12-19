@@ -1,14 +1,14 @@
 S.background=new THREE.Color(0x3a2416);lights(1.1);
 const B=4.4,PR=.32;
 const frame=new THREE.Mesh(new THREE.BoxGeometry(2*B+1.2,.5,2*B+1.2),mat(0x3b2416));frame.position.y=-.3;S.add(frame);
-const board=new THREE.Mesh(new THREE.BoxGeometry(2*B,.2,2*B),mat(0xf0cf95,{roughness:.25}));board.position.y=-.1;S.add(board);
+const board=new THREE.Mesh(new THREE.BoxGeometry(2*B,.2,2*B),mat(0xe2b06a,{roughness:.35}));board.position.y=-.1;S.add(board);
 [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(PR,PR,.22,20),new THREE.MeshBasicMaterial({color:0x111111}));p.position.set(a*(B-.35),.01,b*(B-.35));S.add(p)});
 const ring=new THREE.Mesh(new THREE.TorusGeometry(1.3,.025,6,48),mat(0x8a2a2a));ring.rotation.x=Math.PI/2;ring.position.y=.01;S.add(ring);
 const BL=B-1.1;[1,-1].forEach(s=>{const l=new THREE.Mesh(new THREE.BoxGeometry(2*B-2.6,.01,.05),mat(0x141a3a));l.position.set(0,.01,s*BL);S.add(l);const l2=l.clone();l2.rotation.y=Math.PI/2;l2.position.set(s*BL,.01,0);S.add(l2)});
 const CR=.2,SR=.27;let qShot=0,pcs=[],st='menu',striker=null,phase='place',shots=0,pts=0,aiming=false,moving=false,pocketedThis=0,queenPending=false;
-function coin(c,x,z,r){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.09,24),mat(c,{roughness:.3}));m.position.set(x,.05,z);S.add(m);return{m:m,x:x,z:z,vx:0,vz:0,r:r,c:c,in:false}}
-function rack(){pcs.forEach(p=>S.remove(p.m));pcs=[];pcs.push(Object.assign(coin(0xe0204a,0,0,CR),{q:true}));for(let i=0;i<6;i++){const a=i/6*Math.PI*2;pcs.push(Object.assign(coin(i%2?0x26283a:0xfaf3e0,Math.cos(a)*.42,Math.sin(a)*.42,CR),{w:i%2===0}))}
- for(let i=0;i<12;i++){const a=i/12*Math.PI*2+.26;pcs.push(Object.assign(coin(i%2?0xfaf3e0:0x26283a,Math.cos(a)*.83,Math.sin(a)*.83,CR),{w:i%2===1}))}
+const RG={};function coin(c,x,z,r){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.09,28),mat(c,{roughness:.3,flatShading:false}));m.position.set(x,.05,z);const k=c+'_'+r;if(!RG[k])RG[k]=[new THREE.RingGeometry(r*.58,r*.7,28),new THREE.MeshBasicMaterial({color:c===0xfdf8ee?0x8a6a3a:c===0x26283a?0x6a7090:0xffffff,transparent:true,opacity:.75})];const rg=new THREE.Mesh(RG[k][0],RG[k][1]);rg.rotation.x=-Math.PI/2;rg.position.y=.047;m.add(rg);S.add(m);return{m:m,x:x,z:z,vx:0,vz:0,r:r,c:c,in:false}}
+function rack(){pcs.forEach(p=>S.remove(p.m));pcs=[];pcs.push(Object.assign(coin(0xe0204a,0,0,CR),{q:true}));for(let i=0;i<6;i++){const a=i/6*Math.PI*2;pcs.push(Object.assign(coin(i%2?0x26283a:0xfdf8ee,Math.cos(a)*.42,Math.sin(a)*.42,CR),{w:i%2===0}))}
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2+.26;pcs.push(Object.assign(coin(i%2?0xfdf8ee:0x26283a,Math.cos(a)*.83,Math.sin(a)*.83,CR),{w:i%2===1}))}
  striker=Object.assign(coin(0x2f9bff,0,BL,SR),{s:true});pcs.push(striker)}
 const aimL=new THREE.Mesh(new THREE.BoxGeometry(.05,.02,1),new THREE.MeshBasicMaterial({color:0xff3b30}));aimL.visible=false;S.add(aimL);
 function hudT(){hud.textContent='Points '+pts+'   ·   Strikes left '+(15-shots)+(queenPending?'   ·   cover the queen!':'')}

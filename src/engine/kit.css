@@ -128,3 +128,34 @@ body.mivp #fxl *,body.mivp .say,body.mivp #hud2 .ch{animation-play-state:paused!
 .cd .pri,.cd .sec{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.cd .pri:hover,.cd .sec:hover{transform:translateY(-2px) scale(1.03)}
 .loop .meds i.on{animation:medbob2 2.4s ease-in-out infinite}@keyframes medbob2{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-8deg)}}
 @media(prefers-reduced-motion:reduce){#fxl .gosplash{display:none}}
+/* ===== Touch controls (phones and tablets) ===== */
+#mpad{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 max(14px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));pointer-events:none;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+body.padon #mpad{opacity:1;transform:none}
+body.padon #mpad>*{pointer-events:auto}
+.dpad{position:relative;width:clamp(132px,34vmin,168px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.2),rgba(255,255,255,.06) 70%);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.35);touch-action:none}
+.dpad.h{aspect-ratio:auto;height:clamp(66px,17vmin,80px);width:clamp(170px,48vmin,220px);border-radius:999px}
+.dpad.v{aspect-ratio:auto;width:clamp(66px,17vmin,80px);height:clamp(150px,40vmin,190px);border-radius:999px}
+.dk{position:absolute;display:grid;place-items:center;width:34%;height:34%;font:900 clamp(16px,4.6vmin,22px)/1 system-ui,sans-serif;font-style:normal;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.5);border-radius:50%;transition:transform .08s,background .12s;pointer-events:none}
+.dk.u{left:33%;top:2%}.dk.d{left:33%;bottom:2%}.dk.l{left:2%;top:33%}.dk.r{right:2%;top:33%}
+.dpad.h .dk{width:auto;aspect-ratio:1;height:84%;top:8%}.dpad.h .dk.l{left:4%}.dpad.h .dk.r{right:4%;left:auto}
+.dpad.v .dk{height:auto;aspect-ratio:1;width:84%;left:8%}.dpad.v .dk.u{top:4%}.dpad.v .dk.d{bottom:4%;top:auto}
+.dk.on{background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.12) 70%);transform:scale(1.12);color:#fff}
+.dpad .hub{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.55) 45%,rgba(200,190,255,.35));box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .06s linear;pointer-events:none}
+.dpad.h .hub,.dpad.v .hub{display:none}
+.abtns{display:grid;grid-template-columns:repeat(2,auto);gap:12px;align-items:end;justify-items:center}
+.abtns.n1{grid-template-columns:auto}
+.ak{display:grid;place-items:center;align-content:center;width:clamp(62px,17vmin,78px);aspect-ratio:1;border-radius:50%;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.5),rgba(255,122,182,.55) 55%,rgba(138,92,255,.6));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .08s,filter .12s}
+.ak:nth-child(2){background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.5),rgba(255,170,80,.6) 55%,rgba(255,90,120,.6))}
+.ak:nth-child(3){background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.5),rgba(70,210,230,.6) 55%,rgba(60,120,255,.6))}
+.ak:nth-child(4){background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.5),rgba(120,230,150,.6) 55%,rgba(30,160,120,.6))}
+.ak span{font:800 clamp(17px,5vmin,22px)/1 Sora,system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ak small{font:700 9.5px/1 Sora,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;opacity:.95;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ak.on{transform:scale(.9);filter:brightness(1.25)}
+.mkb{align-self:flex-end;margin:0 auto;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.12));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:700 15px Sora,system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#mtype{position:fixed;left:-999px;bottom:0;width:10px;height:10px;opacity:0;font-size:16px}
+#padt{position:fixed;z-index:4;right:max(8px,env(safe-area-inset-right));top:46%;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(15,12,35,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:700 15px/1 system-ui,sans-serif;display:none;place-items:center;padding:0;touch-action:manipulation}
+body.padlive #padt{display:grid}
+@media (orientation:landscape) and (max-height:500px){.dpad{width:clamp(120px,30vmin,150px)}.ak{width:clamp(56px,15vmin,68px)}}
+/* phones: roomier start card and readable HUD */
+body.mob .cd .acts .pri{min-height:52px;padding:0 30px;font-size:17px}
+body.mob #hud2{top:max(10px,env(safe-area-inset-top))}
