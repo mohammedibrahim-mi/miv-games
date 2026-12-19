@@ -32,7 +32,7 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
 
 <div id="pgUpd" hidden><div class="wrap"><div class="lhead"><div><div class="kick">Update log</div><h1 class="ph">What's new</h1></div></div><div id="updBody"></div></div></div>
 <div id="pgHome">
- <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured games">
+ <section class="hero" id="hero" hidden aria-hidden="true">
   <div class="bg" id="heroBg"></div>
   <div class="wrap">
    <div class="copy">
@@ -47,7 +47,8 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
   </div>
  </section>
  <main class="wrap">
-  <section class="sec" id="secCont" hidden><div class="sh"><div><h2>Continue playing</h2><p>Pick up where you left off. Progress is saved in your browser.</p></div><div class="nav"></div></div><div class="row" id="rowCont"></div></section>
+  <section class="sec pick" id="secPick"><div class="sh"><div><h2>Choose a game</h2><p>Pick a genre, then tap any game to play.</p></div><a class="more" href="#library" id="pickAll">See all</a></div><div class="pchips" id="pickChips" role="tablist" aria-label="Genres"></div><div class="grid" id="pickGrid"></div></section>
+<section class="sec" id="secCont" hidden><div class="sh"><div><h2>Continue playing</h2><p>Pick up where you left off. Progress is saved in your browser.</p></div><div class="nav"></div></div><div class="row" id="rowCont"></div></section>
   <section class="sec" id="secDaily"><div class="sh"><div><h2>Daily challenge</h2><p>A new game every day. Complete it to keep your streak.</p></div></div><div class="daily" id="daily"></div><div class="mis" id="mis"></div></section>
   <section class="sec"><div class="sh"><div><h2>Trending now</h2><p>The ten games getting the most attention this week, refreshed daily.</p></div><div class="nav"></div></div><div class="row top" id="rowTrend"></div></section>
   <div class="ad adtop" role="complementary" aria-label="Advertisement"><strong>Advertisement</strong>Google AdSense · 728×90 responsive</div>

@@ -554,6 +554,21 @@ body.scrolled header{box-shadow:var(--g-rim),0 14px 40px rgba(90,60,180,.2)}
 .dev:not(.seen) .dtitle,.dev:not(.seen) .dlead,.dev:not(.seen) .dcard{opacity:0}
 @media(max-width:640px){.dcard{flex-direction:column;text-align:center}.drole{letter-spacing:.18em}}
 @media(prefers-reduced-motion:reduce){.dav,.dav img,.dtitle .rb{animation:none}.dev:not(.seen) .dtitle,.dev:not(.seen) .dlead,.dev:not(.seen) .dcard{opacity:1}}
+/* ===== Choose a game (replaces the featured carousel) ===== */
+.hero[hidden]{display:none!important}
+#pgHome>main,#pgHome .wrap:first-of-type{padding-top:8px}
+.pick{margin-top:clamp(18px,3vw,34px)}
+.pick .sh h2{font-size:clamp(28px,4vw,44px)}
+.pchips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchips button{flex:none;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:var(--g-bg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-rim),var(--g-sh);font:600 14px var(--disp);color:var(--tx);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s,box-shadow .25s}
+.pchips button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);font-size:15px;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.pchips button em{font-style:normal;font:700 11px var(--disp);color:var(--mu2)}
+.pchips button:hover{transform:translateY(-2px)}.pchips button:hover span{transform:rotate(-12deg) scale(1.15)}
+.pchips button[aria-selected=true]{background:var(--grad);color:#fff;border-color:#fff;box-shadow:0 8px 20px rgba(255,79,154,.3)}
+.pchips button[aria-selected=true] em{color:rgba(255,255,255,.85)}
+#pickGrid.swap .card{animation:cardin .5s cubic-bezier(.2,.9,.3,1.15) both}
+#pickGrid.swap .card:nth-child(n+2){animation-delay:.03s}#pickGrid.swap .card:nth-child(n+4){animation-delay:.06s}#pickGrid.swap .card:nth-child(n+7){animation-delay:.09s}#pickGrid.swap .card:nth-child(n+10){animation-delay:.12s}
 </style>
 </head>
 <body>
@@ -590,7 +605,7 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
 
 <div id="pgUpd" hidden><div class="wrap"><div class="lhead"><div><div class="kick">Update log</div><h1 class="ph">What's new</h1></div></div><div id="updBody"></div></div></div>
 <div id="pgHome">
- <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured games">
+ <section class="hero" id="hero" hidden aria-hidden="true">
   <div class="bg" id="heroBg"></div>
   <div class="wrap">
    <div class="copy">
@@ -605,7 +620,8 @@ Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'
   </div>
  </section>
  <main class="wrap">
-  <section class="sec" id="secCont" hidden><div class="sh"><div><h2>Continue playing</h2><p>Pick up where you left off. Progress is saved in your browser.</p></div><div class="nav"></div></div><div class="row" id="rowCont"></div></section>
+  <section class="sec pick" id="secPick"><div class="sh"><div><h2>Choose a game</h2><p>Pick a genre, then tap any game to play.</p></div><a class="more" href="#library" id="pickAll">See all</a></div><div class="pchips" id="pickChips" role="tablist" aria-label="Genres"></div><div class="grid" id="pickGrid"></div></section>
+<section class="sec" id="secCont" hidden><div class="sh"><div><h2>Continue playing</h2><p>Pick up where you left off. Progress is saved in your browser.</p></div><div class="nav"></div></div><div class="row" id="rowCont"></div></section>
   <section class="sec" id="secDaily"><div class="sh"><div><h2>Daily challenge</h2><p>A new game every day. Complete it to keep your streak.</p></div></div><div class="daily" id="daily"></div><div class="mis" id="mis"></div></section>
   <section class="sec"><div class="sh"><div><h2>Trending now</h2><p>The ten games getting the most attention this week, refreshed daily.</p></div><div class="nav"></div></div><div class="row top" id="rowTrend"></div></section>
   <div class="ad adtop" role="complementary" aria-label="Advertisement"><strong>Advertisement</strong>Google AdSense · 728×90 responsive</div>
@@ -5774,18 +5790,24 @@ const secIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.for
 function watchSecs(){document.querySelectorAll('.dev:not(.seen),.sh:not(.seen),.mis:not(.seen),.daily:not(.seen),.ust:not(.seen),.stat:not(.seen),.ach:not(.seen),.tl li:not(.seen)').forEach(s=>{if(secIO)secIO.observe(s);else s.classList.add('seen')})}
 new MutationObserver(()=>{clearTimeout(window._ws);window._ws=setTimeout(watchSecs,30)}).observe(document.body,{childList:true,subtree:true});setTimeout(watchSecs,50);
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#view'))return;const n=10;for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';const a=i/n*Math.PI*2+Math.random()*.4,d=26+Math.random()*30;s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;background:hsl(${Math.random()*360},90%,65%)`;document.body.appendChild(s);setTimeout(()=>s.remove(),700)}});
+/* ---- Choose a game ---- */
+let pickCat='All';
+function renderPick(){const chips=['All',...CATS.filter(c=>GAMES.some(g=>g.cat===c))];$('#pickChips').innerHTML=chips.map(c=>`<button role="tab" data-pc="${esc(c)}" aria-selected="${c===pickCat}"><span>${c==='All'?'🎮':(CAT_IC[c]||'⭐')}</span>${esc(c)}<em>${c==='All'?GAMES.length:GAMES.filter(g=>g.cat===c).length}</em></button>`).join('');
+ let L=pickCat==='All'?GAMES.slice().sort((a,b)=>((ORD[a.id]??999)-(ORD[b.id]??999))):GAMES.filter(g=>g.cat===pickCat);if(pickCat==='All'){const fresh=['helix-drop','knife-toss','bubble-pop','hoop-shot','sky-stack','metro-dash','crowd-gates','fruit-merge'].map(i=>BY[i]).filter(Boolean);L=[...fresh,...L.filter(g=>!fresh.includes(g))]}
+ $('#pickGrid').innerHTML=L.slice(0,pickCat==='All'?18:24).map(g=>card(g)).join('');$('#pickAll').href='#library'+(pickCat==='All'?'':'/'+encodeURIComponent(pickCat));$('#pickAll').textContent=pickCat==='All'?'See all '+GAMES.length:'See all '+pickCat}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pickChips button');if(!b)return;pickCat=b.dataset.pc;renderPick();const g=$('#pickGrid');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')});
 /* ---- Cards ---- */
 function card(g,o){o=o||{};const b=D.best[g.id];const tag=o.tag?`<span class="tag ${o.tagc||''}">${esc(o.tag)}</span>`:'';
  return`<a class="card" href="#${g.id}" data-id="${g.id}" aria-label="Play ${esc(g.name)}, ${esc(g.cat)}"><div class="pic"><img src="${cover(g.id)}" alt="" loading="lazy" decoding="async" width="440" height="440">${tag}${b!=null&&b>0?`<span class="pb">Best ${fmt(b)}</span>`:''}${medalHTML(g.id)}<span class="play">${ico('play')}Play</span></div><div class="meta"><span class="t">${esc(g.name)}</span><span class="c">${esc(g.cat)}</span>${o.nodesc?'':`<span class="d">${esc(g.hook)}</span>`}</div></a>`}
 
 /* ---- Home ---- */
 let heroI=0,heroT=null,heroList=[];
-function setHero(i){const dir=i<heroI?-1:1;heroI=(i+heroList.length)%heroList.length;try{const hc=$('#hero');hc.style.setProperty('--hd',dir);hc.classList.remove('hswap');void hc.offsetWidth;hc.classList.add('hswap')}catch(e){}const g=heroList[heroI];$('#heroBg').style.backgroundImage=`url(${cover(g.id)})`;$('#heroArt').src=cover(g.id);$('#heroArt').alt=g.name+' artwork';$('#heroKick').textContent='Featured · '+g.cat;$('#heroTitle').textContent=g.name;$('#heroDesc').textContent=g.hook;
+function setHero(i){if($('#hero').hidden){clearTimeout(heroT);return}const dir=i<heroI?-1:1;heroI=(i+heroList.length)%heroList.length;try{const hc=$('#hero');hc.style.setProperty('--hd',dir);hc.classList.remove('hswap');void hc.offsetWidth;hc.classList.add('hswap')}catch(e){}const g=heroList[heroI];$('#heroBg').style.backgroundImage=`url(${cover(g.id)})`;$('#heroArt').src=cover(g.id);$('#heroArt').alt=g.name+' artwork';$('#heroKick').textContent='Featured · '+g.cat;$('#heroTitle').textContent=g.name;$('#heroDesc').textContent=g.hook;
  const b=D.best[g.id];$('#heroChips').innerHTML=`<span class="chip">${esc(g.imp)}</span><span class="chip">${esc(g.ctl)}</span>`+(b!=null&&b>0?`<span class="chip a">Your best ${fmt(b)}</span>`:'');
  const f=D.fav.includes(g.id);$('#heroFav span').textContent=f?'In your favourites':'Add to favourites';$('#heroFav').setAttribute('aria-pressed',f);
  $$('#heroSel button').forEach((x,k)=>{x.setAttribute('aria-current',k===heroI);x.setAttribute('aria-selected',k===heroI)});clearTimeout(heroT);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)heroT=setTimeout(()=>{if(!$('#hero').classList.contains('held')&&!cur&&page==='home')setHero(heroI+1);else setHero(heroI)},8000)}
 function renderHome(){syncDaily();const used=new Set(),take=(ids,n)=>{const out=[];for(const id of ids){if(out.length>=n)break;if(BY[id]&&!used.has(id)){used.add(id);out.push(BY[id])}}return out};
- heroList=FEATURED.map(id=>BY[id]).filter(Boolean);heroList.forEach(g=>used.add(g.id));
+ heroList=FEATURED.map(id=>BY[id]).filter(Boolean);try{renderPick()}catch(e){}
  $('#heroSel').innerHTML=heroList.map((g,k)=>`<button role="tab" aria-label="${esc(g.name)}" data-k="${k}"><img src="${cover(g.id)}" alt=""><b></b></button>`).join('');setHero(heroI);
  const cont=take(D.recent,12);$('#secCont').hidden=!cont.length;$('#rowCont').innerHTML=cont.map(g=>card(g,{tag:D.last[g.id]!=null?'Last '+fmt(D.last[g.id]):null})).join('');
  try{renderMis()}catch(e){}const dg=dailyGame();used.add(dg.id);const db=D.best[dg.id];$('#daily').innerHTML=`<img src="${cover(dg.id)}" alt=""><div><div class="kick">${esc(dg.cat)} · ${D.daily.done?'Completed today':'Today only'}</div><h3>${esc(dg.name)}</h3><p>${db!=null&&db>0?'Beat your personal best of <strong>'+fmt(db)+'</strong>.':'Post your first score.'} Reward: 100 XP.${D.daily.streak>1?' Streak: '+D.daily.streak+' days.':''}</p>${D.daily.done?'<div class="done">✓ Done. Come back tomorrow for a new game.</div>':''}</div><a class="btn pri" href="#${dg.id}">${ico('play')}${D.daily.done?'Play again':'Take the challenge'}</a>`;

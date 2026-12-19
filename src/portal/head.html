@@ -554,5 +554,20 @@ body.scrolled header{box-shadow:var(--g-rim),0 14px 40px rgba(90,60,180,.2)}
 .dev:not(.seen) .dtitle,.dev:not(.seen) .dlead,.dev:not(.seen) .dcard{opacity:0}
 @media(max-width:640px){.dcard{flex-direction:column;text-align:center}.drole{letter-spacing:.18em}}
 @media(prefers-reduced-motion:reduce){.dav,.dav img,.dtitle .rb{animation:none}.dev:not(.seen) .dtitle,.dev:not(.seen) .dlead,.dev:not(.seen) .dcard{opacity:1}}
+/* ===== Choose a game (replaces the featured carousel) ===== */
+.hero[hidden]{display:none!important}
+#pgHome>main,#pgHome .wrap:first-of-type{padding-top:8px}
+.pick{margin-top:clamp(18px,3vw,34px)}
+.pick .sh h2{font-size:clamp(28px,4vw,44px)}
+.pchips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchips button{flex:none;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:var(--g-bg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-rim),var(--g-sh);font:600 14px var(--disp);color:var(--tx);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s,box-shadow .25s}
+.pchips button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);font-size:15px;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.pchips button em{font-style:normal;font:700 11px var(--disp);color:var(--mu2)}
+.pchips button:hover{transform:translateY(-2px)}.pchips button:hover span{transform:rotate(-12deg) scale(1.15)}
+.pchips button[aria-selected=true]{background:var(--grad);color:#fff;border-color:#fff;box-shadow:0 8px 20px rgba(255,79,154,.3)}
+.pchips button[aria-selected=true] em{color:rgba(255,255,255,.85)}
+#pickGrid.swap .card{animation:cardin .5s cubic-bezier(.2,.9,.3,1.15) both}
+#pickGrid.swap .card:nth-child(n+2){animation-delay:.03s}#pickGrid.swap .card:nth-child(n+4){animation-delay:.06s}#pickGrid.swap .card:nth-child(n+7){animation-delay:.09s}#pickGrid.swap .card:nth-child(n+10){animation-delay:.12s}
 </style>
 </head>
