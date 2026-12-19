@@ -100,7 +100,7 @@ moon-rover|Moon Rover|Driving|Precision landing|Precision lunar landings: boost 
 jeep-safari|Jeep Safari|Driving|Off-road safari|Steer a safari jeep across the savanna and snap photos of animals crossing your path.|Drag to steer · Space to snap
 royal-chess|Royal Chess|Board|Chess|Full 3D chess against an AI that looks two moves ahead, with check, checkmate and promotion.|Tap a piece, tap a green dot
 checkers-3d|Checkers 3D|Board|Checkers|Classic draughts with chain-capture animations and an adaptive AI.|Tap a piece, then a green dot
-carrom-flick|Carrom Flick|Board|Carrom|Flick the striker with real friction and rebounds on a polished board.|Drag striker on baseline; pull back from it and release
+carrom-flick|Carrom Flick|Board|Carrom vs CPU|Play white against a computer opponent with real carrom rules: queen cover, fouls and extra turns.|Drag striker left/right on the baseline; press it and pull back, release to strike
 reversi-orb|Reversi Orb|Board|Reversi|Reversi on a sphere where the edges wrap around.|Tap a yellow dot
 drop-four|Drop Four|Board|Connect four|Drop discs into a rotating tower where lines of four can wrap around.|Drag or arrows to spin, tap a column to drop
 backgammon-bay|Backgammon Bay|Board|Backgammon|Classic backgammon against the computer with highlighted legal moves.|Tap checker, then point
