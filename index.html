@@ -5174,8 +5174,9 @@ function begin(fn){msg.onclick=()=>{msg.onclick=null;hide();T0=performance.now()
 function ok(){return performance.now()-T0>220}
 addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&msg.style.display!=='none'&&msg.onclick){e.preventDefault();msg.onclick()}if(e.code==='KeyP'||(e.code==='Escape'&&msg.style.display==='none'))MIV.send('reqPause')});
 let AC;function beep(f,d,type,v){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.12;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.1));o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.1))}catch(e){}}
-function lights(i){S.add(new THREE.HemisphereLight(0xffffff,0x556677,i||.9));const d=new THREE.DirectionalLight(0xffffff,.8);d.position.set(5,12,7);S.add(d);return d}
-function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,flatShading:true,roughness:.7},o||{}))}
+/* warm key sun + cool sky / warm bounce fill: shapes read clearly and the sun casts the soft shadows set up in the look layer */
+function lights(i){S.add(new THREE.HemisphereLight(0xe4efff,0x8c7a62,(i||.9)*.85));const d=new THREE.DirectionalLight(0xfff0d8,1.05);d.position.set(6,12,5);S.add(d);return d}
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,flatShading:false,roughness:.6,metalness:0},o||{}))}
 let shake=0;const SH=new THREE.Vector3();
 function loop(fn){let last=performance.now();function f(t){requestAnimationFrame(f);const dt=Math.min((t-last)/1000,.05);last=t;if(!paused)fn(dt,t/1000);if(MIV._frame)MIV._frame(dt,paused);const k=Math.min(shake,.45)*(MIV._meta.calm?.35:1);SH.set((Math.random()-.5)*k,(Math.random()-.5)*k,0);if(MIV._introOff)MIV._introOff(SH);C.position.add(SH);if(MIV._pre)MIV._pre();R.render(S,C);if(MIV._post)MIV._post();C.position.sub(SH);if(!paused){shake*=Math.pow(.88,dt*60);if(shake<.002)shake=0}}requestAnimationFrame(f)}
 const keys={};addEventListener('keydown',e=>{keys[e.code]=1;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code)>=0)e.preventDefault()});addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
@@ -5409,6 +5410,72 @@ setTimeout(()=>MIV.send('ready'),60);
  addEventListener('message',e=>{const m=e.data;if(!m||!m.miv||m.t!=='tilt')return;const d=m.d||{};MIV.tilt.on=!!d.on;MIV.tilt.x=+d.x||0;MIV.tilt.y=+d.y||0;
   const T=MIV.tilt,live=T.on&&MIV._started&&!paused;
   set('l',live&&(st.l?T.x<-.12:T.x<-.22));set('r',live&&(st.r?T.x>.12:T.x>.22));set('u',live&&(st.u?T.y>.18:T.y>.3));set('d',live&&(st.d?T.y<-.18:T.y<-.3))});
+})();
+
+/* ===== Look layer: rounded shapes, soft sun shadows, rim light, graded colour and sky =====
+   Applies to every game without changes to game code. Quality "low" keeps shapes lighter and
+   turns shadows off. A game can opt out of one piece by setting MIV.look.<piece>=false at its top. */
+MIV.look={round:true,shadows:true,sky:true,rim:true};
+(function(){
+ const LOW=MIV._meta.q==='low',SEG0=LOW||MOB?1:2;let made=0;
+ /* -- rounded boxes: a subdivided box whose vertices are pulled onto a rounded shell (groups and UVs kept) -- */
+ const BaseBox=THREE.BoxGeometry;
+ class RoundBox extends BaseBox{
+  constructor(w,h,d,ws,hs,ds){w=w===undefined?1:w;h=h===undefined?1:h;d=d===undefined?1:d;
+   const mn=Math.min(w,h,d),mx=Math.max(w,h,d),plain=(ws>1||hs>1||ds>1);
+   const ok=MIV.look.round&&!plain&&mn>0&&mn/mx>.035&&made<4000;
+   const s=!ok?0:(made<700?SEG0:1),n=2*s+1;super(w,h,d,ok?n:ws,ok?n:hs,ok?n:ds);if(!ok)return;made++;
+   const r=Math.min(mn*.15,.22),hw=[w/2,h/2,d/2],ins=hw.map(v=>v-r),pos=this.attributes.position,nor=this.attributes.normal,p=[0,0,0];
+   const map=(v,k)=>{const i=Math.round((v+hw[k])/(2*hw[k])*n);return i<=s?-hw[k]+r*i/s:i>=n-s?hw[k]-r*(n-i)/s:v};
+   for(let i=0;i<pos.count;i++){p[0]=map(pos.getX(i),0);p[1]=map(pos.getY(i),1);p[2]=map(pos.getZ(i),2);
+    const q=[0,0,0];let L=0;for(let k=0;k<3;k++){const c=Math.max(-ins[k],Math.min(ins[k],p[k]));q[k]=p[k]-c;L+=q[k]*q[k];p[k]=c}
+    L=Math.sqrt(L);if(L>1e-7){for(let k=0;k<3;k++)q[k]/=L;pos.setXYZ(i,p[0]+q[0]*r,p[1]+q[1]*r,p[2]+q[2]*r);nor.setXYZ(i,q[0],q[1],q[2])}else pos.setXYZ(i,p[0],p[1],p[2])}
+   this.parameters.widthSegments=ws||1;this.parameters.heightSegments=hs||1;this.parameters.depthSegments=ds||1}}
+ THREE.BoxGeometry=RoundBox;if(THREE.BoxBufferGeometry===BaseBox)THREE.BoxBufferGeometry=RoundBox;
+ /* -- smoother round shapes: games asking for a smooth-ish sphere / cylinder get a smoother one -- */
+ const BaseSph=THREE.SphereGeometry,BaseCyl=THREE.CylinderGeometry,SR=LOW||MOB?22:30;
+ class SmoothSphere extends BaseSph{constructor(r,ws,hs,a,b,c,d){ws=ws||8;hs=hs||6;if(ws>=10&&MIV.look.round){const k=Math.min(SR,Math.max(ws,Math.round(ws*1.5)))/ws;ws=Math.round(ws*k);hs=Math.max(hs,Math.round(hs*k))}super(r,ws,hs,a,b,c,d)}}
+ class SmoothCyl extends BaseCyl{constructor(t,b,h,rs,hs,o,a,l){rs=rs||8;if(rs>=12&&MIV.look.round)rs=Math.min(Math.max(SR+2,rs),Math.max(rs,Math.round(rs*1.6)));super(t,b,h,rs,hs,o,a,l)}}
+ THREE.SphereGeometry=SmoothSphere;if(THREE.SphereBufferGeometry===BaseSph)THREE.SphereBufferGeometry=SmoothSphere;
+ THREE.CylinderGeometry=SmoothCyl;if(THREE.CylinderBufferGeometry===BaseCyl)THREE.CylinderBufferGeometry=SmoothCyl;
+ /* -- shading: soft rim light on lit materials, and a light grade (a touch more saturation) in the tone map -- */
+ const RIM='\n\tif(mivRim>0.0){float mivF=1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);outgoingLight+=diffuseColor.rgb*pow(mivF,3.0)*0.32*mivRim+vec3(pow(mivF,5.0)*0.05*mivRim);}';
+ ['standard','physical'].forEach(k=>{const L=THREE.ShaderLib[k];if(!L)return;const f=L.fragmentShader,m=f.match(/vec3 outgoingLight = [^;]+;/);if(m&&f.indexOf('mivRim')<0)L.fragmentShader='uniform float mivRim;\n'+f.replace(m[0],m[0]+RIM)});
+ const rimU={value:1};THREE.ShaderLib.standard.uniforms.mivRim=rimU;if(THREE.ShaderLib.physical)THREE.ShaderLib.physical.uniforms.mivRim=rimU;
+ const oc=THREE.Material.prototype.onBeforeCompile;
+ /* uniforms are cloned per material from ShaderLib, so point every compiled program at the shared one */
+ THREE.Material.prototype.onBeforeCompile=function(sh,r){if(sh.uniforms&&sh.uniforms.mivRim)sh.uniforms.mivRim=rimU;if(oc)oc.call(this,sh,r)};
+ const TC=THREE.ShaderChunk.tonemapping_pars_fragment,TM='color *= t / m; }';
+ if(MIV._tm&&TC.indexOf(TM)>=0)THREE.ShaderChunk.tonemapping_pars_fragment=TC.replace(TM,'color *= t / m; } float mivL = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ); color = max( mix( vec3( mivL ), color, 1.1 ), 0.0 );');
+ /* -- soft shadows from the strongest sun, fitted each frame to where the camera is looking -- */
+ R.shadowMap.enabled=!LOW;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ let sun=null,own=null,scanN=0;const F=new THREE.Vector3(),D=new THREE.Vector3(),sp=new THREE.Vector3(),st=new THREE.Vector3(),fw=new THREE.Vector3(),SZ=MOB?1024:2048;
+ function scan(){let best=null,bi=0,lit=false;S.traverse(o=>{if(o.isDirectionalLight&&o.visible){if(o.castShadow&&!o.userData.miv)lit=true;if(o.intensity>bi){bi=o.intensity;best=o}}});
+  if(own===null)own=lit;   /* the game already set up its own shadows: leave them alone */
+  if(own)return;sun=best;if(!sun)return;
+  if(!sun.userData.miv){sun.userData.miv=1;sun.castShadow=true;sun.shadow.mapSize.set(SZ,SZ);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=3;if(!sun.target.parent)S.add(sun.target)}
+  S.traverse(o=>{if(!o.isMesh||o.userData.mivS)return;o.userData.mivS=1;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!(m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial))return;
+   o.receiveShadow=true;if(m.transparent&&m.opacity<.7)return;if(m.side===THREE.BackSide)return;const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();
+   const sc=Math.max(o.scale.x,o.scale.y,o.scale.z);if(g.boundingSphere&&g.boundingSphere.radius*sc>60)return;o.castShadow=true})}
+ MIV._shadowScan=()=>{scanN=0;S.traverse(o=>{if(o.userData)o.userData.mivS=0})};
+ /* -- graded sky: the flat background colour becomes a soft vertical gradient (horizon keeps the exact colour, so fog still matches) -- */
+ const bgS=new THREE.Scene(),bgC=new THREE.OrthographicCamera(-1,1,1,-1,0,1),bgU={top:{value:new THREE.Color()},hor:{value:new THREE.Color()}};
+ bgS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:bgU,depthWrite:false,depthTest:false,
+  vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:'uniform vec3 top,hor;varying vec2 vU;void main(){float k=smoothstep(.42,1.,vU.y);vec3 c=mix(hor,top,k*k*(3.-2.*k));float v=distance(vU,vec2(.5,.45));c*=1.-.1*smoothstep(.45,.95,v);gl_FragColor=vec4(c,1.);}'})));
+ const hsl={h:0,s:0,l:0};let bgSaved=null,skyOn=false;
+ const prevPre=MIV._pre,prevPost=MIV._post;
+ MIV._pre=function(){if(prevPre)prevPre();
+  if(!LOW&&MIV.look.shadows&&scanN++%40===0)scan();
+  if(sun&&!own&&MIV.look.shadows&&!LOW){C.getWorldDirection(fw);sp.copy(sun.position);st.copy(sun.target.position);D.copy(sp).sub(st);if(D.lengthSq()<1e-6)D.set(.5,1,.4);D.normalize();
+   const cp=C.getWorldPosition(F).clone();let t=fw.y<-.05?(cp.y-(MIV.look.groundY||0))/-fw.y:18;t=Math.max(4,Math.min(70,t));F.copy(cp).addScaledVector(fw,t*.55);
+   const sz=Math.max(6,Math.min(40,t*.62)),cam=sun.shadow.camera;if(cam.right!==sz){cam.left=-sz;cam.right=sz;cam.top=sz;cam.bottom=-sz;cam.near=.5;cam.far=sz*6;cam.updateProjectionMatrix()}
+   sun.target.position.copy(F);sun.position.copy(F).addScaledVector(D,sz*2.5);sun.target.updateMatrixWorld();sun.userData.mivP=[sp.clone(),st.clone()]}
+  skyOn=MIV.look.sky&&S.background&&S.background.isColor;
+  if(skyOn){const b=S.background;b.getHSL(hsl);bgU.hor.value.copy(b);bgU.top.value.setHSL(hsl.h+(hsl.h>.45&&hsl.h<.75?.012:0),Math.min(1,hsl.s*1.12+.04),hsl.l*(hsl.l>.5?.78:.7));
+   R.autoClear=false;R.setClearColor(b,1);R.clear();R.render(bgS,bgC);bgSaved=b;S.background=null}};
+ MIV._post=function(){if(prevPost)prevPost();if(skyOn){S.background=bgSaved;R.autoClear=true;skyOn=false}
+  if(sun&&sun.userData.mivP){sun.position.copy(sun.userData.mivP[0]);sun.target.position.copy(sun.userData.mivP[1]);sun.target.updateMatrixWorld();sun.userData.mivP=null}};
 })();
 </script>
 <script type="text/plain" id="kitcss">html,body{margin:0;height:100%;overflow:hidden;background:#05060a;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}

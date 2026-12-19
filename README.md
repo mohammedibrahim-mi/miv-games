@@ -35,4 +35,6 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 
 To add a game: create `src/games/<id>.js`, add a line to `data/games.txt`, add `covers/<id>.jpg`, then rebuild. For a new category, also add it to `CATS` in `src/portal/portal.js` and to `CAT_PAL` in `tools/make_cat_art.py`, then run that script.
 
+The engine adds a shared look layer to every game: boxes get rounded bevels, spheres and cylinders get smoother, the strongest sun casts soft shadows that follow the camera, lit materials get a soft rim light, and a flat `S.background` colour is drawn as a graded sky. A game can switch off any part by setting `MIV.look.round`, `MIV.look.shadows`, `MIV.look.sky` or `MIV.look.rim` to `false` at its top. Pass segment counts (for example `new THREE.BoxGeometry(1,1,1,1,1,2)`) to keep one box sharp. The "low" graphics setting turns shadows off.
+
 Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL`.
