@@ -55,7 +55,7 @@ loop((dt,t)=>{
     if(it.fight>.08){it.fight=0;const d=Math.max(1,Math.round(Math.min(n,it.n)*.12));it.n-=d;kills+=d;score+=d;setN(n-d,it.k==='boss'?'The castle guard won':'A red squad wiped you out');it.lb.userData.set(String(Math.max(0,it.n)));MIV.fx(it.m.position.clone().setY(.8).add(track.position),[0xff4d6d,0x3d9bff],6,3);
      for(let q=0;q<d&&it.m.children.length>1;q++)it.m.remove(it.m.children[0]);
      if(it.n<=0&&n>0){it.done=true;track.remove(it.m);phase='run';say(it.k==='boss'?'Castle taken!':'Squad beaten!','#7dffb0',800);if(it.k==='boss'){phase='stairs';stepI=0;bonusMult=1}}}}});
-  if(phase==='stairs'){const sz=fin.z-8+z;const idx=Math.floor((-(sz)+.8)/1.6);if(idx>=stepI&&idx<10){const need=Math.max(1,Math.ceil(level*1.5));if(n>need){stepI=idx+1;bonusMult=stepI;setN(n-need);beep(400+stepI*80,.12,'triangle',.1);MIV.fx(new THREE.Vector3(px,stepI*.5+.6,0),[0xffd36e,0xff8ac4],10,3)}else{finish()}}else if(idx>=10)finish()}
+  if(phase==='stairs'){const sz=fin.z-8+z;const idx=Math.floor((sz+.8)/1.6);if(sz>10*1.6+1.5){finish()}if(idx>=stepI&&idx<10){const need=Math.max(1,Math.ceil(level*1.5));if(n>need){stepI=idx+1;bonusMult=stepI;setN(n-need);beep(400+stepI*80,.12,'triangle',.1);MIV.fx(new THREE.Vector3(px,stepI*.5+.6,0),[0xffd36e,0xff8ac4],10,3)}else{finish()}}else if(idx>=10)finish()}
   hudT()}
  // draw crowd
  const show2=Math.min(n,MAXV);const rad=.35+Math.sqrt(Math.max(n,1))*.17;const y0=phase==='stairs'?stepI*.5:0;
