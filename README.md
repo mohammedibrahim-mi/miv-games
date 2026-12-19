@@ -37,4 +37,13 @@ To add a game: create `src/games/<id>.js`, add a line to `data/games.txt`, add `
 
 The engine adds a shared look layer to every game: boxes get rounded bevels, spheres and cylinders get smoother, the strongest sun casts soft shadows that follow the camera, lit materials get a soft rim light, and a flat `S.background` colour is drawn as a graded sky. A game can switch off any part by setting `MIV.look.round`, `MIV.look.shadows`, `MIV.look.sky` or `MIV.look.rim` to `false` at its top. Pass segment counts (for example `new THREE.BoxGeometry(1,1,1,1,1,2)`) to keep one box sharp. The "low" graphics setting turns shadows off.
 
+### Cricket kit
+
+`src/engine/cricket.js` is appended to the engine at build time and gives every cricket game the same broadcast look and the same rules of physics, as the global `CK`:
+
+- `CK.stadium({night, R})`: mowed outfield, pitch with creases and wear, rope, boards, tiered stands with an instanced crowd, floodlights, sight screens and a big screen (`CK.screen(line1, line2, line3)`).
+- `CK.player({bat, pads, helmet, gloves, keeper, kit, trim})`: a jointed cricketer. `p.pose('drive')` blends to a named pose (stance, backlift, drive, cut, pull, sweep, defend, leave, keep, bowlLoad, bowlRel, throwRel, celebrate and more); arms follow the bat or hand targets by two-bone IK. `p.run` drives a run cycle. `CK.umpire()` adds an umpire with signals.
+- `CK.delivery({bx, bz, speed, swing, turn})`: a ball that swings in the air and seams or spins off the pitch; `CK.aiBat` and `CK.strike` turn timing and shot choice into a struck ball, and `CK.simHit` plays it against the fielders to decide catches, runs, fours and sixes. `CK.bowlGame` is the full bowling game shared by Fast Bowler and Spin Wizard.
+- `CK.sb`, `CK.call`, `CK.com`: scoreboard strip, big call banner and commentary line. `CK.cheer` makes the crowd stand up and roar; `CK.cam.to` moves the camera smoothly.
+
 Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL`.

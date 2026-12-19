@@ -61,18 +61,18 @@ room-remix|Room Remix|Casual|Decor|Decorate rooms whose mood changes with the ti
 tiny-house|Tiny House Escape|Adventure|Escape room|Escape a giant dollhouse by shrinking and growing.|Arrows or buttons · Space jumps
 liquid-layers|Liquid Layers|Puzzle|Water sort|Pour coloured liquids between glass flasks until each holds one colour. Levels add colours as you go.|Tap a flask, then tap where to pour
 fruit-merge|Fruit Merge Drop|Casual|Merge drop|Drop fruit into a jar and merge matching pairs up 11 tiers to a watermelon; chain merges for combos.|Move to aim, tap/Space to drop, Q shake, E pop
-super-over|Super Over|Cricket|Super over|One over, six balls, one target: chase it while the field changes every ball.|Point to aim, tap/Space to swing
-spin-wizard|Spin Wizard|Cricket|Spin bowling|Bowl leg-spin and googlies; draw the ball's drift and turn with your finger.|Swipe up to draw each delivery
-slip-catch|Slip Catch|Cricket|Catching|Dive left and right in the slips to snatch edges at 140 km/h.|Move the gloves with mouse/finger or arrows
-run-out-rush|Run Out Rush|Cricket|Fielding|Field, pick up and throw at the stumps before the batters make their ground.|Drag/WASD to run; press, aim and release to throw
-t20-captain|T20 Captain|Cricket|Cricket manager|Pick bowlers and set fields for a 20-over chase played out in fast highlights.|Pick bowler and field each over
+super-over|Super Over|Cricket|Super over|Chase a target in one over against a computer bowler: read the bounce marker, aim into the gaps, time the swing.|Point to aim (high = loft), tap/Space to swing
+spin-wizard|Spin Wizard|Cricket|Spin bowling|Swipe each ball: length from how far, drift from the curve, turn from the hook. Beat the bat, find the edge, get them stumped.|Swipe up to bowl; Left/Right/Up for preset balls
+slip-catch|Slip Catch|Cricket|Catching|Stand at second slip as edges fly at 140 km/h: shuffle into line and dive for the wide ones.|Move with mouse/finger or arrows, tap/Space to dive
+run-out-rush|Run Out Rush|Cricket|Fielding|Chase it down in the ring, scoop it up and hit the stumps before the batters make their ground.|Hold to run (or WASD); press, aim, release to throw
+t20-captain|T20 Captain|Cricket|Cricket manager|Defend a total over 20 overs: pick bowlers and fields against each batter's weakness, then watch the highlights.|Pick bowler and field each over
 nets-session|Nets Session|Cricket|Shot selection|Read the line and length off a bowling machine and pick the right shot early; a pitch map grades every read.|Leave / Defend / Drive / Cut / Pull (arrows, 1-5)
 beach-cricket|Beach Cricket|Cricket|Running between wickets|Running between the wickets on a beach: pick the shot, then risk the extra run before the throw comes in. The tide slows the fielders.|Aim, pick shot · RUN / BACK (Space, Down)
-fast-bowler|Fast Bowler|Cricket|Pace bowling|Time your run-up rhythm for pace, then pick seam or swing at release.|Tap/Space on the beat, then pick the swing
+fast-bowler|Fast Bowler|Cricket|Pace bowling|Pick swing or seam, aim on the pitch map, hit your delivery stride for pace, and outthink a batter who learns.|Pick delivery, tap pitch to aim, BOWL, tap on the stride
 stump-cam|Stump Cam|Cricket|Third umpire|Be the third umpire: scrub run-out and stumping replays frame by frame and make the call before the clock runs out.|Scrub slider or Left/Right · O out · N not out
-cricket-quiz-arena|Cricket Quiz Arena|Cricket|Cricket trivia|Solve cricket rule puzzles in situations played out on a 3D pitch.|Tap an answer
+cricket-quiz-arena|Cricket Quiz Arena|Cricket|Cricket trivia|Rules questions acted out on the pitch first: LBWs, stumpings, run outs and umpire signals.|Tap an answer
 rain-delay|Rain Delay|Cricket|Groundsman|Be the groundsman: read the rain radar, pull the covers, send the super-sopper and squeeze the overs in before close of play.|C covers · Space play · tap puddles
-book-cricket|Book Cricket 3D|Cricket|Book cricket|The classroom game reimagined with flip physics and page power-ups.|Tap or Space to flip, tap again to stop
+book-cricket|Book Cricket 3D|Cricket|Book cricket|The classroom game on a real desk: curling pages, gold edges, bookmarks, and a tiny pitch that plays every ball out.|Tap or Space to flip, tap again to stop
 traffic-rush|Traffic Rush|Racing|Traffic racer|Weave through highway traffic at sunset; close passes score near-miss bonuses.|Arrows/A-D or hold a side, Up boost, Down brake
 parking-pro|Parking Pro|Driving|Parking|Park in tighter spots each level with real steering, mirrors and cones.|Arrows/WASD or on-screen pedals
 taxi-time|Taxi Time|Driving|Taxi driver|Pick up passengers in a living city; tips depend on smooth driving.|Arrows/WASD or drag to drive

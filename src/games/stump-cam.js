@@ -11,9 +11,9 @@ const bailM=new THREE.MeshStandardMaterial({color:0x1a1d26,emissive:0x000000});c
 /* batter: body follows the bat */
 const bat=new THREE.Group();const blade=new THREE.Mesh(new THREE.BoxGeometry(.1,.04,.6),new THREE.MeshStandardMaterial({color:0xe2c48a,roughness:.6}));blade.position.z=.3;bat.add(blade);const handle=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.3,8),mat(0x1b1f2a));handle.rotation.x=Math.PI/2;handle.position.z=-.12;bat.add(handle);
 const tipM=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color:0xff4fd8}));tipM.position.z=.6;bat.add(tipM);S.add(bat);
-const man=mkPerson(0xf3f4f8,0xb07a52);man.rotation.y=0;const pads=[-1,1].map(s=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.16,.55,.11),mat(0xffffff,{flatShading:false}));p.position.set(s*.11,.34,.06);man.add(p);return p});
+const manP=CK.player({pads:true,helmet:true,gloves:true,kit:0xf3f4f8,trim:0x1f2a6b,helmetCol:0x1f2a6b,skin:0xb07a52});const man=manP.g;const DIVE={lean:.55,hy:-.12,lLf:.95,kL:.7,lRf:-.6,kR:.5,aRf:1.5,aRa:.1,eR:.05,aLf:.5,eL:.4,hp:-.3};let manMode='';
 const foot=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,.3),mat(0x1b1f2a));S.add(foot);
-const keeper=mkPerson(0x2f5bff,0xc98b5e);keeper.position.set(.2,0,1.6);keeper.rotation.y=Math.PI;
+const kp=CK.player({keeper:true,kit:0x2f5bff,trim:0xffd23f,pants:0x1b1f2a,helmet:true,helmetCol:0x1b1f2a});const keeper=kp.g;keeper.position.set(.2,0,1.6);keeper.rotation.y=Math.PI;kp.pose('keep').snap();
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.036,14,10),new THREE.MeshStandardMaterial({color:0xf6f1e6,roughness:.35}));S.add(ball);
 /* ---- incidents ---- */
 const TYPES=['slide','bounce','stump','line'];
@@ -33,7 +33,7 @@ function makeIncident(){const lvl=Math.min(10,1+Math.floor(n/3));const close=Mat
   I.tip=t=>({z:LZ-.55-Math.sin(t*3)*.05,y:.25+Math.sin(t*2)*.06});let tc=0;for(let t=tBack;t<I.T;t+=.001){const f=I.foot(t);if(f.z>LZ&&f.y<=.004){tc=t;break}}I.tCross=tc;const sgn=Math.random()<.5?-1:1;I.tBail=I.tCross+sgn*close*(.35+Math.random()*.9);I.out=I.tBail<I.tCross}
  I.tHit=I.tBail-.025;I.ballFrom=type==='stump'?new THREE.Vector3(.15,.6,1.3):new THREE.Vector3(5+Math.random()*3,1.4,-4+Math.random()*3);I.tBall=Math.max(0,I.tHit-.45);return I}
 function setT(t){tl=Math.max(0,Math.min(inc.T,t));const I=inc,p=I.tip(tl);bat.position.set(.32,.02+p.y,p.z-.6);bat.rotation.x=0;
- const f=I.foot(tl);foot.position.set(I.type==='stump'?-.18:-.25,.04+f.y,f.z);man.position.set(.05,0,(I.type==='stump'?f.z-.25:p.z-1.35));man.rotation.y=I.type==='stump'?Math.PI:0;man.rotation.x=I.type==='stump'?.15:.45;man.position.y=I.type==='stump'?0:-.25;
+ const f=I.foot(tl);foot.position.set(I.type==='stump'?-.18:-.25,.04+f.y,f.z);man.position.set(.05,0,(I.type==='stump'?f.z-.25:p.z-1.35));man.rotation.y=I.type==='stump'?Math.PI:0;man.rotation.x=I.type==='stump'?.15:.45;man.position.y=I.type==='stump'?0:-.25;const mm=I.type==='stump'?'stump':'dive';if(mm!==manMode){manMode=mm;if(mm==='stump')manP.pose('ready').snap();else manP.pose(DIVE).snap();man.position.y=0}manP.run=0;
  const bk=Math.max(0,Math.min(1,(tl-I.tBall)/(I.tHit-I.tBall)));if(tl<I.tBall)ball.visible=false;else{ball.visible=true;if(bk<1)ball.position.lerpVectors(I.ballFrom,new THREE.Vector3(0,.5,0),bk);else ball.position.set(-(tl-I.tHit)*1.5,.5-(tl-I.tHit)*.4,-(tl-I.tHit)*.8)}
  const off=tl>=I.tBail;bails.forEach((b,i)=>{if(off){const k=tl-I.tBail;b.position.set((i?.055:-.055)+(i?1:-1)*k*1.2,.715+k*1.6-k*k*4,-k*.6);b.rotation.y=k*20}else{b.position.set(i?.055:-.055,.715,0);b.rotation.y=0}});
  const led=off&&tl<I.tBail+.5;stM.emissive.setHex(led?0xff2a2a:0);bailM.emissive.setHex(led?0xff2a2a:0);

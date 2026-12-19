@@ -7,14 +7,14 @@ const stand=new THREE.Mesh(new THREE.CylinderGeometry(GR+12,GR+5,7,64,1,true),ne
 for(let i=0;i<120;i++){const a=i/120*Math.PI*2;const r=GR+7.5+Math.random()*3;const c=new THREE.Mesh(new THREE.BoxGeometry(.4,.5,.4),mat([0xff5a5f,0xffc83d,0x2f9bff,0xffffff,0x3ddc84][i%5]));c.position.set(Math.cos(a)*r,1.2+(r-GR-7.5)*.7,Math.sin(a)*r);S.add(c)}
 const rope=new THREE.Mesh(new THREE.TorusGeometry(GR,.08,6,96),mat(0xffffff));rope.rotation.x=Math.PI/2;rope.position.y=.05;S.add(rope);
 const pitch=new THREE.Mesh(new THREE.PlaneGeometry(2.2,9),new THREE.MeshStandardMaterial({color:0xd8c38c,roughness:1}));pitch.rotation.x=-Math.PI/2;pitch.position.y=.02;S.add(pitch);
-mkStumps(4.1);mkStumps(-4.1);
+CK.stumps(4.1);CK.stumps(-4.1);
 /* covers: a tarp that the ground staff pull over the square */
 const tarpG=new THREE.PlaneGeometry(4.2,11,1,1);const tarp=new THREE.Mesh(tarpG,new THREE.MeshStandardMaterial({color:0xf1f3f6,roughness:.35,metalness:.05,side:THREE.DoubleSide}));tarp.rotation.x=-Math.PI/2;tarp.position.y=.12;S.add(tarp);
 const roller=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,11.4,16),new THREE.MeshStandardMaterial({color:0x2f5bff,roughness:.4}));roller.rotation.x=Math.PI/2;roller.position.set(-9,.35,0);S.add(roller);
-const staff=[];for(let i=0;i<4;i++){const p=mkPerson(0x2f9e4f,0xc98b5e);p.scale.setScalar(.8);staff.push(p)}
+const staff=[];for(let i=0;i<4;i++){const p=CK.player({kit:0x2f9e4f,pants:0x2b3448,trim:0xffd23f,capCol:0x2f9e4f,auto:true}).g;p.scale.setScalar(.8);staff.push(p)}
 /* players on the field */
 const players=[];const SPOTS=[[0,-6],[0,5.2],[-6,-8],[7,-7],[-11,0],[11,1],[-6,9],[6,10],[0,-13],[-12,-7],[13,-6],[0,-3.3],[.6,3.4]];
-SPOTS.forEach((s,i)=>{const p=mkPerson(i>=11?0x2f5bff:0xf6f7fb,[0xc98b5e,0x8d5a3b,0xe0b38a][i%3]);p.scale.setScalar(.85);p.userData.home=new THREE.Vector3(s[0],0,s[1]);p.userData.pav=new THREE.Vector3(-GR+1.5+i*.3,0,GR*.0-6+i*.9);p.position.copy(p.userData.pav);players.push(p)});
+SPOTS.forEach((s,i)=>{const p=CK.player({kit:i>=11?0x2f5bff:0xf6f7fb,trim:0x1f2a6b,auto:true,autoFace:true,bat:i>=11,pads:i>=11,helmet:i>=11,gloves:i>=11,skin:[0xc98b5e,0x8d5a3b,0xe0b38a][i%3]}).g;if(i>=11)p.userData.bat=1;p.scale.setScalar(.85);p.userData.home=new THREE.Vector3(s[0],0,s[1]);p.userData.pav=new THREE.Vector3(-GR+1.5+i*.3,0,GR*.0-6+i*.9);p.position.copy(p.userData.pav);players.push(p)});
 /* super sopper */
 const sop=new THREE.Group();const sb=new THREE.Mesh(new THREE.BoxGeometry(1.4,.6,.9),new THREE.MeshStandardMaterial({color:0xffc83d,roughness:.4}));sb.position.y=.55;sop.add(sb);const sr=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.3,16),new THREE.MeshStandardMaterial({color:0x2a2f3a,roughness:.8}));sr.rotation.x=Math.PI/2;sr.position.set(.95,.42,0);sop.add(sr);const cab=new THREE.Mesh(new THREE.BoxGeometry(.6,.5,.8),new THREE.MeshStandardMaterial({color:0x9fd4ff,transparent:true,opacity:.7}));cab.position.set(-.25,1.05,0);sop.add(cab);sop.position.set(12,0,10);S.add(sop);
 /* clouds, rain and puddles */
@@ -44,12 +44,12 @@ loop((dt,t)=>{ui.style.display=st==='play'?'flex':'none';radar.style.display=st=
   spawnT-=dt;if(spawnT<=0){spawnT=Math.max(7,20-day*2)*(.7+Math.random()*.6);spawnCloud(-48)}
   const rainSq=rainAt(0,0);
   covered+=Math.sign(coverTo-covered)*Math.min(Math.abs(coverTo-covered),dt/3.2);tarp.scale.x=Math.max(.001,covered);tarp.position.x=-9+(9)*covered+(-2.1*(1-covered))*0;tarp.position.x=-9+covered*9;roller.position.x=-9+covered*11.1;
-  staff.forEach((p,i)=>{const moving=Math.abs(coverTo-covered)>.01;p.position.set(roller.position.x+.6,0,-4.5+i*3);p.rotation.y=coverTo?Math.PI/2:-Math.PI/2;p.children[2].rotation.x=0});
+  staff.forEach((p,i)=>{const moving=Math.abs(coverTo-covered)>.01;p.position.set(roller.position.x+.6,0,-4.5+i*3);p.rotation.y=coverTo?Math.PI/2:-Math.PI/2});
   if(rainSq>.05&&covered<.9){damage+=rainSq*(1-covered)*dt*7;wetPitch=Math.min(1,wetPitch+rainSq*(1-covered)*dt*.25)}else wetPitch=Math.max(0,wetPitch-dt*(covered>.9?.01:.03));
   pitch.material.color.setRGB(.85-wetPitch*.35,.77-wetPitch*.32,.55-wetPitch*.2);
   if(wantPlay&&!playing){const why=canPlay();if(why){wantPlay=false;say(why,'#ff9f43',1200)}else{stopT+=dt;if(stopT>1.2){playing=true;umpMsg=''}}}
   if(playing){if(rainSq>.12||covered>.02){stopT+=dt;if(stopT>1.6){playing=false;wantPlay=false;say('Umpires take them off!','#ff5a5f',1200);beep(220,.3,'sawtooth',.06)}}else{stopT=0;overT+=dt;if(overT>5.5){overT=0;overs++;score+=10;MIV.score(score);beep(1046,.08,'triangle',.06);say('Over '+overs,'#ffffff',500)}}}
-  players.forEach((p,i)=>{const tgt=playing||wantPlay?p.userData.home:p.userData.pav;tv.copy(tgt).sub(p.position);tv.y=0;const L=tv.length();if(L>.1){tv.multiplyScalar(Math.min(L,6*dt)/L);p.position.add(tv);p.rotation.y=Math.atan2(tv.x,tv.z);p.children[2].rotation.x=0}else p.children[2].rotation.x=0});
+  players.forEach((p,i)=>{const tgt=playing||wantPlay?p.userData.home:p.userData.pav;tv.copy(tgt).sub(p.position);tv.y=0;const L=tv.length();if(L>.1){tv.multiplyScalar(Math.min(L,6*dt)/L);p.position.add(tv);p.rotation.y=Math.atan2(tv.x,tv.z)}});
   clouds.forEach(c=>{if(Math.hypot(c.g.position.x,c.g.position.z)<GR+c.r&&Math.random()<dt*c.inten*.9&&puddles.length<14){const a=Math.random()*Math.PI*2,r=Math.random()*c.r*.8;const x=c.g.position.x+Math.cos(a)*r,z=c.g.position.z+Math.sin(a)*r;if(Math.hypot(x,z)<GR-1&&!(Math.abs(x)<1.6&&Math.abs(z)<5)){const m=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshStandardMaterial({color:0x6fa8d6,roughness:.05,metalness:.3,transparent:true,opacity:.75}));m.rotation.x=-Math.PI/2;m.position.set(x,.04,z);S.add(m);puddles.push({m:m,s:.2})}}});
   puddles.forEach(p=>{p.s=Math.min(1.6,p.s+rainAt(p.m.position.x,p.m.position.z)*dt*.18-dt*.004);p.m.scale.setScalar(Math.max(.05,p.s))});
   if(!sopT&&sopQ.length){sopT=sopQ.shift();if(!puddles.includes(sopT))sopT=null}
