@@ -1,0 +1,123 @@
+# id|name|category|core loop|hook|controls  (order = library order)
+sky-stack|Sky Stack|Skill|Tower climb|Stack through five sky stages to reach space; perfect streaks earn slow-mo, a guide line and mega blocks.|Tap/Space to drop
+orbit-drift|Orbit Drift|Racing|Zig-zag drift|One-tap drifting on a floating sky road, with gems that reward risky corners.|Tap or Space to switch direction
+black-hole-bloom|Black Hole Bloom|Action|Hole swallowing|Eat a miniature city in 60 seconds. Growing changes which objects you can swallow and which ones block you.|Drag or WASD
+crystal-slice|Crystal Slice|Arcade|Fruit slicing|Swipe through 3D crystals. Every extra crystal in one swipe is worth more. Dark bombs end the run.|Swipe
+sumo-bumpers|Sumo Bumpers|Action|Party brawler|Shove bots off a shrinking arena with a dash. Every wave adds one more bot.|WASD or drag, Space or double-tap to dash
+hookline|Hookline|Skill|Swing and hook|Swing down a lava canyon by grappling glowing pillar tops.|Hold to grapple, release to fly
+market-merge|Market Merge|Strategy|Shop management|Run a floating island market where merging stalls unlocks new goods.|Tap two matching stalls
+block-bloom|Block Bloom 3D|Puzzle|Block puzzle|Drop shapes into a 3D cube and clear full layers in any direction.|Arrows/swipe to move, Q/E rotate, Space drop
+trick-door|Trick Door|Skill|Troll platformer|A platformer whose rules change every attempt, and it tells you the rule after you fail.|Arrows or buttons · Space jump
+crowd-gates|Crowd Gates|Arcade|Crowd runner|Grow your crowd through maths gates, beat red squads, storm the castle and climb the bonus stairs.|Drag or arrows to steer
+hill-hopper|Hill Hopper|Driving|Hill climb|Drive a wobbly buggy over endless hills. Manage fuel, flip in the air for bonus points and don't land on your head.|Right/D gas, Left/A brake, or hold screen sides
+garage-tune|Garage Tune|Racing|Car tuning|Tune grip, weight and gearing and see the change instantly on a ghost lap.|Sliders, then steer
+goal-duel|Goal Duel|Sports|Penalty shooters|Take turns shooting and diving in one-screen penalty duels.|Swipe to shoot · tap to dive
+rooftop-hop|Rooftop Hop|Skill|Climbing|Climb a tower of rooftops by timing jumps while a tide rises below.|Hold left/right side, release to jump
+neon-dodge|Neon Dodge|Arcade|Neon dodger|Dodge patterns synced to the beat of a procedural soundtrack.|Arrows/WASD or drag
+runway-zero|Runway Zero|Skill|Plane landing|Land planes on moving carriers, roads and rooftops in crosswind.|Drag or arrows · Space throttle
+brain-flip|Brain Flip|Puzzle|Trick puzzles|Every puzzle has a hidden 3D side; rotate the scene to find the answer.|Drag to rotate · tap answer
+night-shift|Night Shift|Adventure|Horror escape|Light-and-sound stealth through a closed museum, with tension instead of jump scares.|WASD or drag · Shift runs
+cliff-hotel|Cliff Hotel|Strategy|Hotel tycoon|Build a hotel down a cliff; guests need lifts, views and quiet.|Pick a block, tap a slot
+juice-cannon|Juice Cannon|Arcade|Fruit games|Fire fruit into blenders on moving belts to fill exact recipes.|Aim and tap
+mad-hauler|Mad Hauler|Physics|Drive mad|Haul fragile cargo over collapsing bridges you can partly rebuild.|Gas and brake · F fix
+dojo-duel|Dojo Duel|Sports|Karate fighter|Two-button martial arts where a well-timed block reflects the hit.|Strike and Block buttons (F/D)
+track-sketch|Track Sketch|Racing|Racing masters|Draw your own track and race AI drivers on it seconds later.|Draw, then steer
+paint-prank|Paint Prank|Casual|Prankster|Splash paint on a moving parade without the guards seeing you.|Tap a float
+style-studio|Style Studio|Casual|Dress up|Design outfits on a turntable model and send them down a runway.|Tap the panel · Runway
+planet-pop|Planet Pop|Physics|Planet destruction|Crack planets with gravity tools and watch the debris form rings.|Tap the planet with tools
+seesaw-stack|Seesaw Stack|Physics|Physics balance|Balance odd objects on a seesaw tower while the wind changes.|Aim and tap to drop
+sky-rail|Sky Rail|Skill|Rail builder|Lay track in real time ahead of a speeding train.|Drag ahead of the train or arrows
+salon-spin|Salon Spin|Casual|Beauty salon|Cut and style hair with physics strands to fill timed orders.|Pick a tool, drag on hair
+long-shot|Long Shot|Action|Sniper|Sniper puzzles in a toy diorama where the dart flies slowly and you steer it.|Aim, tap, then steer the dart
+shape-carve|Shape Carve|Skill|Perfect shape|Burn away a spinning wooden block with a laser until it matches a silhouette.|Hold to burn with the laser
+flag-front|Flag Front|Strategy|Country war|Territory war on a hex globe in 5-minute matches.|Tap yours, then a neighbour
+wall-rider|Wall Rider|Racing|Stunt car|Collect stars in a car that can drive up walls and across ceilings.|Steer · gas and brake
+ludo-loop|Ludo Loop|2 Player|Ludo|Ludo on a circular track with power tiles and a 10-minute cap.|Tap to roll, tap a token
+serpent-lanes|Serpent Arena|Action|Snake arena|Slither, eat and grow; make rivals crash into your body and feast on what they leave behind.|Steer with mouse/finger/arrows, hold to boost
+needle-hunt|Needle Hunt|Puzzle|Hidden object|Find a hidden item in a haystack you can rake and blow apart.|Drag tools · tap the needle
+dead-zone|Dead Zone|Action|Zombie io|Survive a zombie horde with an AI partner while the safe zone moves every minute.|WASD and mouse or two thumbs
+slipstream|Slipstream|Racing|3D racing|Racing where drafting behind rivals charges a boost.|Steer · Space boost
+chain-pals|Chain Pals|2 Player|Co-op bomber|Co-op bomb puzzles where two players chain explosions.|WASD+F and arrows+Enter
+key-escape|Key Escape|Skill|Keyboard escape|Escape a rising slime by typing words that become platforms.|Type
+prism-obby|Prism Obby|Adventure|Obby|An obstacle course where platforms only appear when you match their colour.|WASD · Space · Q/E colours
+voxel-isles|Voxel Isles|Adventure|Block building|Build-and-survive voxel islands where the sea rises a little each night.|WASD or drag · tap blocks · Space jump
+back-halls|Back Halls|Adventure|Backrooms|Calm exploration of endless office halls with a map you draw yourself.|W/S walk · A/D turn · M marks
+wall-camo|Wall Camo|2 Player|Hide and seek|Hide by painting yourself to match the walls before the seeker turns.|Move and pick a colour
+stick-siege|Stick Siege|Strategy|Stickman battle|Draw stick soldiers; the shape you draw sets their stats.|Draw a stroke to summon
+cops-chase|Cops Chase|Driving|Police vs thief|Play either side of a chase in a city that rebuilds every round.|Arrows or drag
+convoy|Convoy|Driving|Cargo simulator|Lead a three-truck convoy through gates; each truck follows your exact path.|Steer · gas and brake
+clean-sweep|Clean Sweep|Casual|Cleaning|Satisfying clean-up of a messy school with tools that unlock as you go.|Drag to mop · tools 1-3
+dig-front|Dig Front|Action|Block shooter|A voxel shooter where every wall can be dug out.|WASD · drag look · tap shoots
+spin-pong|Spin Pong|Sports|Ping pong|Table tennis with real topspin and backspin from the shape of your swipe.|Move bat · swipe to hit
+fog-town|Fog Town Mystery|Adventure|Mystery|Detective puzzles in a foggy seaside carnival.|WASD or drag · tap a suspect
+dino-romp|Dino Romp|Adventure|Dino simulator|Grow from a baby dino through three eras.|WASD or drag
+drag-street|Drag Street|Racing|Street racing|Drag racing decided by launch control and shift timing.|Tap on green · tap to shift
+shadow-dash|Shadow Dash|Arcade|Tap runner|A tap-to-jump runner where your shadow is a second runner you also control.|Tap top half or bottom half
+crash-derby|Crash Derby|Physics|Demolition cars|Destruction derby with parts that fall off and quick repairs.|Steer · gas and reverse
+flop-shot|Flop Shot|Physics|Ragdoll|Launch a ragdoll through a trick-shot course for distance and style.|Drag back and release
+dusk-dogfight|Dusk Dogfight|Action|Air combat|Arcade dogfights over a sunset desert.|Arrows/WASD or drag · Shift boost
+tank-arc|Tank Arc|2 Player|Tank battle|Turn-based tanks on terrain that deforms, with wind.|Drag to aim and release
+room-remix|Room Remix|Casual|Decor|Decorate rooms whose mood changes with the time of day.|Tap item, drag to place
+tiny-house|Tiny House Escape|Adventure|Escape room|Escape a giant dollhouse by shrinking and growing.|Arrows or buttons · Space jumps
+liquid-layers|Liquid Layers|Puzzle|Water sort|Pour coloured liquids between glass flasks until each holds one colour. Levels add colours as you go.|Tap a flask, then tap where to pour
+fruit-merge|Fruit Merge Drop|Casual|Merge drop|Drop fruit into a jar and merge matching pairs up 11 tiers to a watermelon; chain merges for combos.|Move to aim, tap/Space to drop, Q shake, E pop
+super-over|Super Over|Cricket|Super over|One over, six balls, one target: chase it while the field changes every ball.|Point to aim, tap/Space to swing
+spin-wizard|Spin Wizard|Cricket|Spin bowling|Bowl leg-spin and googlies; draw the ball's drift and turn with your finger.|Swipe up to draw each delivery
+slip-catch|Slip Catch|Cricket|Catching|Dive left and right in the slips to snatch edges at 140 km/h.|Move the gloves with mouse/finger or arrows
+run-out-rush|Run Out Rush|Cricket|Fielding|Field, pick up and throw at the stumps before the batters make their ground.|Drag/WASD to run; press, aim and release to throw
+t20-captain|T20 Captain|Cricket|Cricket manager|Pick bowlers and set fields for a 20-over chase played out in fast highlights.|Pick bowler and field each over
+nets-session|Nets Session|Cricket|Shot selection|Read the line and length off a bowling machine and pick the right shot early; a pitch map grades every read.|Leave / Defend / Drive / Cut / Pull (arrows, 1-5)
+beach-cricket|Beach Cricket|Cricket|Running between wickets|Running between the wickets on a beach: pick the shot, then risk the extra run before the throw comes in. The tide slows the fielders.|Aim, pick shot · RUN / BACK (Space, Down)
+fast-bowler|Fast Bowler|Cricket|Pace bowling|Time your run-up rhythm for pace, then pick seam or swing at release.|Tap/Space on the beat, then pick the swing
+stump-cam|Stump Cam|Cricket|Third umpire|Be the third umpire: scrub run-out and stumping replays frame by frame and make the call before the clock runs out.|Scrub slider or Left/Right · O out · N not out
+cricket-quiz-arena|Cricket Quiz Arena|Cricket|Cricket trivia|Solve cricket rule puzzles in situations played out on a 3D pitch.|Tap an answer
+rain-delay|Rain Delay|Cricket|Groundsman|Be the groundsman: read the rain radar, pull the covers, send the super-sopper and squeeze the overs in before close of play.|C covers · Space play · tap puddles
+book-cricket|Book Cricket 3D|Cricket|Book cricket|The classroom game reimagined with flip physics and page power-ups.|Tap or Space to flip, tap again to stop
+traffic-rush|Traffic Rush|Racing|Traffic racer|Weave through highway traffic at sunset; close passes score near-miss bonuses.|Arrows/A-D or hold a side, Up boost, Down brake
+parking-pro|Parking Pro|Driving|Parking|Park in tighter spots each level with real steering, mirrors and cones.|Arrows/WASD or on-screen pedals
+taxi-time|Taxi Time|Driving|Taxi driver|Pick up passengers in a living city; tips depend on smooth driving.|Arrows/WASD or drag to drive
+drift-school|Drift School|Racing|Drift lessons|Learn to drift through lessons scored on angle, line and smoke.|Arrows/WASD, Space for handbrake
+license-test|License Test|Driving|Driving test|Pass a driving test with signals, lane discipline and a strict examiner.|Gas/brake, Q/E to signal, arrows to change lane
+tow-truck|Tow Truck|Driving|Towing|Tow broken cars through traffic without swinging into anyone.|Arrows/WASD or the pedals
+pipe-flow|Pipe Flow|Puzzle|Pipe connect|Rotate 3D pipe pieces so water reaches every house before the timer runs out.|Tap pipes to rotate
+gear-works|Gear Works|Puzzle|Gear puzzle|Place gears so every clock face turns the right way.|Tap pegs to add or remove gears
+block-slide|Block Slide|Puzzle|Unblock|Slide blocks to free the red car from a crowded 3D car park.|Drag cars along their lanes
+color-cubes|Colour Cubes|Puzzle|Twisty cube|A 2×2 twisty cube that scrambles a little more every level.|Face buttons or R L U D F B
+mirror-lab|Mirror Lab|Puzzle|Light puzzle|Bounce lasers off mirrors to hit every crystal in the room.|Tap mirrors to flip them
+tile-trail|Tile Trail|Puzzle|One-line path|Visit every tile once on floating islands that crumble behind you.|Arrows/WASD, swipe or tap a neighbouring tile
+nut-bolt-sort|Bolt Jam|Puzzle|Screw puzzle|Unscrew bolts in the right order: plates swing on their last screw, and screws must find a matching colour box before the tray fills.|Tap a screw
+knot-free|Knot Free|Puzzle|Untangle|Untangle 3D ropes by dragging their ends past each other.|Drag the knots
+box-fold|Box Fold|Puzzle|Paper fold|Pick the flat net that folds into exactly the turning target box.|Tap a net · drag the box
+shadow-fit|Shadow Fit|Puzzle|Shadow puzzle|Rotate an object until its shadow matches the shape on the wall.|X/Y/Z buttons or keys to turn the shape
+jigsaw-3d|Jigsaw 3D|Puzzle|Jigsaw|Jigsaws that assemble into 3D landmarks with a satisfying final click.|Drag pieces onto the board
+sudoku-blocks|Sudoku Blocks|Puzzle|Sudoku|Sudoku with coloured blocks dropped into a 3D grid.|Tap a square, then a number
+bridge-builder|Bridge Builder|Puzzle|Bridge puzzle|Strengthen a bridge deck with wooden beams, then watch a truck test it.|Tap two points · Test
+maze-roll|Maze Roll|Puzzle|Tilt maze|Tilt a wooden labyrinth to roll a marble past the holes.|Arrows/WASD or drag to tilt
+lock-pick|Lock Pick|Puzzle|Combination lock|Crack mechanical locks by feeling pin clicks and reading clues.|Drag/arrows to turn, SET or Space to lock in
+star-connect|Star Connect|Puzzle|Dot connect|Join same-coloured stars without crossing lines in 3D constellations.|Drag from star to star
+metro-dash|Metro Dash|Arcade|Subway runner|Run on train roofs, roll under signs and chain power-ups; every run brings a new challenge.|Swipe or arrows: change track, jump, roll
+moon-rover|Moon Rover|Driving|Precision landing|Precision lunar landings: boost over trenches and stop dead on glowing pads, scoring bull's-eyes to refuel.|Right gas, Left brake, Space/Up boost
+jeep-safari|Jeep Safari|Driving|Off-road safari|Steer a safari jeep across the savanna and snap photos of animals crossing your path.|Drag to steer · Space to snap
+royal-chess|Royal Chess|Board|Chess|Full 3D chess against an AI that looks two moves ahead, with check, checkmate and promotion.|Tap a piece, tap a green dot
+checkers-3d|Checkers 3D|Board|Checkers|Classic draughts with chain-capture animations and an adaptive AI.|Tap a piece, then a green dot
+carrom-flick|Carrom Flick|Board|Carrom|Flick the striker with real friction and rebounds on a polished board.|Drag striker on baseline; pull back from it and release
+reversi-orb|Reversi Orb|Board|Reversi|Reversi on a sphere where the edges wrap around.|Tap a yellow dot
+drop-four|Drop Four|Board|Connect four|Drop discs into a rotating tower where lines of four can wrap around.|Drag or arrows to spin, tap a column to drop
+backgammon-bay|Backgammon Bay|Board|Backgammon|Classic backgammon against the computer with highlighted legal moves.|Tap checker, then point
+go-garden|Go Garden|Board|Go|A gentle 9×9 Go board where captured stones grow into flowers.|Tap a crossing; Pass button
+mancala-river|Mancala River|Board|Mancala|Sow seeds along a river board with smooth counting animations.|Tap one of your pits
+dominoes-duel|Dominoes Duel|Board|Dominoes|Fast dominoes duels on a 3D table against a clever AI.|Tap a tile to play it
+star-hop|Star Hop|Board|Chinese checkers|Hop marbles across a star board in long chain jumps.|Tap a marble, then a green dot
+knight-tour|Knight Tour|Board|Chess puzzle|Visit every square once with a knight on boards of growing size.|Tap a yellow dot; Undo and Hint buttons
+mill-masters|Mill Masters|Board|Nine men's morris|Form mills to remove your rival's pieces in the classic strategy game.|Tap points to place, move and remove
+helix-drop|Helix Drop|Arcade|Tower drop|Spin the tower so a bouncing ball drops through the gaps; three clean drops make a fireball.|Drag or arrows to spin
+knife-toss|Knife Toss|Skill|Knife throwing|Throw knives into a spinning log without hitting the ones already stuck; every fifth log is a boss.|Tap/Space to throw
+hoop-shot|Hoop Shot|Sports|Basketball shooting|Swipe to shoot hoops against the clock; swishes add time and three in a row puts you on fire.|Swipe up to shoot, or hold Space
+bubble-pop|Bubble Pop|Puzzle|Bubble shooter|Aim and pop bubbles in groups of three, drop hanging clusters for bonus, and beat the falling ceiling.|Aim and tap/Space to shoot, S to swap
+turf-paint|Turf Paint|Strategy|Territory capture|Draw loops out of your zone to claim the board; cut rivals' trails to knock them out.|Arrows or drag to steer
+archery|Archery|Sports|Target archery|Draw, aim into the wind and loose: ten arrows a round to reach farther, sliding targets.|Aim with mouse/finger, hold and release to shoot
+mini-golf|Mini Golf|Sports|Mini golf|Nine playful holes with windmills, bumpers, sand, water and slopes; beat par and chase a hole in one.|Drag back to aim and putt, or arrows and hold Space
+sky-glide|Sky Glide|Skill|Flap through gaps|Tap to flap a paper plane through tightening gates; close shaves score extra and three stars charge a shield.|Tap/Space to flap
+brick-breaker|Brick Breaker|Arcade|Paddle and ball|Smash brick patterns with a paddle and ball; catch multi-ball, laser and wide-paddle power-ups.|Move mouse/finger or arrows, tap/Space to launch
+mole-mayhem|Mole Mayhem|Arcade|Whack-a-mole|Whack moles before they hide: gold pays big, helmets take two hits, clocks add time and bombs cost it.|Tap moles, or Q W E / A S D / Z X C
+color-hop|Color Hop|Skill|Colour matching hops|Hop upward through spinning rings, bars and crosses, passing only through your own colour.|Tap/Space to hop

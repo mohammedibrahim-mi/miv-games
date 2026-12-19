@@ -1,0 +1,25 @@
+S.background=new THREE.Color(0x1d2a5c);lights(1.1);
+const pts=[],idx={};for(let q=-8;q<=8;q++)for(let r=-8;r<=8;r++){const s=-q-r;if(Math.abs(s)>8)continue;const t1=q>=-4&&r>=-4&&s>=-4,t2=q<=4&&r<=4&&s<=4;if(t1||t2){idx[q+','+r]=pts.length;pts.push({q:q,r:r})}}
+const K=.62;function pos(p){return new THREE.Vector3((p.q+p.r/2)*K,0,p.r*K*.866)}
+const base=new THREE.Mesh(new THREE.CylinderGeometry(7.4,7.4,.4,6),mat(0x3a2a7a));base.rotation.y=Math.PI/6;base.position.y=-.25;S.add(base);
+const holes=pts.map((p,i)=>{const h=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.05,12),mat(p.r>=5?0x7a2a3a:p.r<=-5?0x2a4a7a:0x14103a));h.position.copy(pos(p));h.position.y=.01;h.userData.i=i;S.add(h);return h});
+const DIR=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];function nbI(i,d){const p=pts[i];const k=(p.q+d[0])+','+(p.r+d[1]);return idx[k]===undefined?-1:idx[k]}
+let O=new Array(pts.length).fill(0),M=new Array(pts.length).fill(null),st='menu',turn=1,sel=-1,targets=[],busy=false,moves=0;
+const MG=new THREE.SphereGeometry(.24,16,12),PM=mat(0xff5a5f,{roughness:.2}),AM=mat(0x35e0ff,{roughness:.2});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.3,.04,8,20),new THREE.MeshBasicMaterial({color:0xffd23f}));ring.rotation.x=Math.PI/2;ring.visible=false;S.add(ring);const marks=[];
+function reach(i){const out=new Set();DIR.forEach(d=>{const n=nbI(i,d);if(n>=0&&!O[n])out.add(n)});const seen=new Set([i]),q=[i];while(q.length){const c=q.shift();DIR.forEach(d=>{const m=nbI(c,d);if(m<0||!O[m])return;const p=pts[m];const t=idx[(p.q+d[0])+','+(p.r+d[1])];if(t!==undefined&&!O[t]&&!seen.has(t)){seen.add(t);out.add(t);q.push(t)}})}out.delete(i);return[...out]}
+function goalOf(p){return p===1?(i=>pts[i].r<=-5):(i=>pts[i].r>=5)}
+function won(p){const g=goalOf(p);let c=0;O.forEach((o,i)=>{if(o===p&&g(i))c++});return c===10}
+function render(){M.forEach(m=>m&&S.remove(m));M=O.map((o,i)=>{if(!o)return null;const m=new THREE.Mesh(MG,o===1?PM:AM);m.position.copy(pos(pts[i]));m.position.y=.24;S.add(m);return m})}
+function progress(p){let s=0;O.forEach((o,i)=>{if(o===p)s+=p===1?(8-pts[i].r):(pts[i].r+8)});return s}
+function aiMove(){let best=null,bv=-1e9;O.forEach((o,i)=>{if(o!==-1)return;const r0=pts[i].r;reach(i).forEach(t=>{const dr=pts[t].r-r0;let v=dr*3+(r0<-4?2:0)-Math.abs(pts[t].q+pts[t].r/2)*.15+Math.random()*.5;if(pts[i].r>=5&&dr<=0)v-=6;if(v>bv){bv=v;best=[i,t]}})});return best}
+function doMove(f,t){O[t]=O[f];O[f]=0;const m=M[f];M[t]=m;M[f]=null;m.userData.to=pos(pts[t]);m.userData.t=0;m.userData.from=m.position.clone();beep(O[t]===1?620:420,.07,'triangle',.06);moves++}
+function hudT(){hud.textContent=(turn===1?'Your move (red)':'Rival is thinking…')+'   ·   In the far corner: you '+O.filter((o,i)=>o===1&&goalOf(1)(i)).length+'/10, rival '+O.filter((o,i)=>o===-1&&goalOf(-1)(i)).length+'/10'}
+function clearMarks(){marks.forEach(m=>S.remove(m));marks.length=0}
+function endCheck(){if(won(1)||won(-1)||moves>=240){st='over';const me=won(1)||(!won(-1)&&progress(1)>=progress(-1));MIV.over(me?100+Math.max(0,120-moves):Math.round(progress(1)/2));setTimeout(()=>{show(me?'You win!':'Rival wins','Tap to play again');begin(start)},800);return true}return false}
+tapUp(()=>{if(st!=='play'||turn!==1||busy)return;const h=pick3(holes.concat(M.filter(Boolean)));if(!h)return;let i=h.o.userData.i;if(i===undefined)i=M.indexOf(h.o);if(i<0)return;
+ if(sel>=0&&targets.includes(i)){clearMarks();ring.visible=false;doMove(sel,i);sel=-1;if(endCheck())return;turn=-1;hudT();busy=true;setTimeout(()=>{const m=aiMove();if(m)doMove(m[0],m[1]);busy=false;if(endCheck())return;turn=1;hudT()},450);return}
+ if(O[i]===1){sel=i;targets=reach(i);clearMarks();targets.forEach(t=>{const k=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.04,12),new THREE.MeshBasicMaterial({color:0x3dff8a}));k.position.copy(pos(pts[t]));k.position.y=.04;S.add(k);marks.push(k)});ring.visible=true;ring.position.copy(pos(pts[i]));ring.position.y=.05;beep(700,.03,'triangle',.04)}});
+function start(){O=new Array(pts.length).fill(0);pts.forEach((p,i)=>{if(p.r>=5)O[i]=1;if(p.r<=-5)O[i]=-1});render();turn=1;busy=false;sel=-1;moves=0;clearMarks();ring.visible=false;st='play';hudT();MIV.start()}
+pts.forEach((p,i)=>{if(p.r>=5)O[i]=1;if(p.r<=-5)O[i]=-1});render();show('Star Hop','Chinese checkers on a star. Move all 10 red marbles into the far blue corner before your rival fills yours. Step to a neighbouring hole, or hop over any marble into the empty hole beyond, chaining as many hops as you can in one move.');begin(start);
+loop(dt=>{M.forEach(m=>{if(m&&m.userData.to){m.userData.t=Math.min(1,m.userData.t+dt*4);m.position.lerpVectors(m.userData.from,m.userData.to,m.userData.t);m.position.y=.24+Math.sin(m.userData.t*Math.PI)*.5;if(m.userData.t>=1){m.position.y=.24;m.userData.to=null}}});ring.rotation.z+=dt*2;const asp=C.aspect,d=asp<1?17/asp:13;C.position.set(0,d,d*.55);C.lookAt(0,-.4,.4)});

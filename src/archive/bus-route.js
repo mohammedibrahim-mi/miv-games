@@ -1,0 +1,28 @@
+S.background=new THREE.Color(0xbfe6ff);S.fog=new THREE.Fog(0xbfe6ff,50,160);lights(1);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(8,3000),mat(0x4a4f5c));road.rotation.x=-Math.PI/2;road.position.z=-1400;S.add(road);
+const walk=new THREE.Mesh(new THREE.PlaneGeometry(4,3000),mat(0xc9cdd6));walk.rotation.x=-Math.PI/2;walk.position.set(6,.05,-1400);S.add(walk);
+const grass=new THREE.Mesh(new THREE.PlaneGeometry(200,3000),mat(0x7cc35a));grass.rotation.x=-Math.PI/2;grass.position.set(0,-.02,-1400);S.add(grass);
+for(let i=0;i<300;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(.15,3),mat(0xffffff));d.rotation.x=-Math.PI/2;d.position.set(0,.02,-i*10);S.add(d);if(i%3===0){const hgt=5+Math.random()*12;const b=new THREE.Mesh(new THREE.BoxGeometry(6,hgt,8),mat([0xff6b6b,0xffd166,0x4ecdc4,0x5a6cff,0xf78c6b,0xb48cff][i%6]));b.position.set(13+Math.random()*3,hgt/2,-i*10);S.add(b);const b2=b.clone();b2.position.x=-12-Math.random()*4;S.add(b2)}}
+const bus=new THREE.Group();const bb=new THREE.Mesh(new THREE.BoxGeometry(2.5,2.6,10),mat(0xff5a1f,{roughness:.4}));bb.position.y=1.6;bus.add(bb);const win=new THREE.Mesh(new THREE.BoxGeometry(2.55,.8,9),mat(0x1a2238,{roughness:.2}));win.position.set(0,2.2,.2);bus.add(win);
+const door=new THREE.Mesh(new THREE.BoxGeometry(.05,1.8,1.2),mat(0xffd23f,{emissive:0x332200}));door.position.set(1.28,1.2,-3.2);bus.add(door);[[-1.2,3.4],[1.2,3.4],[-1.2,-3.4],[1.2,-3.4]].forEach(p=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.4,14),mat(0x111111));w.rotation.z=Math.PI/2;w.position.set(p[0],.55,p[1]);bus.add(w)});bus.position.x=2;S.add(bus);
+let stops=[],lights2=[],st='menu',z=0,v=0,next=0,dwell=0,pts=0,clock=0,late=0,missed=0,stopped=false;
+function mkStops(){stops.forEach(s=>S.remove(s.g));lights2.forEach(l=>S.remove(l.g));stops=[];lights2=[];let zz=-70;for(let i=0;i<14;i++){const g=new THREE.Group();const bay=new THREE.Mesh(new THREE.PlaneGeometry(3,2),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.7}));bay.rotation.x=-Math.PI/2;bay.position.set(3,.03,0);g.add(bay);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3,8),mat(0x555555));pole.position.set(4.6,1.5,0);const sgn=new THREE.Mesh(new THREE.BoxGeometry(.1,.9,.9),mat(0x2f5bff));sgn.position.set(4.6,3,0);g.add(pole,sgn);
+  for(let k=0;k<2+Math.floor(Math.random()*3);k++){const p=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,1.6,8),mat([0xff5a5f,0x3dd68c,0xb46cff][k%3]));p.position.set(5.3+k*.6,.8,(Math.random()-.5)*1.5);g.add(p)}
+  g.position.z=zz;S.add(g);stops.push({z:zz,g:g,due:Math.abs(zz)/9+6});
+  if(i%2===1){const lg=new THREE.Group();const po=new THREE.Mesh(new THREE.BoxGeometry(.3,4,.3),mat(0x333333));po.position.y=2;const lamp=new THREE.Mesh(new THREE.SphereGeometry(.35,10,8),new THREE.MeshBasicMaterial({color:0x3dff8a}));lamp.position.y=4.2;const line=new THREE.Mesh(new THREE.PlaneGeometry(8,.3),mat(0xffffff));line.rotation.x=-Math.PI/2;line.position.set(-4.1,.03,1);lg.add(po,lamp,line);lg.position.set(4.1,0,zz-60);S.add(lg);lights2.push({g:lg,lamp:lamp,z:zz-60+1,red:false,t:Math.random()*4,passed:false})}
+  zz-=110+Math.random()*60}}
+function hudT(){const s=stops[next];hud.textContent='Points '+pts+'   ·   '+Math.round(v*3.6)+' km/h   ·   Next stop '+(s?Math.max(0,Math.round(z-s.z-(-3.2)))+' m':'—')+'   ·   Misses '+missed+'/3'}
+function start(){z=0;v=0;next=0;pts=0;clock=0;missed=0;dwell=0;mkStops();st='play';hudT();MIV.start()}
+const pedals={};const pb=btnBar([['BRAKE',()=>{},'#ff5a5f'],['GAS',()=>{},'#3dff8a']],'right:12px;bottom:14px');[...pb.children].forEach((b,i)=>{const k=i?'G':'B';b.style.minWidth='76px';b.style.minHeight='64px';b.onpointerdown=e=>{e.stopPropagation();pedals[k]=1};b.onpointerup=b.onpointerleave=e=>{e.stopPropagation();pedals[k]=0}});
+mkStops();show('Bus Route','Up/W or GAS to drive, Down/S or BRAKE to slow. Stop with the yellow door on the yellow bay to board passengers: the closer the stop, the more points. Stop at red lights. Three missed stops ends the route.');begin(start);
+loop(dt=>{
+ if(st==='play'){clock+=dt;const g=keys.ArrowUp||keys.KeyW||pedals.G,b=keys.ArrowDown||keys.KeyS||keys.Space||pedals.B;if(dwell<=0){v+=(g?5:0)*dt-(b?11:0)*dt-v*.02*dt-(g||b?0:.6)*dt;v=Math.max(0,Math.min(20,v))}z-=v*dt;
+  const s=stops[next];if(s){const doorZ=z-3.2,off=doorZ-s.z;
+   if(dwell>0){dwell-=dt;if(dwell<=0){next++;say('Doors closed','#35e0ff',600)}}
+   else if(v<.15&&Math.abs(off)<3){const acc=Math.max(0,Math.round(100-Math.abs(off)*30));const lateBy=Math.max(0,clock-s.due);const p=acc-Math.round(lateBy*2);pts+=Math.max(10,p);dwell=1.6;v=0;beep(784,.15,'triangle');say(Math.abs(off)<.5?'Perfect stop! +'+Math.max(10,p):'+'+Math.max(10,p),'#ffd23f',1000);MIV.score(pts);s.g.children.slice(3).forEach(p=>p.visible=false)}
+   else if(off<-6){missed++;next++;beep(160,.3,'square',.1);say('Missed the stop!','#ff5a5f',900);if(missed>=3){st='over';MIV.over(pts);show(pts+' points','Three missed stops · tap to drive the route again');begin(start)}}
+   if(next>=stops.length&&st==='play'){st='over';pts+=200;MIV.over(pts);show(pts+' points','Route complete! +200 · tap to drive again');begin(start)}}
+  for(const l of lights2){l.t+=dt;const red=(l.t%9)>5;l.red=red;l.lamp.material.color.set(red?0xff3b30:0x3dff8a);if(!l.passed&&z-5<l.z){l.passed=true;if(red){pts=Math.max(0,pts-50);shake=.1;beep(120,.3,'sawtooth',.1);say('Ran a red light! -50','#ff5a5f',1000)}}}
+  if(st==='play')hudT()}
+ bus.position.z=z;C.position.set(-2.5,6,z+15);C.lookAt(2,1,z-14)});

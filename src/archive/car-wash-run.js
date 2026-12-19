@@ -1,0 +1,25 @@
+S.background=new THREE.Color(0x9fd8ff);lights(1.1);
+const floor=new THREE.Mesh(new THREE.BoxGeometry(16,.2,12),mat(0xd0d4dc));floor.position.y=-.1;S.add(floor);const tt=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.6,.15,40),mat(0x9aa0ad));tt.position.y=.05;S.add(tt);
+[[-6],[6]].forEach(([x])=>{const a=new THREE.Mesh(new THREE.BoxGeometry(.6,5,.6),mat(0x2f5bff));a.position.set(x,2.5,-3);S.add(a)});const gantry=new THREE.Mesh(new THREE.BoxGeometry(12.6,.6,.6),mat(0x2f5bff));gantry.position.set(0,5,-3);S.add(gantry);const sign=labelMesh('MIV WASH',4,1,'#ffd23f','#141a3a');sign.position.set(0,5,-2.68);S.add(sign);
+const turn=new THREE.Group();S.add(turn);const CC=[0xef476f,0x06d6a0,0x118ab2,0xffffff,0x8d6cff,0xffd166];
+let car=null,spots=[],st='menu',tool='scrub',cars=0,tips=0,time=0,perCar=0,parts=[];
+for(let i=0;i<60;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.12,6,4),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));p.visible=false;S.add(p);parts.push({m:p,v:new THREE.Vector3(),l:0})}let pi=0;
+function newCar(){if(car)turn.remove(car);spots=[];car=new THREE.Group();const c=CC[Math.floor(Math.random()*CC.length)];const b=new THREE.Mesh(new THREE.BoxGeometry(2.2,.8,4.4),mat(c,{roughness:.35}));b.position.y=.75;const t=new THREE.Mesh(new THREE.BoxGeometry(1.8,.6,2.2),mat(0x1a2238,{roughness:.2}));t.position.set(0,1.45,-.2);car.add(b,t);
+ [[-1,1.4],[1,1.4],[-1,-1.4],[1,-1.4]].forEach(p=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.3,12),mat(0x111111));w.rotation.z=Math.PI/2;w.position.set(p[0],.42,p[1]);car.add(w)});
+ const n=6+Math.min(8,cars);for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.CircleGeometry(.36+Math.random()*.22,10),new THREE.MeshBasicMaterial({color:0x6b4a2a,transparent:true,opacity:.95,side:THREE.DoubleSide}));const f=Math.floor(Math.random()*4);
+  if(f===0){s.rotation.x=-Math.PI/2;s.position.set((Math.random()-.5)*1.8,1.16,(Math.random()-.5)*3.8)}else if(f===1){s.rotation.y=Math.PI/2;s.position.set(1.11,.75,(Math.random()-.5)*3.8)}else if(f===2){s.rotation.y=-Math.PI/2;s.position.set(-1.11,.75,(Math.random()-.5)*3.8)}else{s.rotation.x=-Math.PI/2;s.position.set((Math.random()-.5)*1.4,1.76,-.2+(Math.random()-.5)*1.8)}
+  s.userData={dirt:1,foam:0};car.add(s);spots.push(s)}turn.add(car);car.position.x=-14;perCar=0;setTool('scrub');hudT()}
+function setTool(t){tool=t;[...bar.children].forEach((b,i)=>b.style.outline=(i===0&&t==='scrub')||(i===1&&t==='rinse')?'4px solid #141a3a':'none')}
+const bar=btnBar([['🧽 Scrub',()=>setTool('scrub'),'#ffd23f'],['💧 Rinse',()=>setTool('rinse'),'#7fd4ff']],'left:50%;transform:translateX(-50%);bottom:14px;justify-content:center');
+addEventListener('keydown',e=>{if(e.code==='Digit1'||e.code==='KeyQ')setTool('scrub');if(e.code==='Digit2'||e.code==='KeyE')setTool('rinse')});
+function hudT(){const d=spots.filter(s=>s.userData.dirt>0).length,f=spots.filter(s=>s.userData.foam>0).length;hud.textContent='Cars '+cars+'   ·   Tips $'+tips+'   ·   Dirt '+d+'  Foam '+f+'   ·   '+Math.ceil(time)+'s'}
+function fx(p,c){for(let k=0;k<3;k++){const q=parts[pi++%parts.length];q.m.visible=true;q.l=1;q.m.material.color.set(c);q.m.position.copy(p);q.v.set((Math.random()-.5)*2,1+Math.random()*2,(Math.random()-.5)*2)}}
+function work(dt){if(st!=='play'||!P.down||!car||car.position.x<-.5)return;const h=pick3(spots);if(!h)return;const s=h.o,u=s.userData;if(tool==='scrub'&&u.dirt>0){u.dirt=Math.max(0,u.dirt-dt*2.6);s.material.opacity=.2+u.dirt*.75;if(u.dirt===0){u.foam=1;s.material.color.set(0xffffff);s.material.opacity=.95;beep(700,.04,'triangle',.05)}fx(h.p,0xffffff);if(Math.random()<.2)beep(1600+Math.random()*400,.02,'square',.015)}
+ else if(tool==='rinse'&&u.foam>0){u.foam=Math.max(0,u.foam-dt*3);s.material.opacity=u.foam*.95;if(u.foam===0){s.visible=false;beep(900,.04,'triangle',.05)}fx(h.p,0x7fd4ff)}hudT();
+ if(spots.every(sp=>!sp.visible)){cars++;const tip=Math.max(2,Math.round(15-perCar));tips+=tip;time+=8;beep(1046,.25,'triangle');say('Sparkling! +$'+tip+'  +8s','#3dff8a',1000);MIV.score(tips);car.userData.leave=1}}
+function start(){cars=0;tips=0;time=60;st='play';newCar();MIV.start()}
+show('Car Wash Run','Cars roll in one after another. Pick SCRUB (1/Q) and drag over brown dirt spots until they turn to white foam, then pick RINSE (2/E) and drag the foam away. The turntable spins so you can reach every side. Faster washes earn bigger tips.');begin(start);
+C.position.set(0,6.5,8.5);C.lookAt(0,.8,0);
+loop(dt=>{if(st==='play'){time-=dt;perCar+=dt;work(dt);if(time<=0){st='over';MIV.over(tips);show('$'+tips+' in tips',cars+' cars washed · tap for another shift');begin(start)}else hud.textContent=hud.textContent.replace(/\d+s$/,Math.ceil(time)+'s')}
+ if(car){if(car.userData.leave){car.position.x+=dt*14;if(car.position.x>14)newCar()}else if(car.position.x<0)car.position.x=Math.min(0,car.position.x+dt*14);}
+ turn.rotation.y+=dt*.5;parts.forEach(q=>{if(q.l>0){q.l-=dt*1.6;q.v.y-=6*dt;q.m.position.addScaledVector(q.v,dt);if(q.l<=0)q.m.visible=false}})});

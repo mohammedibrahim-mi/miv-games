@@ -1,0 +1,23 @@
+S.background=new THREE.Color(0xbfe3c8);S.fog=new THREE.Fog(0xbfe3c8,30,95);lights(1);
+function gy(x){const a=1+Math.max(0,x)*.003;return x*.16+a*(1.4*Math.sin(x*.09)+.6*Math.sin(x*.27+1)+.2*Math.sin(x*.9))}
+const ter=mkTerrain(gy,{top:0x555a63,body:0x6b8a4a,deco:()=>{const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,2.4,6),mat(0x6b4a2a));t.position.y=.4;const l=new THREE.Mesh(new THREE.SphereGeometry(1.4,8,6),mat(0x2e8a3a));l.position.y=2;g.add(t,l);g.userData.dy=1.2;return g}});
+const tea=[];for(let i=0;i<12;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(30,16,10),mat(i%2?0x5aa64a:0x4c9a40));h.scale.y=.35;h.position.set(i*60,-4+i*8,-60);S.add(h);tea.push(h)}
+const car=new THREE.Group();const cb=new THREE.Mesh(new THREE.BoxGeometry(2,.65,1.3),mat(0xe63946,{roughness:.3}));cb.position.y=.75;const ct=new THREE.Mesh(new THREE.BoxGeometry(1.3,.55,1.2),mat(0xdddddd));ct.position.set(-.2,1.35,0);car.add(cb,ct);
+const wh=[];[[.7,.6],[.7,-.6],[-.7,.6],[-.7,-.6]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,12),mat(0x1a1a1a));w.rotation.x=Math.PI/2;w.position.set(x,.34,z);car.add(w);wh.push(w)});S.add(car);
+const ph=HillPhys(gy,{acc:7,brake:14,max:15,rev:-4,air:1.8});
+let st='menu',pins=[],nextPin=60,best=0,fuel=1,pts=0,made=0,horn=0,bus=null,busT=0;
+function mkPin(x){const lim=6+Math.floor(Math.random()*3);const g=new THREE.Group();const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.6,6),mat(0xffffff));p.position.y=.8;const sg=labelMesh('⤴ '+Math.round(lim*3.6),1.4,.7,'#ffd23f','#141a3a');sg.position.y=1.8;g.add(p,sg);g.position.set(x-12,gy(x-12),1.6);S.add(g);
+ const bar=new THREE.Group();for(let k=0;k<6;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(.4,.8,.2),mat(k%2?0xffffff:0xffd23f));b.position.set(0,.4,-1.5+k*.6);bar.add(b)}bar.position.set(x,gy(x),0);S.add(bar);pins.push({x:x,lim:lim,g:g,bar:bar})}
+function reset(){pins.forEach(p=>{S.remove(p.g);S.remove(p.bar)});pins=[];ter.clear();ph.reset(2);nextPin=60;best=0;fuel=1;pts=0;made=0;while(nextPin<400){mkPin(nextPin);nextPin+=70+Math.random()*50}}
+const ped=mkPedals();
+function start(){reset();st='play';MIV.start()}
+reset();show('Ghat Roads','Climb a steep ghat road in a tiny hatchback, through tea gardens and forest. Gas and brake with right/left or the pedals. Every hairpin bend has a speed-limit sign 12 m before it: be at or under that speed when you reach the yellow barrier or you go straight through it! Clean hairpins earn points and fuel.');begin(start);
+function end(why){if(st!=='play')return;st='over';shake=.4;beep(110,.5,'sawtooth',.1);const sc=Math.floor(best)+pts;MIV.over(sc);show(sc+' points',why+' · '+made+' hairpins cleared · tap to drive again');begin(start)}
+loop((dt,t)=>{let gas=0,brk=0;if(st==='play'){gas=keys.ArrowRight||keys.KeyD||ped.G?1:0;brk=keys.ArrowLeft||keys.KeyA||ped.B?1:0}
+ if(st==='play'){ph.step(dt,fuel>0?gas:0,brk);fuel-=dt*(.006+gas*.012);best=Math.max(best,ph.x);
+  if(ph.landed&&ph.landed.impact>10)end('The little car bottomed out hard');if(ph.ground&&Math.abs(wrapA(ph.ang-Math.atan(slopeOf(gy,ph.x))))>1.2)end('Rolled over');if(fuel<=0&&Math.abs(ph.vx)<.2)end('Out of petrol');
+  const p=pins.find(p=>!p.done);if(p&&ph.x>p.x-.6){p.done=1;const sp=Math.hypot(ph.vx,ph.vy);if(sp>p.lim+.6){p.bar.children.forEach(b=>b.position.y+=.0);end('Too fast into the hairpin ('+Math.round(sp*3.6)+' km/h)')}else{made++;const g=Math.round(60+(sp/p.lim)*60);pts+=g;fuel=Math.min(1,fuel+.2);ph.vx*=.5;ph.vy*=.5;say('Hairpin! +'+g+'  fuel +20%','#3dff8a',900);beep(880,.15,'triangle');p.bar.visible=false;while(nextPin<ph.x+400){mkPin(nextPin);nextPin+=70+Math.random()*50}}}
+  if(Math.random()<dt*.06&&!bus){bus={m:new THREE.Mesh(new THREE.BoxGeometry(6,2.4,1.6),mat(0xff9f1c)),x:ph.x+45};bus.m.position.z=-1.6;S.add(bus.m);beep(330,.4,'square',.05);setTimeout(()=>beep(330,.4,'square',.05),500);say('Bus coming down: hold your line!','#ffd23f',900)}
+  if(bus){bus.x-=dt*8;bus.m.position.set(bus.x,gy(bus.x)+1.3,-1.6);bus.m.rotation.z=Math.atan(slopeOf(gy,bus.x));if(bus.x<ph.x-30){S.remove(bus.m);bus=null}else if(Math.abs(bus.x-ph.x)<3.5){shake=.08;ph.vx*=1-dt*2}}
+  ter.update(ph.x);const np=pins.find(p=>!p.done);MIV.score(Math.floor(best)+pts);hud.textContent=Math.floor(best)+' m   ·   '+Math.round(Math.hypot(ph.vx,ph.vy)*3.6)+' km/h   ·   Fuel '+Math.max(0,Math.round(fuel*100))+'%'+(np?'   ·   Hairpin in '+Math.round(np.x-ph.x)+' m (max '+Math.round(np.lim*3.6)+')':'')}
+ car.position.set(ph.x,ph.y,0);car.rotation.z=ph.ang;wh.forEach(w=>w.rotation.y-=ph.vx*dt*3);tea.forEach(h=>{if(h.position.x<ph.x-150)h.position.x+=720});C.position.set(ph.x+4,ph.y+3.5,13);C.lookAt(ph.x+4,ph.y+1.3,0)});

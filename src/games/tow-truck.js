@@ -1,0 +1,26 @@
+S.background=new THREE.Color(0xd8ecff);lights(1);
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(300,300),mat(0x8bd450));gr.rotation.x=-Math.PI/2;S.add(gr);
+function veh(c,len){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(1.9,.7,len),mat(c,{roughness:.4}));b.position.y=.7;g.add(b);[[-.9,len/2-.7],[.9,len/2-.7],[-.9,-len/2+.7],[.9,-len/2+.7]].forEach(p=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.3,12),mat(0x111111));w.rotation.z=Math.PI/2;w.position.set(p[0],.4,p[1]);g.add(w)});S.add(g);return g}
+const truck=veh(0xffd23f,4.4);const cab=new THREE.Mesh(new THREE.BoxGeometry(1.8,.7,1.4),mat(0x1a2238));cab.position.set(0,1.4,1.2);truck.add(cab);const boom=new THREE.Mesh(new THREE.BoxGeometry(.2,.2,1.6),mat(0x555555));boom.position.set(0,1.3,-2.4);boom.rotation.x=.4;truck.add(boom);
+const car=veh(0x8d6cff,3.8);const rope=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,1),mat(0x222222));S.add(rope);
+let roadObjs=[],cones=[],st='menu',x=0,z=0,h=Math.PI,v=0,cx=0,cz=0,ch=Math.PI,cvx=0,cvz=0,lvl=0,hits=0,time=0,goal=null,score=0;
+const ROPE=2.2;
+function build(){roadObjs.forEach(o=>S.remove(o));cones.forEach(c=>S.remove(c.m));roadObjs=[];cones=[];const pts=[];let px=0,pz=0,a=Math.PI;for(let i=0;i<9+lvl*2;i++){pts.push([px,pz]);a+=(Math.random()-.5)*1.2;px+=Math.sin(a)*14;pz+=Math.cos(a)*14}
+ pts.forEach((p,i)=>{if(i===0)return;const q=pts[i-1];const L=Math.hypot(p[0]-q[0],p[1]-q[1]);const r=new THREE.Mesh(new THREE.BoxGeometry(8,.05,L+8),mat(0x4a4f5c));r.position.set((p[0]+q[0])/2,.02,(p[1]+q[1])/2);r.rotation.y=Math.atan2(p[0]-q[0],p[1]-q[1]);S.add(r);roadObjs.push(r);
+  for(let k=0;k<1+Math.min(3,lvl);k++){const u=Math.random()*.7+.15,off=(Math.random()-.5)*5;const ang=Math.atan2(p[0]-q[0],p[1]-q[1]);const ccx=q[0]+(p[0]-q[0])*u+Math.cos(ang)*off,ccz=q[1]+(p[1]-q[1])*u-Math.sin(ang)*off;const m=new THREE.Mesh(new THREE.ConeGeometry(.35,.9,10),mat(0xff7a1a));m.position.set(ccx,.45,ccz);S.add(m);cones.push({m:m,hit:false})}});
+ const e=pts[pts.length-1];const gz=new THREE.Mesh(new THREE.BoxGeometry(7,.06,7),new THREE.MeshBasicMaterial({color:0x3dff8a,transparent:true,opacity:.5}));gz.position.set(e[0],.05,e[1]);S.add(gz);roadObjs.push(gz);const gar=new THREE.Mesh(new THREE.BoxGeometry(8,4,1),mat(0x5a6cff));gar.position.set(e[0],2,e[1]-5);S.add(gar);roadObjs.push(gar);goal={x:e[0],z:e[1]};
+ x=0;z=0;h=Math.PI;v=0;cx=0;cz=ROPE+3.5;ch=Math.PI;cvx=cvz=0;time=40+lvl*8;hudT()}
+function hudT(){hud.textContent='Level '+(lvl+1)+'   ·   '+Math.ceil(time)+'s   ·   Cones hit '+hits+'   ·   Score '+score}
+const pads={};const pb=btnBar([['◀',()=>{}],['▶',()=>{}],['REV',()=>{},'#ff5a5f'],['GO',()=>{},'#3dff8a']],'left:12px;right:12px;bottom:14px;justify-content:space-between');[...pb.children].forEach((b,i)=>{const k=['L','R','B','F'][i];b.style.minWidth='64px';b.style.minHeight='60px';b.onpointerdown=e=>{e.stopPropagation();pads[k]=1};b.onpointerup=b.onpointerleave=e=>{e.stopPropagation();pads[k]=0}});
+function start(){lvl=0;hits=0;score=0;st='play';build();MIV.start()}
+build();show('Tow Truck','Tow the purple car to the green garage. Arrows/WASD or the pedals. The towed car swings on its rope: take corners wide and slow, because every cone it knocks costs points.');begin(start);
+loop(dt=>{
+ if(st==='play'){time-=dt;const f=(keys.ArrowUp||keys.KeyW||pads.F?1:0)-(keys.ArrowDown||keys.KeyS||pads.B?1:0),s=(keys.ArrowLeft||keys.KeyA||pads.L?1:0)-(keys.ArrowRight||keys.KeyD||pads.R?1:0);
+  v+=f*9*dt;v*=1-dt*(f?.7:2);v=Math.max(-4,Math.min(11,v));h+=s*dt*1.8*Math.min(1,Math.abs(v)/3)*Math.sign(v||1);x+=Math.sin(h)*v*dt;z+=Math.cos(h)*v*dt;
+  const hx=x-Math.sin(h)*2.9,hz=z-Math.cos(h)*2.9;cvx*=1-dt*1.2;cvz*=1-dt*1.2;cx+=cvx*dt;cz+=cvz*dt;const fx=cx+Math.sin(ch)*1.9,fz=cz+Math.cos(ch)*1.9;let dx=hx-fx,dz=hz-fz;const d=Math.hypot(dx,dz);
+  if(d>ROPE){const k=(d-ROPE);cvx+=dx/d*k*14*dt;cvz+=dz/d*k*14*dt;cx+=dx/d*k*.5;cz+=dz/d*k*.5}const tgt=Math.atan2(hx-cx,hz-cz);ch+=Math.atan2(Math.sin(tgt-ch),Math.cos(tgt-ch))*Math.min(1,dt*Math.hypot(cvx,cvz)*.6);
+  cones.forEach(c=>{if(c.hit)return;const p=c.m.position;for(const [ox,oz,r] of [[cx,cz,1.6],[x,z,1.6]]){const lx=p.x-ox,lz=p.z-oz;if(Math.hypot(lx,lz)<r){c.hit=true;hits++;score=Math.max(0,score-15);c.m.rotation.z=1.4;c.m.position.y=.2;beep(150,.12,'square',.07);shake=.05;break}}});
+  if(Math.hypot(cx-goal.x,cz-goal.z)<3.2&&Math.abs(v)<2){lvl++;const pts=100+Math.round(time*3);score+=pts;beep(988,.25,'triangle');say('Delivered! +'+pts,'#3dff8a',1000);MIV.score(score);build()}
+  if(time<=0){st='over';MIV.over(score);show(score+' points',lvl+' cars delivered · tap to tow again');begin(start)}else hudT()}
+ truck.position.set(x,0,z);truck.rotation.y=h;car.position.set(cx,0,cz);car.rotation.y=ch;const hx2=x-Math.sin(h)*2.9,hz2=z-Math.cos(h)*2.9,fx2=cx+Math.sin(ch)*1.9,fz2=cz+Math.cos(ch)*1.9;rope.position.set((hx2+fx2)/2,.9,(hz2+fz2)/2);rope.scale.z=Math.hypot(hx2-fx2,hz2-fz2);rope.lookAt(hx2,.9,hz2);
+ C.position.set(x-Math.sin(h)*10,13,z-Math.cos(h)*10);C.lookAt(x+Math.sin(h)*3,0,z+Math.cos(h)*3)});

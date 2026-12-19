@@ -1,0 +1,143 @@
+<body>
+<!-- Production ad setup (blocked inside this preview by its security policy):
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+Interstitials between games: H5 Games Ads (Ad Placement API) — adBreak({type:'next', name:'game-over'}) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+ <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8"/><path d="M12 17.2v.1"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+ <symbol id="i-gfx" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+</svg>
+<div id="scrollbar" aria-hidden="true"></div><div id="bubbles" aria-hidden="true"></div>
+<header>
+ <div class="wrap hb">
+  <a class="homeb" href="#" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <nav class="main" aria-label="Main"><span class="navpill" id="navPill" aria-hidden="true"></span><a href="#" data-go="home" id="navHome">Home</a><a href="#library" id="navLib">Library</a><a href="#updates" id="navUpd">What's new<em class="nb">11</em></a><a href="#stats" id="navStats">Your stats</a></nav>
+  <label class="search"><span class="sr">Search games</span><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search __N__ games" autocomplete="off" enterkeyhint="search"></label>
+  <div class="corner"><a class="cstat" href="#updates" id="cGames" title="Games you have played"><i>🎮</i><b id="cGamesN">0</b><small id="cGamesT">/122 played</small></a><a class="cstat pts" href="#stats" id="cPts" title="Points from wins"><i>⭐</i><b id="cPtsN">0</b><small>points</small></a></div><a class="lvl" href="#stats" id="lvl" style="--p:0" aria-label="Your player level"><i><span id="lvlN">1</span></i><small id="lvlT">Level 1</small></a>
+ </div>
+</header>
+
+<div id="pgUpd" hidden><div class="wrap"><div class="lhead"><div><div class="kick">Update log</div><h1 class="ph">What's new</h1></div></div><div id="updBody"></div></div></div>
+<div id="pgHome">
+ <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured games">
+  <div class="bg" id="heroBg"></div>
+  <div class="wrap">
+   <div class="copy">
+    <div class="kick" id="heroKick">Featured</div>
+    <h1 id="heroTitle">Miv Games</h1>
+    <p id="heroDesc"></p>
+    <div class="chips" id="heroChips"></div>
+    <div class="ctas"><button class="btn pri" id="heroPlay"><svg class="ico"><use href="#i-play"/></svg>Play now</button><button class="btn" id="heroFav"><svg class="ico"><use href="#i-heart"/></svg><span>Add to favourites</span></button></div>
+    <div class="hsel" id="heroSel" role="tablist" aria-label="Choose a featured game"></div>
+   </div>
+   <div class="art"><img id="heroArt" alt=""></div>
+  </div>
+ </section>
+ <main class="wrap">
+  <section class="sec" id="secCont" hidden><div class="sh"><div><h2>Continue playing</h2><p>Pick up where you left off. Progress is saved in your browser.</p></div><div class="nav"></div></div><div class="row" id="rowCont"></div></section>
+  <section class="sec" id="secDaily"><div class="sh"><div><h2>Daily challenge</h2><p>A new game every day. Complete it to keep your streak.</p></div></div><div class="daily" id="daily"></div><div class="mis" id="mis"></div></section>
+  <section class="sec"><div class="sh"><div><h2>Trending now</h2><p>The ten games getting the most attention this week, refreshed daily.</p></div><div class="nav"></div></div><div class="row top" id="rowTrend"></div></section>
+  <div class="ad adtop" role="complementary" aria-label="Advertisement"><strong>Advertisement</strong>Google AdSense · 728×90 responsive</div>
+  <section class="sec"><div class="sh"><div><h2>New and updated</h2><p>The latest arrivals and games that just got bigger.</p></div><div class="nav"></div></div><div class="row" id="rowNew"></div></section>
+  <section class="sec" id="secRec"><div class="sh"><div><h2 id="recTitle">Recommended for you</h2><p id="recSub">Based on the games you play and love.</p></div><div class="nav"></div></div><div class="row" id="rowRec"></div></section>
+  <section class="sec"><div class="sh"><div><h2>Browse by category</h2><p>Eighteen genres, every one built from scratch.</p></div><a class="more" href="#library">All __N__ games</a></div><div class="cats" id="cats"></div></section>
+  <section class="sec"><div class="sh"><div><h2>Most popular</h2><p>All-time favourites with Miv players.</p></div><div class="nav"></div></div><div class="row" id="rowPop"></div></section>
+  <section class="sec" id="secFav" hidden><div class="sh"><div><h2>Your favourites</h2><p>Tap the heart in any game to keep it here.</p></div><div class="nav"></div></div><div class="row" id="rowFav"></div></section>
+  <section class="sec"><div class="sh"><div><h2>Your progress</h2><p>Level up by playing, setting personal bests and unlocking achievements.</p></div><a class="more" href="#stats">See all stats</a></div><div class="stats" id="statMini"></div></section>
+ </main>
+</div>
+
+<div id="pgLib" hidden>
+ <main class="wrap">
+  <div class="lhead"><div><div class="kick">Library</div><h1 id="libTitle">All __N__ games</h1></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Layout"><button data-half="all" aria-pressed="true">By genre</button><button data-half="grid" aria-pressed="false">All in one grid</button></div>
+   <label><span class="sr">Sort</span><select id="sort"><option value="feat">Featured order</option><option value="az">A to Z</option><option value="played">Most played by you</option><option value="best">Your best scores</option><option value="cat">Category</option></select></label></div></div>
+  <div class="filters" id="filters" role="toolbar" aria-label="Categories"></div>
+  <div id="libBody"></div>
+  <div class="ad adtop" role="complementary" aria-label="Advertisement"><strong>Advertisement</strong>Google AdSense · in-feed</div>
+ </main>
+</div>
+
+<div id="pgStats" hidden>
+ <main class="wrap">
+  <div class="lhead"><div><div class="kick">Player profile</div><h1>Your stats</h1></div></div>
+  <div class="stats" id="statFull"></div>
+  <section class="sec"><div class="sh"><div><h2>Achievements</h2><p id="achSub"></p></div></div><div class="achs" id="achList"></div></section>
+  <section class="sec"><div class="sh"><div><h2>Personal bests</h2><p>Your top score in every game you have played.</p></div></div><div class="grid" id="bestGrid"></div></section>
+  <section class="sec"><div class="sh"><div><h2>Recently played</h2><p>Your last games, newest first.</p></div></div><div class="grid" id="recentGrid"></div></section>
+ </main>
+</div>
+
+<section class="dev" id="dev" aria-labelledby="devTitle">
+ <div class="wrap">
+  <div class="dkick">About us</div>
+  <h2 class="dtitle" id="devTitle">Made by <span class="rb">MIV Apps</span></h2>
+  <p class="dlead">MIV Apps is an independent studio building creative, beautifully crafted apps and games. Miv Games is our playground: __N__ original 3D games you can play free, right in your browser.</p>
+  <div class="dcard">
+   <div class="dav"><img src="dev.jpg" alt="Mohammed Ibrahim" width="180" height="180" loading="lazy"></div>
+   <div class="dinfo">
+    <h3>Mohammed Ibrahim</h3>
+    <div class="drole">Founder &amp; Developer, MIV Apps</div>
+    <p>Building tools that put creativity in everyone's pocket.</p>
+    <a class="dli" href="https://www.linkedin.com/in/mohammed-ibrahim-a059b914a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg>Connect on LinkedIn</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap cols">
+  <div><h3>Miv Games</h3><p>__N__ original 3D games built with Three.js. Each game runs in its own sandboxed frame and talks to the site through a small SDK.</p></div>
+  <div><h3>Your progress</h3><p>Scores, favourites, achievements and stats are saved in <span id="saveMode">checking…</span>. No account needed.</p></div>
+  <div><h3>Catalog</h3><p id="footCats"></p></div>
+ </div>
+</footer>
+
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+ <div class="pbar">
+  <button class="ib x" id="bClose" aria-label="Exit game" title="Exit (back to Miv Games)"><svg class="ico"><use href="#i-back"/></svg></button>
+  <div class="ttl"><small id="vCat"></small><h2 id="vTitle">Game</h2></div>
+  <div class="live"><div class="lv"><span>Score</span><strong id="vScore">0</strong></div><div class="lv b"><span>Best</span><strong id="vBest">–</strong></div><div class="lv" id="vLvBox" hidden><span id="vLvL">Level</span><strong id="vLv">1</strong><div class="prog" id="vProg" hidden><i></i></div></div></div>
+  <div class="btns">
+   <button class="ib" id="bPause" aria-label="Pause" title="Pause (P)"><svg class="ico"><use href="#i-pause"/></svg></button>
+   <button class="ib" id="bRestart" aria-label="Restart" title="Restart"><svg class="ico"><use href="#i-restart"/></svg></button>
+   <button class="ib" id="bMute" aria-label="Sound effects" title="Sound effects"><svg class="ico"><use href="#i-sound"/></svg></button>
+   <button class="ib" id="bMusic" aria-label="Music" title="Music"><svg class="ico"><use href="#i-music"/></svg></button>
+   <button class="ib opt" id="bGfx" aria-label="Graphics quality" title="Graphics: high"><svg class="ico"><use href="#i-gfx"/></svg></button>
+   <button class="ib opt" id="bHelp" aria-label="How to play" title="How to play"><svg class="ico"><use href="#i-help"/></svg></button>
+   <button class="ib opt" id="bFav" aria-label="Favourite" aria-pressed="false" title="Favourite"><svg class="ico"><use href="#i-heart"/></svg></button>
+   <button class="ib" id="bFull" aria-label="Fullscreen" title="Fullscreen"><svg class="ico"><use href="#i-full"/></svg></button>
+  </div>
+ </div>
+ <div class="pmain">
+  <div class="stagewrap">
+   <div id="stage">
+    <div class="over" id="pauseOv"><div class="pane"><div class="kick">Paused</div><h3 id="pTitle">Game paused</h3><p id="pCtl"></p><p><span class="kbd">P</span> or <span class="kbd">Esc</span> to resume</p><div class="acts"><button class="btn pri" id="pResume"><svg class="ico"><use href="#i-play"/></svg>Resume</button><button class="btn" id="pRestart"><svg class="ico"><use href="#i-restart"/></svg>Restart</button><button class="btn" id="pExit">Exit to home</button></div><div class="popts"><button class="ib" data-proxy="bMute"><svg class="ico"><use href="#i-sound"/></svg>Sound</button><button class="ib" data-proxy="bMusic"><svg class="ico"><use href="#i-music"/></svg>Music</button><button class="ib" data-proxy="bGfx"><svg class="ico"><use href="#i-gfx"/></svg>Graphics</button><button class="ib" data-proxy="bHelp"><svg class="ico"><use href="#i-help"/></svg>How to play</button><button class="ib" data-proxy="bFav"><svg class="ico"><use href="#i-heart"/></svg>Favourite</button></div></div></div>
+    <div class="over" id="helpOv"><div class="pane"><div class="kick" id="hCat">How to play</div><h3 id="hTitle"></h3><p id="hHook"></p><p><strong>Controls:</strong> <span id="hCtl"></span></p><p id="hImp" style="color:var(--mu)"></p><div class="acts"><button class="btn pri" id="hOk">Got it</button></div></div></div>
+    <div class="over" id="adbreak" aria-live="polite"><div class="pane" style="text-align:center"><div class="ad"><strong>Advertisement</strong>H5 Games Ads interstitial · 336×280</div><button class="btn pri" id="adSkip" disabled>Continue in 5</button></div></div>
+   </div>
+  </div>
+  <aside class="side">
+   <div class="box"><h3>Your record</h3><div class="mini"><div><span>Best</span><strong id="sBest">–</strong></div><div><span>Runs</span><strong id="sRuns">0</strong></div><div><span>Time</span><strong id="sTime">0m</strong></div></div><div class="smed"><span class="medal" id="sMed" style="position:static;display:inline-flex"></span><small id="sGoal"></small></div></div>
+   <div class="box"><h3>About this game</h3><p id="vHook"></p><p id="vCtl"></p></div>
+   <div class="ad aside-ad"><strong>Advertisement</strong>AdSense 300×250</div>
+   <div class="box"><h3>More like this</h3><div class="rel" id="vRel"></div></div>
+  </aside>
+ </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ===== Shared game kit (runs inside each sandboxed game frame) ===== -->

@@ -1,0 +1,25 @@
+S.background=new THREE.Color(0xbfe6ff);S.fog=new THREE.Fog(0xbfe6ff,40,120);lights(1);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(7,400),mat(0x4a4f5c));road.rotation.x=-Math.PI/2;road.position.z=-150;S.add(road);
+const grass=new THREE.Mesh(new THREE.PlaneGeometry(200,400),mat(0x8bd450));grass.rotation.x=-Math.PI/2;grass.position.set(0,-.02,-150);S.add(grass);
+const HC=[0xff6b6b,0xffd166,0x4ecdc4,0x5a6cff,0xf78c6b,0xb48cff,0xffffff];
+function house(sd,z){const g=new THREE.Group();const c=HC[Math.floor(Math.random()*HC.length)];const b=new THREE.Mesh(new THREE.BoxGeometry(5,3.2,5),mat(c));b.position.y=1.6;const r=new THREE.Mesh(new THREE.ConeGeometry(4,2,4),mat(0x8a3b2b));r.position.y=4.2;r.rotation.y=Math.PI/4;const d=new THREE.Mesh(new THREE.BoxGeometry(.1,1.6,1),mat(0x5a3a1a));d.position.set(-sd*2.51,.8,0);
+ const mat2=new THREE.Mesh(new THREE.BoxGeometry(1.6,.05,1.6),new THREE.MeshBasicMaterial({color:0xffd23f}));mat2.position.set(-sd*4,.05,0);mat2.visible=false;g.add(b,r,d,mat2);g.position.set(sd*10,0,z);S.add(g);return{g:g,sd:sd,mat:mat2,want:false,done:false}}
+let houses=[],parcels=[],peds=[],st='menu',dist=0,spd=9,pts=0,misses=0,nextZ=-20,left=0,stock=10,lane=0;
+const me=new THREE.Group();const sc=new THREE.Mesh(new THREE.BoxGeometry(.6,.5,1.6),mat(0xff5a1f));sc.position.y=.6;const rd=new THREE.Mesh(new THREE.BoxGeometry(.5,.8,.35),mat(0x2f5bff));rd.position.set(0,1.3,.1);const hd=new THREE.Mesh(new THREE.SphereGeometry(.25,10,8),mat(0xffd23f));hd.position.set(0,1.95,.1);const box=new THREE.Mesh(new THREE.BoxGeometry(.7,.5,.6),mat(0xc8935a));box.position.set(0,1.1,.75);me.add(sc,rd,hd,box);S.add(me);
+function spawn(){while(nextZ>-120){[-1,1].forEach(sd=>{if(Math.random()<.85){const h=house(sd,nextZ+(Math.random()-.5)*3);if(Math.random()<.45){h.want=true;h.mat.visible=true}houses.push(h)}});if(Math.random()<.35){const p=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,1.3,8),mat(0x3dd68c));b.position.y=.95;const hh=new THREE.Mesh(new THREE.SphereGeometry(.25,8,6),mat(0xffd1a1));hh.position.y=1.8;p.add(b,hh);const sd=Math.random()<.5?-1:1;p.position.set(sd*5.5,0,nextZ);p.userData.sd=sd;S.add(p);peds.push(p)}nextZ-=9}}
+function reset(){houses.forEach(h=>S.remove(h.g));parcels.forEach(p=>S.remove(p.m));peds.forEach(p=>S.remove(p));houses=[];parcels=[];peds=[];dist=0;spd=9;pts=0;misses=0;nextZ=-20;stock=12;spawn();hudT()}
+function hudT(){hud.textContent='Points '+pts+'   ·   Parcels '+stock+'   ·   Missed '+misses+'/5'}
+function toss(sd){if(st!=='play'||!ok()||stock<=0)return;stock--;const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.35,.5),mat(0xc8935a));m.position.set(0,1.4,0);S.add(m);parcels.push({m:m,v:new THREE.Vector3(sd*6.8,5,-spd*.15),done:false});beep(420,.06,'triangle',.06);hudT()}
+addEventListener('keydown',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='KeyQ')toss(-1);if(e.code==='ArrowRight'||e.code==='KeyD'||e.code==='KeyE')toss(1)});
+addEventListener('pointerdown',()=>{toss(P.x<0?-1:1)});
+function start(){reset();st='play';MIV.start()}
+reset();show('Delivery Dash','Ride down the street and throw parcels onto the yellow doormats: Left/A or tap the left half for houses on the left, Right/D or the right half for the right. Do not hit pedestrians. Each delivered house restocks a parcel; miss five houses and you are done.');begin(start);
+C.position.set(0,5.5,8);
+loop((dt,t)=>{if(st==='play'){spd=Math.min(16,9+dist*.006);const dz=spd*dt;dist+=dz;houses.forEach(h=>h.g.position.z+=dz);peds.forEach(p=>{p.position.z+=dz;p.position.x+=-p.userData.sd*dt*.4});nextZ+=dz;spawn();
+  parcels.forEach(p=>{if(p.done)return;p.v.y-=14*dt;p.m.position.addScaledVector(p.v,dt);p.m.rotation.x+=dt*6;
+   for(const pd of peds){if(Math.abs(pd.position.x-p.m.position.x)<.6&&Math.abs(pd.position.z-p.m.position.z)<.6&&p.m.position.y<2.1){p.done=true;pts=Math.max(0,pts-30);beep(150,.2,'square',.08);say('Ouch! -30','#ff5a5f',700);shake=.08}}
+   if(p.m.position.y<=.2&&!p.done){p.done=true;p.m.position.y=.2;const h=houses.find(h=>h.want&&!h.done&&Math.abs(h.g.position.x-h.sd*4-p.m.position.x)<1.4&&Math.abs(h.g.position.z-p.m.position.z)<2.3);if(h){h.done=true;h.mat.material.color.set(0x3dff8a);const acc=Math.max(0,1-Math.abs(h.g.position.z-p.m.position.z)/2.3);const g=Math.round(50+acc*50);pts+=g;stock++;beep(880,.12,'triangle');say((acc>.7?'Perfect! +':'+')+g,'#3dff8a',600);MIV.score(pts)}else beep(240,.06,'sine',.04);hudT()}});
+  houses=houses.filter(h=>{if(h.g.position.z>10){if(h.want&&!h.done){misses++;hudT();say('Missed a delivery','#ff5a5f',600);if(misses>=5&&st==='play'){st='over';MIV.over(pts);show(pts+' points','Five missed deliveries · tap to ride again');begin(start)}}S.remove(h.g);return false}return true});
+  parcels=parcels.filter(p=>{if(p.m.position.z>12){S.remove(p.m);return false}if(p.done)p.m.position.z+=dz;return true});peds=peds.filter(p=>{if(p.position.z>12){S.remove(p);return false}return true});
+  if(stock<=0&&parcels.every(p=>p.done)&&st==='play'){st='over';MIV.over(pts);show(pts+' points','Out of parcels · tap to ride again');begin(start)}}
+ me.position.y=Math.abs(Math.sin(t*9))*.04;C.lookAt(0,1,-12)});

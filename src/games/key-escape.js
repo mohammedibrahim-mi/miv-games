@@ -1,0 +1,24 @@
+S.background=new THREE.Color(0x1a2a3a);lights(1.05);
+const WORDS='up go hop step jump climb ledge rope stair tower ladder escape rise lift high peak cliff summit rocket spring bounce vault scale ascend elevate skyward upward hurdle leap'.split(' ');
+const shaft=[-1,1].map(s=>{const w=new THREE.Mesh(new THREE.BoxGeometry(1,400,6),mat(0x2a3a4a));w.position.set(s*7,190,0);S.add(w);return w});
+const slime=new THREE.Mesh(new THREE.BoxGeometry(14,60,6),new THREE.MeshStandardMaterial({color:0x5aff3a,emissive:0x1a5a10,transparent:true,opacity:.85}));S.add(slime);
+const hero=mkPerson(0xffd23f);hero.scale.setScalar(.8);
+let plats=[],st='menu',sy=-6,hy=0,hx=0,targetX=0,pend=[],typed='',score=0,time=0,words=0,streak=0;
+function mkPlat(x,y,w,word){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(w,.4,3),mat(word?0x5a6a8a:0xc8a26a,{transparent:!!word,opacity:word?.35:1}));g.add(b);let lb=null;if(word){lb=labelMesh(word,Math.max(2,word.length*.55),.8,'#ffd23f','#141a3a','900 120px Nunito');lb.position.set(0,.8,1.6);g.add(lb)}g.position.set(x,y,0);S.add(g);const p={g:g,b:b,x:x,y:y,w:w,word:word,lb:lb,solid:!word};plats.push(p);return p}
+function addNext(){const top=plats[plats.length-1];const lvl=Math.floor(words/5);for(let k=0;k<2;k++){const x=Math.max(-4.5,Math.min(4.5,(k?1:-1)*(1.5+Math.random()*2.5)));const used=plats.filter(p=>p.y===top.y+2.4&&p.word).map(p=>p.word[0]);const pool=WORDS.filter(w=>w.length<=3+lvl&&w.length>=Math.min(5,2+Math.floor(lvl/2))&&!used.includes(w[0]));mkPlat(x,top.y+2.4,3,pool[Math.floor(Math.random()*pool.length)]||'up')}}
+function reset(){plats.forEach(p=>S.remove(p.g));plats=[];mkPlat(0,0,10,null);sy=-8;hy=0;hx=0;targetX=0;typed='';score=0;time=0;words=0;streak=0;addNext()}
+function choices(){const top=Math.max(...plats.filter(p=>p.solid).map(p=>p.y));return plats.filter(p=>!p.solid&&p.y>top&&p.y<=top+2.5)}
+function onKey(ch){if(st!=='play')return;typed+=ch;const cs=choices();const m=cs.find(p=>p.word.startsWith(typed));if(!m){typed='';streak=0;beep(150,.06,'square',.05);shake=.04;return}beep(600+typed.length*50,.02,'square',.03);
+ if(m.word===typed){m.solid=true;m.b.material.opacity=1;m.b.material.transparent=false;m.b.material.color.set(0x7ad08a);if(m.lb)m.g.remove(m.lb);targetX=m.x;hy=m.y;typed='';words++;streak++;score+=m.word.length*10*(1+Math.min(3,Math.floor(streak/4)));MIV.score(score);beep(900,.08,'triangle',.06);
+  cs.filter(p=>p!==m).forEach(p=>{S.remove(p.g);plats.splice(plats.indexOf(p),1)});addNext()}}
+addEventListener('keydown',e=>{if(e.key.length===1&&/[a-z]/i.test(e.key)){e.preventDefault();onKey(e.key.toLowerCase())}if(e.code==='Backspace')typed=typed.slice(0,-1)});
+const inp=document.createElement('input');inp.setAttribute('autocapitalize','off');inp.setAttribute('autocomplete','off');inp.style.cssText='position:fixed;left:-200px;bottom:0;opacity:0';document.body.appendChild(inp);addEventListener('pointerdown',()=>{if(st==='play')inp.focus()});inp.addEventListener('input',()=>{const v=inp.value;inp.value='';for(const ch of v.toLowerCase())if(/[a-z]/.test(ch))onKey(ch)});
+const box=document.createElement('div');box.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);min-width:160px;padding:8px 18px;border-radius:16px;background:#fff;color:#141a3a;font:900 26px Nunito,system-ui;text-align:center;z-index:3;letter-spacing:2px';document.body.appendChild(box);
+function start(){reset();st='play';MIV.start();inp.focus()}
+reset();show('Key Escape','Green slime is rising up the shaft! Two ghostly platforms float above you, each labelled with a word. Type a word to make its platform solid and leap onto it, then keep typing your way up. Longer words appear as you climb and the slime speeds up. Mistakes reset your streak. On a phone, tap to bring up the keyboard.');begin(start);
+loop((dt,t)=>{if(st==='play'){time+=dt;sy+=dt*(.55+time*.012);sy=Math.max(sy,hy-10);
+  if(sy>=hy){st='over';beep(140,.6,'sawtooth',.1);MIV.over(score);show(score+' points','The slime got you after '+words+' words · tap to escape again');begin(start)}
+  hud.textContent='Height '+Math.floor(hy)+' m   ·   Words '+words+'   ·   Streak '+streak+'   ·   Slime '+Math.max(0,hy-sy).toFixed(1)+' m below   ·   Score '+score}
+ hx+=(targetX-hx)*Math.min(1,dt*8);hero.position.set(hx,hero.position.y+((hy+.2)-hero.position.y)*Math.min(1,dt*10),0);slime.position.y=sy-30;slime.material.emissive.setHSL(.3,1,.12+Math.sin(t*4)*.03);
+ const cs=choices();const m=cs.find(p=>p.word.startsWith(typed))||cs[0];box.innerHTML=st==='play'&&m?'<span style="color:#3dff8a">'+typed+'</span><span style="opacity:.35">'+(typed&&m.word.startsWith(typed)?m.word.slice(typed.length):'')+'</span>'+(typed?'':'type!'):'';box.style.display=st==='play'?'block':'none';
+ C.position.set(0,hy+3,13);C.lookAt(0,hy+1.6,0)});

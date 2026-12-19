@@ -1,0 +1,271 @@
+{
+ "Lane runner (dodge, jump, slide down lanes)": {
+  "keep": "metro-dash",
+  "drop": [
+   "jungle-jog",
+   "rooftop-runner",
+   "lava-lanes",
+   "mall-sprint",
+   "space-run",
+   "desert-dash",
+   "candy-run",
+   "skate-escape",
+   "ghost-train",
+   "pet-parade",
+   "robo-run",
+   "coin-chase",
+   "rooftop-relay",
+   "gravity-tube",
+   "ice-glide"
+  ]
+ },
+ "Beat-synced dodging": {
+  "keep": "neon-dodge",
+  "drop": [
+   "neon-sprint"
+  ]
+ },
+ "Side-view rooftop hopping": {
+  "keep": "rooftop-hop",
+  "drop": [
+   "monsoon-run",
+   "rail-hopper"
+  ]
+ },
+ "Hill-climb driving (gas/brake over terrain, flips)": {
+  "keep": "hill-hopper",
+  "drop": [
+   "monster-climb",
+   "snow-climb",
+   "ghat-roads",
+   "dune-buggy",
+   "canyon-crawl",
+   "mars-miner",
+   "volcano-rush",
+   "jungle-jeep",
+   "summit-stunt",
+   "skate-hills",
+   "cart-climb",
+   "bike-trials"
+  ]
+ },
+ "Carry fragile cargo over rough ground": {
+  "keep": "mad-hauler",
+  "drop": [
+   "cargo-ridge",
+   "tractor-trek",
+   "tuk-tuk-climb",
+   "crane-climb"
+  ]
+ },
+ "Traffic weaving": {
+  "keep": "traffic-rush",
+  "drop": [
+   "highway-hero",
+   "auto-rickshaw",
+   "monsoon-drive",
+   "snow-chains",
+   "night-cruise"
+  ]
+ },
+ "Pick-up and deliver around a town": {
+  "keep": "taxi-time",
+  "drop": [
+   "delivery-dash",
+   "courier-cycle",
+   "fire-engine"
+  ]
+ },
+ "Lap racing against AI": {
+  "keep": "slipstream",
+  "drop": [
+   "street-sprint",
+   "moto-champ",
+   "ghost-lap",
+   "cyber-kart"
+  ]
+ },
+ "Drifting for score": {
+  "keep": "drift-school",
+  "drop": [
+   "ember-drift"
+  ]
+ },
+ "Police chase": {
+  "keep": "cops-chase",
+  "drop": [
+   "night-pursuit",
+   "convoy-escort"
+  ]
+ },
+ "Car destruction": {
+  "keep": "crash-derby",
+  "drop": [
+   "brick-wreck"
+  ]
+ },
+ "Scrub-to-clean": {
+  "keep": "clean-sweep",
+  "drop": [
+   "car-wash-run"
+  ]
+ },
+ "Cricket batting timing": {
+  "keep": "super-over",
+  "drop": [
+   "boundary-bat",
+   "helicopter-shot",
+   "gully-cricket",
+   "cricket-cup"
+  ]
+ },
+ "Pace bowling placement": {
+  "keep": "fast-bowler",
+  "drop": [
+   "yorker-king"
+  ]
+ },
+ "Chess": {
+  "keep": "royal-chess",
+  "drop": [
+   "cube-chess",
+   "blitz-chess",
+   "shuffle-chess",
+   "mate-in-two"
+  ]
+ },
+ "Dice race board game": {
+  "keep": "ludo-loop",
+  "drop": [
+   "pachisi-palace",
+   "snakes-ladders"
+  ]
+ },
+ "Typing": {
+  "keep": "key-escape",
+  "drop": [
+   "type-dash",
+   "word-fist"
+  ]
+ },
+ "Dress-up and styling": {
+  "keep": "style-studio",
+  "drop": [
+   "dress-duel",
+   "photo-shoot"
+  ]
+ },
+ "Timed beauty-salon orders": {
+  "keep": "salon-spin",
+  "drop": [
+   "nail-studio"
+  ]
+ },
+ "Arena shooter": {
+  "keep": "dead-zone",
+  "drop": [
+   "cryo-arena",
+   "bug-blaster",
+   "blast-bay"
+  ]
+ },
+ "Lane-war armies": {
+  "keep": "stick-siege",
+  "drop": [
+   "lane-legion"
+  ]
+ },
+ "Build-and-manage tycoon": {
+  "keep": "cliff-hotel",
+  "drop": [
+   "fuel-stop"
+  ]
+ },
+ "Ragdoll launch into score zones": {
+  "keep": "flop-shot",
+  "drop": [
+   "smash-dummy"
+  ]
+ },
+ "Penalty kicks": {
+  "keep": "goal-duel",
+  "drop": [
+   "curve-kick"
+  ]
+ },
+ "Flight missions": {
+  "keep": "runway-zero",
+  "drop": [
+   "sky-errands"
+  ]
+ },
+ "Stealth past patrolling guards": {
+  "keep": "night-shift",
+  "drop": [
+   "hallway-hide"
+  ]
+ },
+ "Swing on lines": {
+  "keep": "hookline",
+  "drop": [
+   "web-escape"
+  ]
+ },
+ "Precise parking and stopping": {
+  "keep": "parking-pro",
+  "drop": [
+   "bus-route"
+  ]
+ },
+ "Make a line on a grid": {
+  "keep": "drop-four",
+  "drop": [
+   "tic-tac-cube"
+  ]
+ },
+ "Strike balls into pockets": {
+  "keep": "carrom-flick",
+  "drop": [
+   "pool-orbit"
+  ]
+ },
+ "Route water or a path through pieces": {
+  "keep": "pipe-flow",
+  "drop": [
+   "critter-paths",
+   "fill-it-right"
+  ]
+ },
+ "Sort or pour between containers": {
+  "keep": "liquid-layers",
+  "drop": [
+   "shelf-sort",
+   "pour-perfect"
+  ]
+ },
+ "Shadow matching": {
+  "keep": "shadow-fit",
+  "drop": [
+   "who-shaped"
+  ]
+ },
+ "Maze navigation": {
+  "keep": "maze-roll",
+  "drop": [
+   "temple-tilt",
+   "echo-maze"
+  ]
+ },
+ "Trick brain puzzles": {
+  "keep": "brain-flip",
+  "drop": [
+   "lateral-lab"
+  ]
+ },
+ "Cricket strategy sim": {
+  "keep": "t20-captain",
+  "drop": [
+   "pitch-curator"
+  ]
+ }
+}

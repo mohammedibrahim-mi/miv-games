@@ -1,0 +1,25 @@
+S.background=new THREE.Color(0xffd6a0);S.fog=new THREE.Fog(0xffd6a0,30,80);lights(1);
+function gy(x){const a=1+Math.max(0,x)*.003;return a*(1.8*Math.sin(x*.08)+.9*Math.sin(x*.27+2)+.35*Math.sin(x*.9))}
+const ter=mkTerrain(gy,{top:0xd9b07a,body:0x9c6b3f,deco:()=>{const g=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.2,.25,3,6),mat(0x7a5a3a));tr.position.y=0;const lf=new THREE.Mesh(new THREE.DodecahedronGeometry(1.2,0),mat(0x3fb86b));lf.position.y=1.8;g.add(tr,lf);g.userData.dy=1.5;return g}});
+const tuk=new THREE.Group();const bd=new THREE.Mesh(new THREE.BoxGeometry(2,.8,1.4),mat(0x2e9e5b));bd.position.y=.9;const roof=new THREE.Mesh(new THREE.BoxGeometry(2.1,.12,1.5),mat(0xffd23f));roof.position.y=2.05;const p1=new THREE.Mesh(new THREE.BoxGeometry(.08,.9,.08),mat(0x333333));p1.position.set(.9,1.55,.65);const p2=p1.clone();p2.position.x=-.9;
+const wh=[];[[.85,0],[-.75,.6],[-.75,-.6]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.25,12),mat(0x222222));w.rotation.x=Math.PI/2;w.position.set(x,.35,z);tuk.add(w);wh.push(w)});tuk.add(bd,roof,p1,p2);S.add(tuk);
+const PCL=[0xff5a5f,0x2f5bff,0xb46cff,0xff9f43,0x35e0ff,0xffffff];let pax=[],fallen=[];
+function addPax(n){for(let i=0;i<n;i++){const p=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.35,.5,.3),mat(PCL[(pax.length+i)%PCL.length]));b.position.y=.25;const h=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),mat(0xc98b5e));h.position.y=.65;p.add(b,h);tuk.add(p);pax.push({m:p,grip:1})}layout()}
+function layout(){pax.forEach((p,i)=>{p.m.position.set(-.7+(i%4)*.45,2.12,i<4?.3:-.3)})}
+const stations=[];
+let st='menu',x=0,y=0,vx=0,vy=0,ang=0,ground=true,delivered=0,lostN=0,pts=0,nextSt=140,lastVy=0;
+function mkStation(sx){const g=new THREE.Group();const plat=new THREE.Mesh(new THREE.BoxGeometry(6,.3,3),mat(0xb0b7c6));const sign=labelMesh('STOP',2,1,'#ff5a5f','#ffffff');sign.position.set(0,3,-1);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,3,6),mat(0x666666));pole.position.set(0,1.5,-1);g.add(plat,sign,pole);g.position.set(sx,gy(sx),-2.5);S.add(g);stations.push({x:sx,g:g,done:false})}
+function reset(){ter.clear();pax.forEach(p=>tuk.remove(p.m));fallen.forEach(f=>S.remove(f.m));stations.forEach(s=>S.remove(s.g));pax=[];fallen=[];stations.length=0;x=2;y=gy(2);vx=vy=0;ang=0;delivered=0;lostN=0;pts=0;nextSt=140;addPax(6);mkStation(nextSt);ter.update(x)}
+function start(){reset();st='play';MIV.start()}
+reset();show('Tuk Tuk Climb','Your passengers ride on the roof! Right/D gas, Left/A brake (or hold a screen side). Big bumps and hard landings throw them off. Stop fully at each STOP station to drop them off for points and pick up more. Lose everyone and the shift is over.');begin(start);
+function wrap(a){return Math.atan2(Math.sin(a),Math.cos(a))}
+loop(dt=>{let gas=keys.ArrowRight||keys.KeyD?1:0,brk=keys.ArrowLeft||keys.KeyA?1:0;if(P.down){if(P.x>0)gas=1;else brk=1}if(st!=='play'){gas=brk=0}
+ if(st==='play'){const steps=3;let impact=0;for(let s=0;s<steps;s++){const h=dt/steps;vy-=15*h;x+=vx*h;y+=vy*h;const g=gy(x),sl=slopeOf(gy,x),sa=Math.atan(sl);
+   if(y<=g){if(!ground)impact=Math.max(impact,-vy);y=g;ground=true;const n=Math.hypot(1,sl),tx=1/n,ty=sl/n;let sp=vx*tx+vy*ty;sp+=(gas*8-brk*(sp>0?12:5))*h-sp*.12*h;sp=Math.max(-5,Math.min(14,sp));vx=tx*sp;vy=ty*sp;ang+=wrap(sa-ang)*Math.min(1,h*12)}else{ground=false;ang+=(gas-brk)*1.2*h}}
+  if(Math.abs(wrap(ang-Math.atan(slopeOf(gy,x))))>1.3&&ground){st='over';MIV.over(pts);show(pts+' points','The tuk-tuk tipped over · tap to drive again');begin(start)}
+  if(impact>5.5&&pax.length){const n=Math.min(pax.length,Math.floor((impact-5)/1.5)+1);for(let i=0;i<n;i++){const p=pax.pop();tuk.remove(p.m);p.m.position.set(x,y+2.2,0);S.add(p.m);fallen.push({m:p.m,v:new THREE.Vector3(-vx*.3-Math.random()*2,5+Math.random()*3,(Math.random()-.5)*4)});lostN++}beep(200,.25,'square',.08);say(n>1?n+' passengers fell off!':'A passenger fell off!','#ff5a5f',900);shake=.15;layout()}
+  const s=stations.find(s=>!s.done);if(s){if(Math.abs(x-s.x)<3&&Math.abs(vx)<.6&&ground){s.done=true;const g=pax.length*50;pts+=g;delivered+=pax.length;pax.forEach(p=>tuk.remove(p.m));pax=[];beep(880,.2,'triangle');say('Dropped off: +'+g,'#3dff8a',1000);MIV.score(pts);addPax(Math.min(8,5+Math.floor(delivered/12)));nextSt+=120+Math.random()*60;mkStation(nextSt)}else if(x>s.x+6){s.done=true;say('Missed the stop!','#ff5a5f',800);nextSt=s.x+130;mkStation(nextSt)}}
+  if(!pax.length&&st==='play'){st='over';MIV.over(pts);show(pts+' points',delivered+' passengers delivered · tap to drive again');begin(start)}
+  hud.textContent='Points '+pts+'   ·   On board '+pax.length+'   ·   Next stop '+(s?Math.max(0,Math.round(s.x-x)):0)+' m';ter.update(x)}
+ fallen.forEach(f=>{f.v.y-=15*dt;f.m.position.addScaledVector(f.v,dt);f.m.rotation.z+=dt*5});tuk.position.set(x,y,0);tuk.rotation.z=ang;wh.forEach(w=>w.rotation.y-=vx*dt*2.8);pax.forEach((p,i)=>p.m.rotation.z=Math.sin(performance.now()/120+i)*Math.min(.4,Math.abs(vy)*.05));
+ C.position.set(x+4,y+3.5,12);C.lookAt(x+4,y+1.2,0)});

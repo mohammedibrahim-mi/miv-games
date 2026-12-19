@@ -1,0 +1,23 @@
+S.background=new THREE.Color(0x1a1438);S.fog=new THREE.Fog(0x1a1438,25,70);lights(1.05);
+const COLS=[0xff3b30,0x3dff8a,0x2f7bff,0xffd23f],CN=['RED','GREEN','BLUE','YELLOW'];
+let plats=[],st='menu',p=new THREE.Vector3(),v=new THREE.Vector3(),hue=0,ground=null,best=0,checkpoint=0,cpPos=new THREE.Vector3(),coins=0,coinM=[],yaw=0,lastZ=0;
+const hero=mkPerson(0xffffff,0,1);hero.scale.setScalar(.7);const aura=new THREE.Mesh(new THREE.TorusGeometry(.5,.06,6,20),new THREE.MeshBasicMaterial({color:COLS[0]}));aura.rotation.x=Math.PI/2;S.add(aura);
+function plat(x,y,z,w,d,c,move){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.4,d),new THREE.MeshStandardMaterial({color:c<0?0xdddddd:COLS[c],transparent:true,opacity:1}));m.position.set(x,y,z);S.add(m);const o={m:m,c:c,w:w,d:d,move:move||0,base:new THREE.Vector3(x,y,z),ph:Math.random()*6};plats.push(o);return o}
+function gen(){let z=lastZ,x=0,y=0;for(let i=0;i<40;i++){z-=2.6+Math.random()*1.4;x=Math.max(-5,Math.min(5,x+(Math.random()-.5)*4));y+=(Math.random()-.4)*.8;const cp=i%10===9;const c=cp?-1:Math.floor(Math.random()*4);plat(x,y,z,cp?4:2+Math.random(),cp?4:2,c,!cp&&Math.random()<.2?1+Math.random():0);if(cp){const f=new THREE.Mesh(new THREE.BoxGeometry(.1,1.6,.1),mat(0xffffff));f.position.set(x,y+1,z);S.add(f);plats[plats.length-1].cp=true}
+  if(Math.random()<.3){const c2=new THREE.Mesh(new THREE.TorusGeometry(.25,.08,8,14),mat(0xffd23f,{emissive:0x443300}));c2.position.set(x,y+1,z);S.add(c2);coinM.push(c2)}}lastZ=z}
+function reset(){plats.forEach(q=>S.remove(q.m));coinM.forEach(c=>S.remove(c));plats=[];coinM=[];lastZ=0;plat(0,0,0,5,5,-1);gen();p.set(0,1,0);v.set(0,0,0);hue=0;best=0;checkpoint=0;cpPos.set(0,1,0);coins=0}
+function swap(d){if(st!=='play')return;hue=(hue+d+4)%4;beep(400+hue*120,.05,'triangle',.05)}
+addEventListener('keydown',e=>{if(e.code==='KeyQ'||e.code==='KeyE'&&false)swap(-1);if(e.code==='KeyE'||e.code==='ShiftLeft'||e.code==='KeyC')swap(1);if(e.code==='Digit1')hue=0;if(e.code==='Digit2')hue=1;if(e.code==='Digit3')hue=2;if(e.code==='Digit4')hue=3});
+const cb=btnBar(CN.map((n,i)=>['',()=>{hue=i;beep(400+i*120,.05,'triangle',.05)},'#'+COLS[i].toString(16).padStart(6,'0')]).concat([['JUMP',()=>jump(),'#ffffff']]),'left:50%;transform:translateX(-50%);bottom:14px');[...cb.children].forEach(b=>{b.style.minWidth='54px';b.style.minHeight='54px';b.addEventListener('pointerdown',e=>e.stopPropagation())});
+function jump(){if(st==='play'&&ground){v.y=7.2;ground=null;beep(600,.05,'triangle',.05)}}
+addEventListener('keydown',e=>{if(e.code==='Space')jump()});
+function start(){reset();st='play';MIV.start()}
+reset();show('Prism Obby','An obstacle course where coloured platforms are only SOLID when you match their colour. Switch your colour with Q/E or 1-4 (or the colour buttons), move with WASD/arrows (or drag), jump with Space. White platforms are always solid and work as checkpoints. Plan your colour swap mid-jump!');begin(start);
+loop((dt,t)=>{plats.forEach(q=>{if(q.move){q.m.position.x=q.base.x+Math.sin(t*q.move+q.ph)*2}const solid=q.c<0||q.c===hue;q.m.material.opacity=solid?1:.22;q.m.material.transparent=!solid});
+ if(st==='play'){const j=joy();v.x+=(j.x*6-v.x)*Math.min(1,dt*10);v.z+=(j.z*6-v.z)*Math.min(1,dt*10);v.y-=20*dt;const prevY=p.y;p.addScaledVector(v,dt);
+  if(ground){if(!(ground.c<0||ground.c===hue)||Math.abs(p.x-ground.m.position.x)>ground.w/2+.2||Math.abs(p.z-ground.m.position.z)>ground.d/2+.2)ground=null;else{p.y=ground.m.position.y+.2;v.y=0;if(ground.move)p.x+=(ground.m.position.x-(ground.lx||ground.m.position.x));ground.lx=ground.m.position.x}}
+  if(!ground&&v.y<=0)for(const q of plats){if(!(q.c<0||q.c===hue))continue;const top=q.m.position.y+.2;if(Math.abs(p.x-q.m.position.x)<q.w/2+.2&&Math.abs(p.z-q.m.position.z)<q.d/2+.2&&prevY>=top-.05&&p.y<=top){p.y=top;v.y=0;ground=q;q.lx=q.m.position.x;if(q.cp&&q.m.position.z<cpPos.z-1){cpPos.set(q.m.position.x,top+.5,q.m.position.z);checkpoint++;say('Checkpoint!','#3dff8a',700);beep(880,.15,'triangle')}break}}
+  best=Math.max(best,-p.z);if(-p.z>-lastZ-60)gen();coinM=coinM.filter(c=>{c.rotation.y+=dt*3;if(c.position.distanceTo(p.clone().setY(p.y+.8))<.8){S.remove(c);coins++;beep(1200,.05,'triangle',.05);return false}return true});
+  if(p.y<-12){say('Fell! Back to checkpoint','#ff9f43',800);beep(200,.2,'sawtooth',.06);p.copy(cpPos);v.set(0,0,0)}
+  const sc=Math.floor(best)*2+coins*20;MIV.score(sc);hud.textContent=Math.floor(best)+' m   ·   Coins '+coins+'   ·   Checkpoints '+checkpoint+'   ·   Colour '+CN[hue]}
+ hero.position.copy(p);hero.children[0].material.color.set(COLS[hue]);aura.position.set(p.x,p.y+.05,p.z);aura.material.color.set(COLS[hue]);C.position.lerp(new THREE.Vector3(p.x*.6,p.y+5,p.z+8),Math.min(1,dt*4));C.lookAt(p.x*.6,p.y,p.z-5)});

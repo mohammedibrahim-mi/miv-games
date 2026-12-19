@@ -1,0 +1,27 @@
+S.background=new THREE.Color(0x9fd8ff);S.fog=new THREE.Fog(0x9fd8ff,30,80);const amb=new THREE.AmbientLight(0xffffff,.55);S.add(amb);const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(5,10,4);S.add(sun);
+const N=14;let vox=new Map(),meshes=new Map(),st='menu',mode='break',inv={wood:0,stone:0},water=0,night=0,dayT=0,pp=new THREE.Vector3(),vy=0,score=0,nights=0;
+const G=new THREE.BoxGeometry(1,1,1);const MT={grass:mat(0x6cc04a),dirt:mat(0x8a5a2a),stone:mat(0x9aa0ad),wood:mat(0xb07a3a),leaf:mat(0x2f8a3a),sand:mat(0xe8d08a),plank:mat(0xd8a060)};
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x2f8fd0,transparent:true,opacity:.75}));sea.rotation.x=-Math.PI/2;S.add(sea);
+function k(x,y,z){return x+','+y+','+z}
+function set(x,y,z,t){const kk=k(x,y,z);if(meshes.has(kk)){S.remove(meshes.get(kk));meshes.delete(kk)}if(t){vox.set(kk,t);const m=new THREE.Mesh(G,MT[t]);m.position.set(x,y+.5,z);m.userData.v=[x,y,z];S.add(m);meshes.set(kk,m)}else vox.delete(kk)}
+function gen(){meshes.forEach(m=>S.remove(m));meshes.clear();vox.clear();for(let x=-N/2;x<N/2;x++)for(let z=-N/2;z<N/2;z++){const r=Math.hypot(x,z);const h=Math.floor(5-r*.55+Math.sin(x*.7)*1.2+Math.cos(z*.6)*1.2);for(let y=0;y<=h;y++)set(x,y,z,y===h?(h<=2?'sand':'grass'):y>h-2?'dirt':'stone')}
+ for(let i=0;i<6;i++){const x=Math.floor((Math.random()-.5)*8),z=Math.floor((Math.random()-.5)*8);let y=topY(x,z)+1;if(y<3)continue;for(let k2=0;k2<3;k2++)set(x,y+k2,z,'wood');for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)set(x+a,y+3,z+b,'leaf');set(x,y+4,z,'leaf')}}
+function topY(x,z){for(let y=20;y>=0;y--)if(vox.has(k(x,y,z)))return y;return -1}
+function solidAt(x,y,z){return vox.has(k(Math.round(x),Math.floor(y),Math.round(z)))}
+const pl=mkPerson(0xff5a5f);pl.scale.setScalar(.5);
+function hudT(){hud.textContent='Night '+(nights+1)+'   ·   '+(night?'🌙 NIGHT: the sea is rising!':'☀ Day '+Math.ceil(30-dayT)+' s')+'   ·   Wood '+inv.wood+'  Stone '+inv.stone+'   ·   Water level '+water+'   ·   Mode: '+(mode==='break'?'Break':'Build')}
+const bar=btnBar([['⛏ Break',()=>{mode='break';hudT()},'#ffd23f'],['🧱 Build',()=>{mode='build';hudT()},'#7fd4ff'],['⬆ Jump',()=>jump(),'#ffffff']],'left:50%;transform:translateX(-50%);bottom:12px');[...bar.children].forEach(b=>b.addEventListener('pointerdown',e=>e.stopPropagation()));
+function jump(){if(solidAt(pp.x,pp.y-.05,pp.z))vy=6.5}
+addEventListener('keydown',e=>{if(e.code==='Space')jump();if(e.code==='KeyQ'||e.code==='Digit1'){mode='break';hudT()}if(e.code==='KeyE'||e.code==='Digit2'){mode='build';hudT()}});
+tapUp(()=>{if(st!=='play')return;const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(P.x,P.y),C);const h=rc.intersectObjects([...meshes.values()])[0];if(!h)return;const [x,y,z]=h.object.userData.v;if(Math.hypot(x-pp.x,y-pp.y,z-pp.z)>6){say('Too far away','#ffffff',400);return}
+ if(mode==='break'){const t=vox.get(k(x,y,z));if(t==='wood'||t==='leaf'||t==='plank'){inv.wood+=t==='wood'?2:1}else inv.stone++;set(x,y,z,null);beep(200+Math.random()*100,.05,'square',.04)}
+ else{const n=h.face.normal;const nx=x+Math.round(n.x),ny=y+Math.round(n.y),nz=z+Math.round(n.z);if(Math.abs(nx-pp.x)<.6&&Math.abs(nz-pp.z)<.6&&ny>=Math.floor(pp.y)-0&&ny<pp.y+1.2){return}const use=inv.stone>0?'stone':inv.wood>0?'plank':null;if(!use){say('No materials! Break trees and stone','#ff9f43',800);return}if(use==='stone')inv.stone--;else inv.wood--;set(nx,ny,nz,use);score+=2;beep(500,.05,'triangle',.05)}hudT()});
+function start(){gen();pp.set(0,topY(0,0)+1.01,0);vy=0;inv={wood:2,stone:2};water=0;night=0;dayT=0;nights=0;score=0;st='play';MIV.start();hudT()}
+show('Voxel Isles','Survive on a little block island that sinks a bit more every night. During the day, break trees for wood and dig stone (Break mode), then build up (Build mode) by tapping the face of a block to stack a new one there. Each night the sea rises one block; stay above the water! Move with WASD or drag, Space or ⬆ to jump.');begin(start);
+loop((dt,t)=>{if(st==='play'){dayT+=dt;if(!night&&dayT>30){night=1;dayT=0;say('Night falls… the sea is rising!','#7fd4ff',1600)}else if(night&&dayT>12){night=0;dayT=0;nights++;score+=100;MIV.score(score);say('You survived night '+nights+'!','#ffd23f',1400);beep(1046,.3,'triangle')}
+  if(night){const target=nights+1;if(water<target&&dayT>4){water=target;beep(150,.6,'sine',.06)}}
+  const j=joy();let nx=pp.x+j.x*dt*4,nz=pp.z+j.z*dt*4;if(topY(Math.round(nx),Math.round(nz))<water){nx=pp.x;nz=pp.z};if(!solidAt(nx,pp.y+.1,pp.z)&&!solidAt(nx,pp.y+1,pp.z))pp.x=nx;else if(solidAt(pp.x,pp.y-.05,pp.z)&&!solidAt(nx,pp.y+1.1,pp.z)&&!solidAt(nx,pp.y+2,pp.z)){vy=5.5}if(!solidAt(pp.x,pp.y+.1,nz)&&!solidAt(pp.x,pp.y+1,nz))pp.z=nz;
+  vy-=18*dt;const ny=pp.y+vy*dt;if(vy<0&&solidAt(pp.x,ny,pp.z)){pp.y=Math.floor(ny)+1;vy=0}else if(vy>0&&solidAt(pp.x,ny+1,pp.z)){vy=0}else pp.y=ny;
+  if(pp.y<water+.1-.5||pp.y<-6){st='over';beep(140,.6,'sine',.08);MIV.over(score+nights*100);show(score+' points','The sea swallowed you after '+nights+' night'+(nights===1?'':'s')+' · tap to build again');begin(start)}
+  const day=night?0:Math.sin(Math.min(1,dayT/30)*Math.PI);sun.intensity=.2+day*.8;amb.intensity=.3+day*.35;S.background.setHSL(.58,.6,.15+day*.6);S.fog.color.copy(S.background);if(Math.floor(t*4)%4===0)hudT()}
+ sea.position.y=water+(night?Math.sin(t*2)*.05:0);pl.position.copy(pp);if(Math.hypot(joy().x,joy().z)>.1)pl.rotation.y=Math.atan2(joy().x,joy().z);C.position.set(pp.x+7,pp.y+9,pp.z+11);C.lookAt(pp.x,pp.y,pp.z)});
