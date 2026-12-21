@@ -17,7 +17,9 @@ addEventListener('message',e=>{const m=e.data;if(!m||!m.miv)return;
 const MOB=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window&&innerWidth<1100);MIV.mobile=MOB;
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});MIV._prMax=Math.min(devicePixelRatio,MIV._meta.q==='low'?1:(MOB?2:1.75));R.setPixelRatio(MIV._prMax);if(MIV._tm)R.toneMapping=THREE.CustomToneMapping;R.domElement.style.touchAction='none';document.body.appendChild(R.domElement);if(MOB)document.body.classList.add('mob');
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,600);
-function fit(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',fit);fit();
+function fit(){R.setSize(innerWidth||1,innerHeight||1);C.aspect=(innerWidth||1)/(innerHeight||1);C.updateProjectionMatrix()}addEventListener('resize',fit);fit();
+/* On a busy device the frame can start before it is laid out: it measures 0 by 0 and no resize event follows. Watch for the real size */
+{let w=innerWidth,h=innerHeight;addEventListener('resize',()=>{w=innerWidth;h=innerHeight});setInterval(()=>{if(innerWidth&&innerHeight&&(innerWidth!==w||innerHeight!==h))dispatchEvent(new Event('resize'))},200)}
 const hud=document.getElementById('hud'),msg=document.getElementById('msg');
 function show(t,s){MIV._last=[t,s];MIV._showAt=performance.now();MIV._card();msg.style.display='flex'}
 function hide(){msg.style.display='none'}

@@ -20,7 +20,8 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 | `play/` | The engine and each game's code, fetched when a game is opened (generated, do not edit by hand) |
 | `covers/` | Cover art for every game |
 | `vendor/three.min.js` | Three.js r128 (MIT), fetched once by the site and inlined into each game frame |
-| `src/games/` | One file per game (129) |
+| `src/games/` | One file per game (129). A large game can be a folder instead: its `.js` files are joined in name order (see `palm-vice/`) |
+| `models/`, `images/` | Optional files for the Palm Vice hero, see below |
 | `src/archive/` | 89 games removed because their gameplay repeated another game; kept for reference |
 | `src/engine/` | Shared game engine (`kit.js`), genre kits (`cricket.js`, `neon.js`, `arcade.js`) and in-game styles (`kit.css`) |
 | `src/portal/` | Website shell: `head.html` (styles), `body.html` (markup), `portal.js` (logic) |
@@ -72,3 +73,16 @@ The home page starts with the four games in `HOT` (`src/portal/portal.js`), with
 Racing games read keys through `NR.pad()` rather than naming key codes, so the engine's automatic touch pad does not appear on top of the racing buttons.
 
 Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL CK NR AX`.
+
+### Palm Vice: your own hero
+
+The game ships with a built-in hero. Two optional files at the top of the repository replace parts of it. Without them nothing breaks.
+
+- `models/player.glb`: a rigged human model. It needs a standard skeleton (Mixamo bone names work as they are). Clips named idle, walk, run and punch are used if the file has them; every other move copies the built-in rig. Textures must be inside the file, and Draco or KTX2 compression is not supported. Outfits from the wardrobe do not change a custom model.
+- `images/hero-portrait.png`: a square picture, up to 6 MB, for the HUD, dialogue and wardrobe. Anyone who opens the site can see it.
+
+Commit the files and deploy. No rebuild is needed.
+
+### Saves
+
+A game can keep one save of up to 20 KB with `MIV.send('save', object)` and read it back at start from `MIV._meta.save`. The site stores it in the browser under `miv.save.<game id>`.

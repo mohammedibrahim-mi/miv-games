@@ -14,7 +14,7 @@ const cover=id=>'covers/'+id+'.jpg';
 const catSlug=c=>c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const PO=PO_LIST;
 const ORD={};PO.forEach((id,i)=>ORD[id]=i);GAMES.forEach(g=>{if(ORD[g.id]==null)ORD[g.id]=999+g.n});
-const NOMUSIC=['neon-sprint','neon-dodge','night-cruise'];
+const NOMUSIC=['palm-vice','neon-sprint','neon-dodge','night-cruise'];
 const FEATURED=FEATURED_LIST,TREND_POOL=TREND_LIST,POPULAR=POPULAR_LIST,NEW_IDS=NEW_LIST,UPD_IDS=UPD_LIST;
 
 /* ---- Save store: cookie when it fits, always mirrored to localStorage; newest copy wins ---- */
@@ -98,7 +98,7 @@ function addPts(n){if(!n)return;const from=D.pts||0;D.pts=from+n;const el=$('#cP
  setTimeout(()=>{chip.classList.remove('gain');void chip.offsetWidth;chip.classList.add('gain');(function tick(){const k=Math.min(1,(performance.now()-t0-700)/dur),e=1-Math.pow(1-Math.max(0,k),3);shownPts=Math.round(from+n*e);el.textContent=fmt(shownPts);if(k<1)requestAnimationFrame(tick)})()},700)}
 /* ---- What's new page ---- */
 const UPD_NEW=[...PAYS,'night-courier','helix-drop','knife-toss','bubble-pop','hoop-shot','turf-paint','archery','mini-golf','sky-glide','brick-breaker','mole-mayhem','color-hop'],UPD_REB=['sky-stack','metro-dash','crowd-gates','fruit-merge','serpent-lanes'],UPD_RED=['nut-bolt-sort','beach-cricket','nets-session','rain-delay','moon-rover','stump-cam'];
-const RELEASES=[['21 Dec 2026','Hot Games','Six new 3D games: Neon Override, Palm Vice Sandbox, Royal 3D Casino, Apex Strike FPS, Turbo Drift 3D and Stickman Sixes 3D. They share a new coin wallet, and the shelves now start with Racing and end with Cricket. Every racing and cricket game was rebuilt too, and Night Courier joined the racing shelf.'],['17 Dec 2026','Version 3 · Unique games','The library was trimmed to one game per gameplay type (89 repeats removed), 11 brand-new games were added, 5 favourites were rebuilt from scratch, and medals, goals, daily missions and points arrived.'],['16 Dec 2026','Bright glass redesign','A new bright liquid-glass look for the whole site and every in-game card, with characters that now face the right way.'],['15 Dec 2026','Version 2 · Next-gen engine','Shadows, particles, music, a new player bar, achievements, XP and six redesigned games.']];
+const RELEASES=[['21 Dec 2026','Palm Vice, the full city','Palm Vice Sandbox is now a complete open world: five districts, a ten-mission story, Club Malibu you can walk into, boats, a helicopter and a tank, five-star police, shops, outfits, property and twenty golden flamingos. Your city saves itself on this device.'],['21 Dec 2026','Hot Games','Six new 3D games: Neon Override, Palm Vice Sandbox, Royal 3D Casino, Apex Strike FPS, Turbo Drift 3D and Stickman Sixes 3D. They share a new coin wallet, and the shelves now start with Racing and end with Cricket. Every racing and cricket game was rebuilt too, and Night Courier joined the racing shelf.'],['17 Dec 2026','Version 3 · Unique games','The library was trimmed to one game per gameplay type (89 repeats removed), 11 brand-new games were added, 5 favourites were rebuilt from scratch, and medals, goals, daily missions and points arrived.'],['16 Dec 2026','Bright glass redesign','A new bright liquid-glass look for the whole site and every in-game card, with characters that now face the right way.'],['15 Dec 2026','Version 2 · Next-gen engine','Shadows, particles, music, a new player bar, achievements, XP and six redesigned games.']];
 function countUp(el,to){const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e));if(k<1)requestAnimationFrame(f)})()}
 function renderUpd(){const box=$('#updBody');const gs=ids=>ids.filter(i=>BY[i]).map(i=>card(BY[i],{tag:UPD_NEW.includes(i)?'New':UPD_REB.includes(i)?'Rebuilt':'Redesigned',tagc:UPD_NEW.includes(i)?'new':''})).join('');
  box.innerHTML=`<div class="ustats">${[['Games in the library',GAMES.length,'🎮'],['Brand-new games',UPD_NEW.length,'✨'],['Rebuilt from scratch',UPD_REB.length,'🛠️'],['Repeats removed',89,'🧹'],['You have played',playedCount(),'🕹️'],['Your points',D.pts||0,'⭐']].map(x=>`<div class="ust"><i>${x[2]}</i><b data-n="${x[1]}">0</b><span>${x[0]}</span></div>`).join('')}</div>
@@ -198,7 +198,16 @@ const view=$('#view'),stage=$('#stage');
 function post(t,d){if(frame&&frame.contentWindow)frame.contentWindow.postMessage({miv:1,t:t,d:d},'*')}
 const KEYC={};function keysOf(id){if(KEYC[id])return KEYC[id];const src=SRC['g:'+id]||'';const k=new Set(src.match(/\b(Arrow(?:Up|Down|Left|Right)|Key[A-Z]|Space|Enter|Shift(?:Left|Right)|Digit[0-9])\b/g)||[]);if(/\bjoy\(\)/.test(src))['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(x=>k.add(x));k.delete('KeyP');return KEYC[id]={keys:[...k],asp:/C\.aspect|innerWidth\s*<\s*innerHeight|innerHeight\s*>\s*innerWidth/.test(src)}}
 const TOUCH=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
-function meta(g){const kk=keysOf(g.id);return JSON.stringify({keys:kk.keys,asp:kk.asp,pad:(D.pad||{})[g.id],id:g.id,name:g.name,cat:g.cat,ctl:g.ctl,coins:coins(),best:D.best[g.id]!=null?D.best[g.id]:null,music:D.music!==false,q:D.q||'high',nomusic:NOMUSIC.includes(g.id),calm:matchMedia('(prefers-reduced-motion: reduce)').matches}).replace(/</g,'\\u003c')}
+/* A game may keep one small save of its own (story progress, money, outfits). It stays on this device */
+const SAVEMAX=20000;
+function readSave(id){try{return JSON.parse(localStorage.getItem('miv.save.'+id)||'null')}catch(e){return null}}
+function writeSave(id,d){try{const s=JSON.stringify(d);if(s&&s.length<=SAVEMAX)localStorage.setItem('miv.save.'+id,s)}catch(e){}}
+/* Optional extras for the Palm Vice hero: models/player.glb and images/hero-portrait.png. Missing files are normal, the built-in hero is used */
+let heroFiles=null;
+function heroAssets(){return heroFiles||(heroFiles=(async()=>{const get=async(u,f)=>{try{const r=await fetch(BASE+u);return r.ok?await f(r):null}catch(e){return null}};
+ const [glb,pic]=await Promise.all([get('models/player.glb',async r=>{const b=await r.arrayBuffer();return b.byteLength>20&&new DataView(b).getUint32(0,true)===0x46546C67?b:null}),get('images/hero-portrait.png',async r=>{const b=await r.blob();if(!/^image\//.test(b.type)||b.size>6e6)return null;return new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ok(null);f.readAsDataURL(b)})})]);
+ const loader=glb?await get('vendor/GLTFLoader.js',r=>r.text()):null;return{glb:loader?glb:null,loader:loader,pic:pic}})())}
+function meta(g){const kk=keysOf(g.id);return JSON.stringify({keys:kk.keys,asp:kk.asp,pad:(D.pad||{})[g.id],id:g.id,name:g.name,cat:g.cat,ctl:g.ctl,coins:coins(),best:D.best[g.id]!=null?D.best[g.id]:null,music:D.music!==false,q:D.q||'high',nomusic:NOMUSIC.includes(g.id),save:readSave(g.id),calm:matchMedia('(prefers-reduced-motion: reduce)').matches}).replace(/</g,'\\u003c')}
 /* ---- Game files: the page ships without them. The engine is fetched once in the background and each game's code when it is opened.
    Everything is inlined into the frame, because sandboxed frames cannot share a cache and would download it again for every game ---- */
 const SRC={},WAIT={},BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -268,6 +277,8 @@ addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
  else if(m.t==='hud'){const d=m.d||{};if(d.lv){const p=d.lv.split(' ');$('#vLvL').textContent=p[0];$('#vLv').textContent=p.slice(1).join(' ');$('#vLvBox').hidden=false}else $('#vLvBox').hidden=true;const pr=$('#vProg');if(d.pr&&d.lv){pr.hidden=false;pr.firstElementChild.style.width=Math.min(100,d.pr[0]/d.pr[1]*100)+'%'}else pr.hidden=true}
  else if(m.t==='reqPause'){if(!$('#adbreak').classList.contains('on'))setPause(!isPaused)}
  else if(m.t==='coins'){if(PAYS.includes(id))addCoins(m.d)}
+ else if(m.t==='save'){writeSave(id,m.d)}
+ else if(m.t==='wantAssets'){if(id==='palm-vice')heroAssets().then(a=>{if(cur&&cur.id===id&&(a.glb||a.pic))post('assets',a)})}
  else if(m.t==='refill'){refillCoins()}
  else if(m.t==='exit'){close()}
  else if(m.t==='autolow'){autoLow=true;updateSide(cur)}
