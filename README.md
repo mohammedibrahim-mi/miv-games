@@ -1,10 +1,10 @@
 # Miv Games
 
-123 original 3D browser games built with Three.js, in a bright glass-style portal with medals, daily missions, points and achievements. Made by **MIV Apps**.
+129 original 3D browser games built with Three.js, in a portal with a shared play-coin wallet, medals, daily missions, points and achievements. Made by **MIV Apps**.
 
 ## Deploy on Vercel
 
-The site is fully static and already built: `index.html` at the repo root, plus `covers/` and `dev.jpg`.
+The site is fully static and already built: `index.html` at the repo root, plus `covers/`, `vendor/` and `dev.jpg`.
 
 1. In Vercel, choose **Add New → Project** and import this repository.
 2. Framework preset: **Other**. Leave the build command and output directory empty (the root is served as-is).
@@ -18,9 +18,10 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 | --- | --- |
 | `index.html` | The built site (generated, do not edit by hand) |
 | `covers/` | Cover art for every game |
-| `src/games/` | One file per game (123) |
+| `vendor/three.min.js` | Three.js r128 (MIT), fetched once by the site and inlined into each game frame |
+| `src/games/` | One file per game (129) |
 | `src/archive/` | 89 games removed because their gameplay repeated another game; kept for reference |
-| `src/engine/` | Shared game engine (`kit.js`) and in-game styles (`kit.css`) |
+| `src/engine/` | Shared game engine (`kit.js`), genre kits (`cricket.js`, `neon.js`, `arcade.js`) and in-game styles (`kit.css`) |
 | `src/portal/` | Website shell: `head.html` (styles), `body.html` (markup), `portal.js` (logic) |
 | `data/games.txt` | Game list in library order: `id\|name\|category\|core loop\|hook\|controls` |
 | `data/shelves.json` | Featured, trending, popular, new and updated shelves |
@@ -55,6 +56,17 @@ The engine adds a shared look layer to every game: boxes get rounded bevels, sph
 - `NR.car({color, accent})` is the cyber car: wedge body, glass, louvers, wing, LED tail bar, underglow, steering wheels and nitro flames, updated with `car.update(dt, state)`. `NR.drive()` is the arcade model with handbrake drifts, nitro and an automatic gearbox; `NR.cam.chase()` is the spring chase camera with FOV kick, bank and nitro shake.
 - `NR.hud.make({drift, compass})` draws the SVG tach with gear, nitro and TCS/ABS, a minimap, a drift combo panel, a compass and dispatch toasts; `NR.pad()` reads WASD, Space, Shift, R and M plus touch buttons; `NR.audio` is the procedural engine, tyre and nitro sound; `NR.sparks` and `NR.trail` add sparks and light trails.
 
+### Arcade kit
+
+`src/engine/arcade.js` is appended last and serves the character, shooting, open-world and casino games, as the global `AX`:
+
+- `AX.man()` is a jointed character with IK arms, walk, aim and fall; `AX.gun()` and `AX.auto()` build weapons and daytime cars; `AX.sky()`, `AX.env()`, `AX.facade()` and `AX.palm()` build the world.
+- `AX.box()`, `AX.push()`, `AX.floor()`, `AX.ray()` and `AX.los()` handle collision and raycasts. `AX.trace`, `flash`, `smoke`, `boom`, `skid` and `pop` are effects; `AX.sfx` is synthesised sound.
+- `AX.input()` reads keyboard, mouse (with pointer lock) and touch (stick and buttons); `AX.modes()`, `AX.count()` and `AX.over()` run the mode menu, the 3-2-1 and the results card.
+- `AX.coins()`, `AX.earn(n)` and `AX.refill()` use the site's coin wallet. Coins are for play only: they cannot be bought or cashed out. The site accepts wallet messages only from the games listed in `PAYS` in `src/portal/portal.js`; other games pay 25 coins for a new best.
+
+The home page starts with the four games in `HOT` (`src/portal/portal.js`), with wide art in `covers/hot/`. `CATS` sets the category order: Racing first, Cricket last.
+
 Racing games read keys through `NR.pad()` rather than naming key codes, so the engine's automatic touch pad does not appear on top of the racing buttons.
 
-Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL`.
+Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL CK NR AX`.

@@ -8,7 +8,7 @@
 <meta name="description" content="Miv Games: original 3D games that run in your browser. Cricket, carrom, racing, puzzles, board games and more. No downloads, no account.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* Miv Games, portal stylesheet.
    Direction: a quiet dark shelf where the game art does the talking. Flat surfaces, hairlines,
@@ -71,8 +71,31 @@ nav.main .nb{font:500 10.5px/1 var(--mono);font-style:normal;color:var(--ac);mar
 .lvl i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--s3) 0);font:500 12px var(--mono);font-style:normal;position:relative}
 .lvl i::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--bg)}
 .lvl i span{position:relative}
-.lvl small{font:400 12px var(--sans);color:var(--mu2);white-space:nowrap}
-@media(max-width:1240px){.lvl small,#cGames small{display:none}}
+.lvl small{display:none}
+.coin{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:var(--r2);border:1px solid var(--line2);white-space:nowrap}
+.coin svg{width:16px;height:16px;color:#e7bc77;flex:none}
+.coin b{font:500 14px var(--mono);font-variant-numeric:tabular-nums}
+.coin small{font:400 12px var(--sans);color:var(--mu2)}
+.coin button{height:26px;margin:0 -5px 0 4px;padding:0 9px;border:0;border-radius:4px;background:var(--ac);color:#160b05;font:500 12px var(--sans);cursor:pointer}
+.coin button[hidden]{display:none}
+.snd{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:var(--r2);background:none;color:var(--tx);cursor:pointer;position:relative}
+.snd:hover{background:var(--s2)}
+.snd .ico{width:18px;height:18px}
+.snd.off{color:var(--mu2)}
+.snd.off::after{content:"";position:absolute;left:8px;right:8px;top:17px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.hots{padding:clamp(20px,2.6vw,36px) 0 clamp(8px,1vw,16px)}
+.hotg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--s1);color:var(--tx);text-decoration:none;transition:border-color .2s}
+.hot:hover{border-color:var(--line3)}
+.hot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--s2)}
+.hm{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
+.hm small{font:500 11.5px/1.3 var(--mono);color:var(--mu)}
+.hm h3{margin:6px 0;font:600 20px/1.15 var(--sans);letter-spacing:-.02em}
+.hm p{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--mu)}
+.hm .btn{margin-top:auto;align-self:stretch;justify-content:center}
+@media(max-width:1000px){.hotg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hotg{gap:10px}.hm{padding:10px 11px 11px}.hm h3{font-size:16px}.hm p{display:none}.hm .btn{margin-top:8px}.coin small,.cstat.pts{display:none!important}}
+@media(max-width:1240px){#cGames small,.coin small{display:none}}
 @media(max-width:560px){#cGames{display:none}.cstat small{font-size:11.5px}}
 @media(max-width:900px){nav.main{display:none}}
 @media(max-width:560px){.hb{height:56px;gap:10px}.bw{display:none}.search{flex:1}.lvl{display:none}}

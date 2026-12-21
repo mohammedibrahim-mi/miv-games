@@ -29,11 +29,11 @@ PAL = {
 }
 CAT_PAL = {
     'Cricket': 'lime', 'Puzzle': 'peri', 'Board': 'peach', 'Racing': 'blue', 'Driving': 'teal',
-    'Arcade': 'indigo', 'Action': 'coral', 'Skill': 'rose', 'Adventure': 'green', 'Casual': 'coral',
+    'Arcade': 'indigo', 'Action & Shooting': 'coral', 'Open World': 'rose', 'Casino': 'olive', 'Skill': 'rose', 'Adventure': 'green', 'Casual': 'coral',
     'Physics': 'teal', 'Sports': 'peach', 'Strategy': 'olive', '2 Player': 'rose',
 }
 # a specific cover reads better than the most popular one for a few genres
-PICK = {'Cricket': 'super-over'}
+PICK = {'Cricket': 'super-over', 'Action & Shooting': 'apex-strike', 'Casino': 'royal-casino', 'Open World': 'palm-vice'}
 
 BAYER = [[0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26], [12, 44, 4, 36, 14, 46, 6, 38],
          [60, 28, 52, 20, 62, 30, 54, 22], [3, 35, 11, 43, 1, 33, 9, 41], [51, 19, 59, 27, 49, 17, 57, 25],

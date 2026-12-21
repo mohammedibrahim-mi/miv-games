@@ -1,9 +1,9 @@
 # id|name|category|core loop|hook|controls  (order = library order)
 sky-stack|Sky Stack|Skill|Tower climb|Stack through five sky stages to reach space; perfect streaks earn slow-mo, a guide line and mega blocks.|Tap/Space to drop
 orbit-drift|Orbit Drift|Racing|Zig-zag drift|One-tap drifting on a glowing glass sky road high above a neon city.|Tap or Space to switch direction
-black-hole-bloom|Black Hole Bloom|Action|Hole swallowing|Eat a miniature city in 60 seconds. Growing changes which objects you can swallow and which ones block you.|Drag or WASD
+black-hole-bloom|Black Hole Bloom|Action & Shooting|Hole swallowing|Eat a miniature city in 60 seconds. Growing changes which objects you can swallow and which ones block you.|Drag or WASD
 crystal-slice|Crystal Slice|Arcade|Fruit slicing|Swipe through 3D crystals. Every extra crystal in one swipe is worth more. Dark bombs end the run.|Swipe
-sumo-bumpers|Sumo Bumpers|Action|Party brawler|Shove bots off a shrinking arena with a dash. Every wave adds one more bot.|WASD or drag, Space or double-tap to dash
+sumo-bumpers|Sumo Bumpers|Action & Shooting|Party brawler|Shove bots off a shrinking arena with a dash. Every wave adds one more bot.|WASD or drag, Space or double-tap to dash
 hookline|Hookline|Skill|Swing and hook|Swing down a lava canyon by grappling glowing pillar tops.|Hold to grapple, release to fly
 market-merge|Market Merge|Strategy|Shop management|Run a floating island market where merging stalls unlocks new goods.|Tap two matching stalls
 block-bloom|Block Bloom 3D|Puzzle|Block puzzle|Drop shapes into a 3D cube and clear full layers in any direction.|Arrows/swipe to move, Q/E rotate, Space drop
@@ -28,14 +28,14 @@ planet-pop|Planet Pop|Physics|Planet destruction|Crack planets with gravity tool
 seesaw-stack|Seesaw Stack|Physics|Physics balance|Balance odd objects on a seesaw tower while the wind changes.|Aim and tap to drop
 sky-rail|Sky Rail|Skill|Rail builder|Lay track in real time ahead of a speeding train.|Drag ahead of the train or arrows
 salon-spin|Salon Spin|Casual|Beauty salon|Cut and style hair with physics strands to fill timed orders.|Pick a tool, drag on hair
-long-shot|Long Shot|Action|Sniper|Sniper puzzles in a toy diorama where the dart flies slowly and you steer it.|Aim, tap, then steer the dart
+long-shot|Long Shot|Action & Shooting|Sniper|Sniper puzzles in a toy diorama where the dart flies slowly and you steer it.|Aim, tap, then steer the dart
 shape-carve|Shape Carve|Skill|Perfect shape|Burn away a spinning wooden block with a laser until it matches a silhouette.|Hold to burn with the laser
 flag-front|Flag Front|Strategy|Country war|Territory war on a hex globe in 5-minute matches.|Tap yours, then a neighbour
 wall-rider|Wall Rider|Racing|Stunt car|Drive up the walls and across the ceiling of a neon tube to grab stars.|A/D steer, W/S gas and brake
 ludo-loop|Ludo Loop|2 Player|Ludo|Ludo on a circular track with power tiles and a 10-minute cap.|Tap to roll, tap a token
-serpent-lanes|Serpent Arena|Action|Snake arena|Slither, eat and grow; make rivals crash into your body and feast on what they leave behind.|Steer with mouse/finger/arrows, hold to boost
+serpent-lanes|Serpent Arena|Action & Shooting|Snake arena|Slither, eat and grow; make rivals crash into your body and feast on what they leave behind.|Steer with mouse/finger/arrows, hold to boost
 needle-hunt|Needle Hunt|Puzzle|Hidden object|Find a hidden item in a haystack you can rake and blow apart.|Drag tools · tap the needle
-dead-zone|Dead Zone|Action|Zombie io|Survive a zombie horde with an AI partner while the safe zone moves every minute.|WASD and mouse or two thumbs
+dead-zone|Dead Zone|Action & Shooting|Zombie io|Survive a zombie horde with an AI partner while the safe zone moves every minute.|WASD and mouse or two thumbs
 slipstream|Slipstream|Racing|3D racing|Three laps through a neon city circuit; drafting behind rivals charges nitro.|A/D steer, S brake, Shift nitro
 chain-pals|Chain Pals|2 Player|Co-op bomber|Co-op bomb puzzles where two players chain explosions.|WASD+F and arrows+Enter
 key-escape|Key Escape|Skill|Keyboard escape|Escape a rising slime by typing words that become platforms.|Type
@@ -47,7 +47,7 @@ stick-siege|Stick Siege|Strategy|Stickman battle|Draw stick soldiers; the shape 
 cops-chase|Cops Chase|Driving|Police vs thief|Play either side of a chase in a city that rebuilds every round.|Arrows or drag
 convoy|Convoy|Driving|Cargo simulator|Lead a three-truck convoy through gates; each truck follows your exact path.|Steer · gas and brake
 clean-sweep|Clean Sweep|Casual|Cleaning|Satisfying clean-up of a messy school with tools that unlock as you go.|Drag to mop · tools 1-3
-dig-front|Dig Front|Action|Block shooter|A voxel shooter where every wall can be dug out.|WASD · drag look · tap shoots
+dig-front|Dig Front|Action & Shooting|Block shooter|A voxel shooter where every wall can be dug out.|WASD · drag look · tap shoots
 spin-pong|Spin Pong|Sports|Ping pong|Table tennis with real topspin and backspin from the shape of your swipe.|Move bat · swipe to hit
 fog-town|Fog Town Mystery|Adventure|Mystery|Detective puzzles in a foggy seaside carnival.|WASD or drag · tap a suspect
 dino-romp|Dino Romp|Adventure|Dino simulator|Grow from a baby dino through three eras.|WASD or drag
@@ -55,7 +55,7 @@ drag-street|Drag Street|Racing|Street racing|Night drag racing down a neon strip
 shadow-dash|Shadow Dash|Arcade|Tap runner|A tap-to-jump runner where your shadow is a second runner you also control.|Tap top half or bottom half
 crash-derby|Crash Derby|Physics|Demolition cars|Destruction derby with parts that fall off and quick repairs.|Steer · gas and reverse
 flop-shot|Flop Shot|Physics|Ragdoll|Launch a ragdoll through a trick-shot course for distance and style.|Drag back and release
-dusk-dogfight|Dusk Dogfight|Action|Air combat|Arcade dogfights over a sunset desert.|Arrows/WASD or drag · Shift boost
+dusk-dogfight|Dusk Dogfight|Action & Shooting|Air combat|Arcade dogfights over a sunset desert.|Arrows/WASD or drag · Shift boost
 tank-arc|Tank Arc|2 Player|Tank battle|Turn-based tanks on terrain that deforms, with wind.|Drag to aim and release
 room-remix|Room Remix|Casual|Decor|Decorate rooms whose mood changes with the time of day.|Tap item, drag to place
 tiny-house|Tiny House Escape|Adventure|Escape room|Escape a giant dollhouse by shrinking and growing.|Arrows or buttons · Space jumps
@@ -122,3 +122,9 @@ brick-breaker|Brick Breaker|Arcade|Paddle and ball|Smash brick patterns with a p
 mole-mayhem|Mole Mayhem|Arcade|Whack-a-mole|Whack moles before they hide: gold pays big, helmets take two hits, clocks add time and bombs cost it.|Tap moles, or Q W E / A S D / Z X C
 color-hop|Color Hop|Skill|Colour matching hops|Hop upward through spinning rings, bars and crosses, passing only through your own colour.|Tap/Space to hop
 night-courier|Night Courier|Racing|Open-city courier|Deliver across a neon night city against the shift clock, chaining drifts for combos and nitro.|W/S gas and brake, A/D steer, Space drift, Shift nitro, R reset, M mute
+neon-override|Neon Override|Open World|Cyber highway combat|Weave an armed interceptor through night traffic, shoot down drones and grab energy cells before your three shields run out.|A/D steer, W or click fires, Space or Shift nitro
+palm-vice|Palm Vice Sandbox|Open World|Beach-city sandbox|Roam an 80s beach city on foot or in any parked car. Run a timed briefcase job, or cruise and hunt for hidden neon records.|WASD move, mouse look, E enter or leave a car, Shift run, Space jump or drift
+royal-casino|Royal 3D Casino|Casino|Casino table|Roulette, blackjack and a three-reel slot machine at real 3D tables. Free play coins with no cash value.|Click or tap to bet, Space to spin or deal, H hit, S stand, D double
+apex-strike|Apex Strike FPS|Action & Shooting|First-person arena shooter|Clear waves of enemy soldiers with a rifle and a shotgun, using crates for cover and going for headshots.|WASD move, mouse aim, click fires, R reload, Q swap, Space jump, Shift run
+turbo-drift|Turbo Drift 3D|Racing|Circuit drift racing|Race sports cars around a sunny circuit, sliding through corners to fill the nitro tank.|W/S gas and brake, A/D steer, Space drift, Shift nitro, R reset, M mute
+stickman-sixes|Stickman Sixes 3D|Cricket|Timing cricket|Two buttons, one job: read the line, time the swing and chase the target with sixes.|Left or A hits leg side, right or D hits off side, or tap either half of the screen

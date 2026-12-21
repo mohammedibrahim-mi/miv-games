@@ -10,6 +10,7 @@ Inputs
   data/popularity.json  default popularity order
   src/games/<id>.js     each game's code (runs inside a sandboxed iframe with the engine)
   src/engine/kit.js     shared game engine (renderer, HUD, cards, particles, audio, animations)
+  src/engine/cricket.js neon.js arcade.js   genre kits: cricket, night racing, characters/guns/world
   src/engine/kit.css    styles injected into every game frame
   src/portal/*          the website shell: head (styles), body (markup), portal.js (logic)
 """
@@ -45,14 +46,14 @@ def main():
         code = code.replace(ph, json.dumps(val))
 
     out = read('src', 'portal', 'head.html') + read('src', 'portal', 'body.html').replace('__N__', str(len(ids))) + srcs
-    out += '<script type="text/plain" id="kit">' + read('src', 'engine', 'kit.js') + '\n' + read('src', 'engine', 'cricket.js') + '\n' + read('src', 'engine', 'neon.js') + '</script>\n'
+    out += '<script type="text/plain" id="kit">' + read('src', 'engine', 'kit.js') + '\n' + read('src', 'engine', 'cricket.js') + '\n' + read('src', 'engine', 'neon.js') + '\n' + read('src', 'engine', 'arcade.js') + '</script>\n'
     out += '<script type="text/plain" id="kitcss">' + read('src', 'engine', 'kit.css') + '</script>\n'
     out += "<script>\n{\nconst THREE_URL='%s';\nconst RAW=`%s`;\n%s\n}\n</script>\n</body>\n</html>\n" % (THREE_URL, '\n'.join(lines), code)
     open(P('index.html'), 'w', encoding='utf-8').write(out)
     print('built index.html: %d games, %d KB' % (len(ids), len(out) // 1024))
 
     if '--check' in sys.argv:
-        kit = read('src', 'engine', 'kit.js') + '\n' + read('src', 'engine', 'cricket.js') + '\n' + read('src', 'engine', 'neon.js'); fails = 0
+        kit = read('src', 'engine', 'kit.js') + '\n' + read('src', 'engine', 'cricket.js') + '\n' + read('src', 'engine', 'neon.js') + '\n' + read('src', 'engine', 'arcade.js'); fails = 0
         for i in ids:
             with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
                 f.write('(function(){' + kit + '\n' + read('src', 'games', i + '.js') + '\n})'); name = f.name
