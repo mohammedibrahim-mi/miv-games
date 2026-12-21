@@ -1,0 +1,41 @@
+S.background=new THREE.Color(0xa8dcff);lights(1.1);
+const water=new THREE.Mesh(new THREE.BoxGeometry(80,1,10),mat(0x2f7bff,{transparent:true,opacity:.8}));water.position.y=-9;S.add(water);
+const world=new THREE.Group();S.add(world);
+let RS=.012,WS=.009,KIT=1,KAP=.3,TLOAD=1.5,nodes=[],beams=[],grid=[],st='menu',level=1,score=0,mode='build',budget=0,spent=0,sel=null,truck=null,gap=8,cliffs=[],selMk;const V2=(x,y)=>new THREE.Vector2(x,y);
+const nodeG=new THREE.SphereGeometry(.16,10,8),beamG=new THREE.BoxGeometry(1,.2,.5),roadG=new THREE.BoxGeometry(1,.25,2.2);
+const WOOD=mat(0xb07a3a),ROAD=mat(0x444a55),FIX=mat(0xff3b30),JN=mat(0xdddddd);
+function addNode(x,y,fixed){const n={p:V2(x,y),o:V2(x,y),f:fixed,m:new THREE.Mesh(nodeG,fixed?FIX:JN)};n.m.position.set(x,y,0);world.add(n.m);nodes.push(n);return n}
+function addBeam(a,b,road){const len=a.p.distanceTo(b.p);const m=new THREE.Mesh(road?roadG:beamG,road?ROAD:WOOD.clone());world.add(m);const bm={a:a,b:b,len:len,road:road,m:m,broken:false,str:0};beams.push(bm);return bm}
+function nodeAt(x,y){return nodes.find(n=>n.p.distanceTo(V2(x,y))<.3)}
+function gen(){while(world.children.length)world.remove(world.children[0]);nodes=[];beams=[];grid=[];gap=6+level*2;const L=-gap/2,Rr=gap/2;
+ cliffs=[-1,1].map(s=>{const c=new THREE.Mesh(new THREE.BoxGeometry(14,10,6),mat(0x8a6a4a));c.position.set(s*(gap/2+7),-5,0);world.add(c);const g=new THREE.Mesh(new THREE.BoxGeometry(14,.3,6.2),mat(0x6cc04a));g.position.set(s*(gap/2+7),.05,0);world.add(g);return c});
+ const nSeg=Math.round(gap/2);let prev=addNode(L,0,true);for(let i=1;i<=nSeg;i++){const n=i===nSeg?addNode(Rr,0,true):addNode(L+i*gap/nSeg,0,false);addBeam(prev,n,true);prev=n}
+ addNode(L,-3,true);addNode(Rr,-3,true);
+ for(let gx=0;gx<=nSeg*2;gx++)for(const gy of[-4,-3,-2,-1,1,2,3]){const x=L+gx*gap/(nSeg*2),y=gy;if(nodeAt(x,y))continue;const d=new THREE.Mesh(new THREE.SphereGeometry(.07,6,4),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}));d.position.set(x,y,0);world.add(d);d.userData.g=[x,y];grid.push(d)}
+ nodes.forEach(n=>n.m.userData.n=n);budget=400+level*250;spent=0;sel=null;mode='build';truck=null;selMk=new THREE.Mesh(new THREE.RingGeometry(.25,.35,18),new THREE.MeshBasicMaterial({color:0xffd23f}));selMk.visible=false;world.add(selMk);sync();hudT()}
+function cost(b){return Math.round(b.len*30)}
+function hudT(){hud.textContent='Level '+level+'   ·   Gap '+gap+' m   ·   Budget $'+(budget-spent)+'   ·   Score '+score+'   ·   '+(mode==='build'?'Tap two points to place a beam (max 3.2 m)':mode==='test'?'Truck crossing…':'')}
+function sync(){beams.forEach(b=>{if(b.broken){b.m.visible=false;return}const a=b.a.p,c=b.b.p;const d=c.clone().sub(a),l=d.length();b.m.position.set((a.x+c.x)/2,(a.y+c.y)/2,0);b.m.scale.x=l;b.m.rotation.z=Math.atan2(d.y,d.x);if(!b.road)b.m.material.color.setHSL(.08-.08*Math.min(1,b.str),.6+.3*Math.min(1,b.str),.45)});nodes.forEach(n=>n.m.position.set(n.p.x,n.p.y,0))}
+tapUp(()=>{if(st!=='play'||mode!=='build')return;const h=pick3(nodes.map(n=>n.m).concat(grid));if(!h){sel=null;selMk.visible=false;return}let n=h.o.userData.n;if(!n){const g=h.o.userData.g;n={p:V2(g[0],g[1]),ghost:1}}
+ if(!sel){if(n.ghost){sel=n}else sel=n;selMk.position.set(n.p.x,n.p.y,.2);selMk.visible=true;beep(700,.03,'sine',.04);return}
+ const len=sel.p.distanceTo(n.p);if(len<.1){sel=null;selMk.visible=false;return}if(len>3.25){say('Too long: max 3.2 m','#ff5a5f',700);beep(180,.08,'square',.05);return}
+ const c=Math.round(len*30);if(spent+c>budget){say('Over budget!','#ff5a5f',700);return}
+ const A=sel.ghost?(nodeAt(sel.p.x,sel.p.y)||realize(sel)):sel,B=n.ghost?(nodeAt(n.p.x,n.p.y)||realize(n)):n;if(beams.some(b=>(b.a===A&&b.b===B)||(b.a===B&&b.b===A)))return;addBeam(A,B,false);spent+=c;beep(500,.05,'triangle',.06);sel=B;selMk.position.set(B.p.x,B.p.y,.2);sync();hudT()});
+function realize(g){const gm=grid.find(d=>d.userData.g[0]===g.p.x&&d.userData.g[1]===g.p.y);if(gm){world.remove(gm);grid.splice(grid.indexOf(gm),1)}const n=addNode(g.p.x,g.p.y,false);n.m.userData.n=n;return n}
+function undoBeam(){if(mode!=='build')return;const b=[...beams].reverse().find(b=>!b.road);if(!b)return;world.remove(b.m);beams.splice(beams.indexOf(b),1);spent-=cost(b);[b.a,b.b].forEach(n=>{if(!n.f&&!beams.some(x=>x.a===n||x.b===n)){world.remove(n.m);nodes.splice(nodes.indexOf(n),1)}});sel=null;selMk.visible=false;sync();hudT()}
+function test(){if(st!=='play'||mode!=='build')return;mode='test';sel=null;selMk.visible=false;nodes.forEach(n=>n.o.copy(n.p));const g=new THREE.Group();const cab=new THREE.Mesh(new THREE.BoxGeometry(1,1,1.6),mat(0xffd23f));cab.position.set(.9,.75,0);const box=new THREE.Mesh(new THREE.BoxGeometry(2,1.4,1.8),mat(0xff5a5f));box.position.set(-.6,.95,0);g.add(cab,box);[[.9],[-1.1]].forEach(([x])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,2,10),mat(0x111111));w.rotation.x=Math.PI/2;w.position.set(x,.3,0);g.add(w)});world.add(g);truck={g:g,x:-gap/2-5,y:0,vy:0,fall:false,w:1.2+level*.25,t:0};hudT()}
+function reset(){if(mode!=='test')return;world.remove(truck.g);truck=null;mode='build';beams.forEach(b=>{b.broken=false;b.str=0;b.m.visible=true});nodes.forEach(n=>n.p.copy(n.o));sync();hudT()}
+const bar=btnBar([['↶ Undo',()=>undoBeam(),'#7fd4ff'],['▶ Test',()=>test(),'#3dff8a'],['⟲ Edit',()=>reset(),'#ffd23f']],'left:50%;transform:translateX(-50%);bottom:14px');[...bar.children].forEach(b=>b.addEventListener('pointerdown',e=>e.stopPropagation()));addEventListener('keydown',e=>{if(e.code==='KeyZ')undoBeam();if(e.code==='Enter')test()});
+function deckY(x){const rd=beams.filter(b=>b.road&&!b.broken);for(const b of rd){const a=b.a.p,c=b.b.p;const lo=Math.min(a.x,c.x),hi=Math.max(a.x,c.x);if(x>=lo&&x<=hi){const u=(x-a.x)/(c.x-a.x);return{y:a.y+(c.y-a.y)*u,b:b,u:u}}}return null}
+function physics(dt){const g=-9.8,h=dt/4;for(let s=0;s<4;s++){nodes.forEach(n=>{if(n.f)return;const vx=(n.p.x-n.o.x)*.995,vy=(n.p.y-n.o.y)*.995;n.o.copy(n.p);n.p.x+=vx;n.p.y+=vy+g*h*h});
+  if(truck&&!truck.fall){const d=deckY(truck.x);if(d&&Math.abs(truck.x)<gap/2){const F=truck.w*9.8*h*h*TLOAD;if(!d.b.a.f)d.b.a.p.y-=F*(1-d.u);if(!d.b.b.f)d.b.b.p.y-=F*d.u}}
+  for(let it=0;it<KIT;it++)beams.forEach(b=>{if(b.broken)return;const a=b.a.p,c=b.b.p;const dx=c.x-a.x,dy=c.y-a.y,l=Math.hypot(dx,dy)||1e-4;const diff=(l-b.len)/l*KAP;const wa=b.a.f?0:b.b.f?1:.5,wb=b.b.f?0:b.a.f?1:.5;a.x+=dx*diff*wa;a.y+=dy*diff*wa;c.x-=dx*diff*wb;c.y-=dy*diff*wb});
+  beams.forEach(b=>{if(b.broken)return;const l=b.a.p.distanceTo(b.b.p);const strain=Math.abs(l-b.len)/b.len;b.str=Math.max(b.str*.9,strain/(b.road?RS:WS));if(b.str>1){b.broken=true;beep(140,.2,'sawtooth',.08);shake=.15}})}}
+function start(){level=1;score=0;st='play';MIV.start();gen()}
+show('Bridge Builder','Span the river gap so the truck can cross. The road deck is already laid; strengthen it with wooden beams (tap a point, then another up to 3.2 m away; keep tapping to chain). Triangles are strongest! Beams turn red as they strain and snap if overloaded. Stay within budget, then press Test. Edit lets you adjust after a failed run.');begin(start);
+loop((dt,t)=>{if(st==='play'&&mode==='test'){physics(Math.min(dt,1/30));const tr=truck;tr.t+=dt;if(!tr.fall){tr.x+=dt*(2.2+level*.2);const d=Math.abs(tr.x)<gap/2?deckY(tr.x):{y:0};if(!d){tr.fall=true;tr.vy=0}else{tr.y=d.y;const d2=Math.abs(tr.x+1)<gap/2?deckY(tr.x+1):{y:0};tr.g.rotation.z=d2?Math.atan2(d2.y-d.y,1):0;if(tr.y<-2.5){tr.fall=true;tr.vy=0}}}
+  else{tr.vy-=12*dt;tr.y+=tr.vy*dt;tr.g.rotation.z-=dt*.8}tr.g.position.set(tr.x,tr.y,0);
+  if(tr.fall&&tr.y<-8.5&&mode==='test'){mode='fail';beep(100,.6,'sawtooth',.1);say('Splash! Press Edit to fix your bridge','#ff5a5f',1800);setTimeout(()=>{if(st==='play'){mode='test';reset()}},2200)}
+  if(!tr.fall&&tr.x>gap/2+3&&mode==='test'){mode='done';const g=200+level*100+Math.max(0,budget-spent)/2|0;score+=g;MIV.score(score);say('Made it across! +'+g,'#3dff8a',1500);beep(1046,.3,'triangle');setTimeout(()=>{if(st!=='play')return;if(level>=6){st='over';MIV.over(score);show(score+' points','All six rivers bridged! Tap to build again');begin(start)}else{level++;gen()}},1700)}
+  sync()}
+ const span=gap+10;C.position.set(0,-1.5,Math.max(12,span*1.1/Math.min(1.7,innerWidth/innerHeight)));C.lookAt(0,-1.5,0)});

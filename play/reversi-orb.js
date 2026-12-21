@@ -1,0 +1,25 @@
+S.background=new THREE.Color(0x14284a);lights(1.1);
+const N=8,tiles=[],discs=new Array(64).fill(null);
+const base=new THREE.Mesh(new THREE.BoxGeometry(9,.4,9),mat(0x0b1a33));base.position.y=-.35;S.add(base);
+for(let i=0;i<64;i++){const x=i%8,y=Math.floor(i/8);const t=new THREE.Mesh(new THREE.BoxGeometry(.96,.2,.96),mat((x+y)%2?0x1f8a5c:0x23996a));t.position.set(x-3.5,-.1,y-3.5);t.userData.i=i;S.add(t);tiles.push(t)}
+[[-4.5,0,.1,9],[4.5,0,.1,9],[0,-4.5,9,.1],[0,4.5,9,.1]].forEach(w=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w[2],.05,w[3]),new THREE.MeshBasicMaterial({color:0x35e0ff}));m.position.set(w[0],.02,w[1]);S.add(m)});
+const hint=[];const hintG=new THREE.CylinderGeometry(.12,.12,.03,14),hintM=new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.7});
+let B=[],turn=1,st='menu',busy=false,flips=[];
+const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+function caps(b,i,p){if(b[i])return[];const x=i%8,y=Math.floor(i/8),out=[];for(const [dx,dy] of DIRS){const line=[];let cx=x,cy=y;for(let s=0;s<7;s++){cx=(cx+dx+8)%8;cy=(cy+dy+8)%8;const k=cy*8+cx;if(k===i)break;if(b[k]===-p)line.push(k);else{if(b[k]===p&&line.length)out.push(...line);break}}}return out}
+function legal(b,p){const r=[];for(let i=0;i<64;i++){const c=caps(b,i,p);if(c.length)r.push([i,c])}return r}
+function apply(b,m,p){const n=b.slice();n[m[0]]=p;m[1].forEach(k=>n[k]=p);return n}
+function ev(b){let s=0;for(let i=0;i<64;i++)s+=b[i];return s}
+function mm(b,d,p,a,be){const ms=legal(b,p);if(d===0)return ev(b)*-1+(p===-1?ms.length:-ms.length)*2;if(!ms.length){const o=legal(b,-p);if(!o.length)return ev(b)*-100;return mm(b,d-1,-p,a,be)}let best=p===-1?-1e9:1e9;for(const m of ms){const v=mm(apply(b,m,p),d-1,-p,a,be);if(p===-1){best=Math.max(best,v);a=Math.max(a,v)}else{best=Math.min(best,v);be=Math.min(be,v)}if(a>=be)break}return best}
+function ai(){let bm=null,bv=-1e9;for(const m of legal(B,-1)){const v=mm(apply(B,m,-1),3,1,-1e9,1e9)+Math.random();if(v>bv){bv=v;bm=m}}return bm}
+function disc(i,p){const g=new THREE.Group();const a=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.08,24),mat(0xfafafa,{roughness:.3}));a.position.y=.04;const b=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.08,24),mat(0x1a1d2e,{roughness:.3}));b.position.y=-.04;g.add(a,b);g.position.set((i%8)-3.5,.1,Math.floor(i/8)-3.5);g.rotation.x=p===1?0:Math.PI;S.add(g);discs[i]=g;return g}
+function sync(){for(let i=0;i<64;i++){if(B[i]&&!discs[i])disc(i,B[i]);if(discs[i]){const want=B[i]===1?0:Math.PI;if(Math.abs(discs[i].rotation.x-want)>.01)flips.push({g:discs[i],from:discs[i].rotation.x,to:want,t:0})}}}
+function showHints(){hint.forEach(h=>S.remove(h));hint.length=0;if(turn!==1)return;legal(B,1).forEach(m=>{const h=new THREE.Mesh(hintG,hintM);h.position.set((m[0]%8)-3.5,.02,Math.floor(m[0]/8)-3.5);S.add(h);hint.push(h)})}
+function count(p){return B.filter(v=>v===p).length}
+function hudT(){hud.textContent=(turn===1?'Your move (white)':'Orb is thinking…')+'   ·   You '+count(1)+'  vs  '+count(-1)}
+function endCheck(){if(!legal(B,1).length&&!legal(B,-1).length){st='over';const w=count(1),b=count(-1);MIV.over(w+(w>b?50:0));setTimeout(()=>{show(w>b?'You win!':w===b?'Draw':'The Orb wins',w+' to '+b+' · tap to play again');begin(start)},900);return true}return false}
+function aiTurn(){turn=-1;hudT();showHints();busy=true;setTimeout(()=>{const m=ai();if(m){B=apply(B,m,-1);sync();beep(420,.08,'triangle',.07)}else say('Orb passes','#fff',800);busy=false;if(endCheck())return;turn=1;if(!legal(B,1).length){say('No moves: you pass','#fff',900);setTimeout(aiTurn,700);return}hudT();showHints()},450)}
+tapUp(()=>{if(st!=='play'||turn!==1||busy)return;const h=pick3(tiles.concat(discs.filter(Boolean)));if(!h)return;let i=h.o.userData.i;if(i===undefined)i=discs.indexOf(h.o);const c=caps(B,i,1);if(!c.length){say('No discs to flip there','#ff5a5f',700);return}B=apply(B,[i,c],1);sync();beep(600,.08,'triangle',.07);if(c.length>3)say(c.length+' flipped!','#ffd23f',700);MIV.score(count(1));if(endCheck())return;if(legal(B,-1).length)aiTurn();else{say('Orb has no moves','#fff',900);hudT();showHints();if(!legal(B,1).length)endCheck()}});
+function start(){discs.forEach((d,i)=>{if(d){S.remove(d);discs[i]=null}});B=new Array(64).fill(0);B[27]=1;B[36]=1;B[28]=-1;B[35]=-1;sync();turn=1;busy=false;st='play';hudT();showHints();MIV.start()}
+B=new Array(64).fill(0);B[27]=1;B[36]=1;B[28]=-1;B[35]=-1;sync();show('Reversi Orb','Reversi where the board wraps around like a globe: lines continue off one edge and onto the opposite edge. Place white discs to trap black ones between yours and flip them. Yellow dots show legal moves.');begin(start);
+loop(dt=>{flips=flips.filter(f=>{f.t=Math.min(1,f.t+dt*4);f.g.rotation.x=f.from+(f.to-f.from)*f.t;f.g.position.y=.1+Math.sin(f.t*Math.PI)*.5;return f.t<1});const asp=C.aspect,d=asp<1.2?12/asp:9.4;C.position.set(0,d*.9,d*.55);C.lookAt(0,-.4,.3)});

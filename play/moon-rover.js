@@ -1,0 +1,42 @@
+S.background=new THREE.Color(0x04050c);S.add(new THREE.HemisphereLight(0xdfe6ff,0x1a1a26,.75));const sun=new THREE.DirectionalLight(0xffffff,1.05);sun.position.set(6,10,7);S.add(sun);
+const starG=new THREE.BufferGeometry();const sp=[];for(let i=0;i<900;i++)sp.push((Math.random()-.5)*420,Math.random()*120-10,-70-Math.random()*60);starG.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));const stars=new THREE.Points(starG,new THREE.PointsMaterial({color:0xffffff,size:.35,sizeAttenuation:true}));S.add(stars);
+const earth=new THREE.Mesh(new THREE.SphereGeometry(7,32,24),new THREE.MeshStandardMaterial({color:0x2f7bff,emissive:0x0a2a66,roughness:.6}));earth.position.set(30,34,-100);S.add(earth);const cloudE=new THREE.Mesh(new THREE.SphereGeometry(7.15,32,24),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.35}));earth.add(cloudE);
+/* ---- course: landing pads separated by trenches that only the booster can clear ---- */
+let pads=[],gaps=[];
+function base(x){return 2.2*Math.sin(x*.045)+1.1*Math.sin(x*.16+1)+.3*Math.sin(x*.5)}
+function gy(x){for(const p of pads){const d=Math.abs(x-p.x);if(d<4.5)return p.y;if(d<9)return p.y+(base(x)-p.y)*((d-4.5)/4.5)}for(const g of gaps){if(x>g.a&&x<g.b){const e=Math.min(x-g.a,g.b-x);return e<.6?base(x)-e*30:-40}if(x>g.a-3.2&&x<=g.a){const k=(x-(g.a-3.2))/3.2;return base(x)+k*k*1.4}}return base(x)}
+function genCourse(){pads=[];gaps=[];let x=0;pads.push({x:0,y:base(0)+.5,start:true});for(let i=1;i<40;i++){const span=24+i*1.6+Math.random()*10;const gw=i<3?2.6+i*.8:Math.min(15,3.5+i*.8+Math.random()*2.5);const gx=x+9+Math.random()*(span-gw-18);gaps.push({a:gx,b:gx+gw});x+=span;pads.push({x:x,y:base(x)+(Math.random()-.3)*3.5,i:i})}}
+let ter=null;const padG=new THREE.Group();S.add(padG);
+function buildPads(){while(padG.children.length)padG.remove(padG.children[0]);pads.forEach((p,i)=>{if(p.start)return;const g=new THREE.Group();[[3.5,0x2f5bff,.03],[2,0xffc83d,.04],[.9,0xff5a5f,.05]].forEach(r=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r[0],40),new THREE.MeshStandardMaterial({color:r[1],emissive:r[1],emissiveIntensity:.25,roughness:.5}));m.rotation.x=-Math.PI/2;m.position.y=r[2];m.scale.z=.35;g.add(m)});
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,26,6,1,true),new THREE.MeshBasicMaterial({color:0x5eead4,transparent:true,opacity:.35}));beam.position.y=13;g.add(beam);
+ const lb=labelMesh('PAD '+i,3,.9,null,'#5eead4','800 80px Sora,sans-serif');lb.position.set(0,3.2,0);g.add(lb);g.position.set(p.x,p.y,0);g.scale.z=1;padG.add(g);p.g=g})}
+/* ---- rover ---- */
+const rv=new THREE.Group();const chas=new THREE.Mesh(new THREE.BoxGeometry(2.2,.32,1.4),new THREE.MeshStandardMaterial({color:0xe9ecf2,roughness:.45,metalness:.25}));chas.position.y=.78;rv.add(chas);
+const pnl=new THREE.Mesh(new THREE.BoxGeometry(1.5,.05,1.7),new THREE.MeshStandardMaterial({color:0x1c3cff,metalness:.6,roughness:.25}));pnl.position.set(-.25,1.1,0);pnl.rotation.z=.08;rv.add(pnl);
+const mast=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.9,8),mat(0xb9bec9));mast.position.set(.75,1.35,.3);rv.add(mast);const dish=new THREE.Mesh(new THREE.SphereGeometry(.24,16,8,0,Math.PI*2,0,Math.PI/2.4),new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide,metalness:.3,roughness:.3}));dish.position.set(.75,1.82,.3);dish.rotation.x=Math.PI;rv.add(dish);
+const cam=new THREE.Mesh(new THREE.BoxGeometry(.3,.2,.25),mat(0x2a2f3a));cam.position.set(1.05,1.1,-.3);rv.add(cam);
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.24,1,10),new THREE.MeshBasicMaterial({color:0x7fe9ff,transparent:true,opacity:.85}));flame.rotation.z=Math.PI/2;flame.position.set(-1.5,.72,0);rv.add(flame);
+const wh=[];[-.82,.82].forEach(x=>[.78,-.78].forEach(z=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.3,18),new THREE.MeshStandardMaterial({color:0x3b3f4c,roughness:.8}));w.rotation.x=Math.PI/2;w.position.set(x,.42,z);rv.add(w);wh.push(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.32,10),mat(0xc9ced8));hub.rotation.x=Math.PI/2;hub.position.copy(w.position);rv.add(hub)}));S.add(rv);
+const dust=[];
+let st='menu',x=0,y=0,vx=0,vy=0,ang=0,ground=true,fuel=1,score=0,target=1,dockT=0,airT=0,maxImp=0,lastPad=0;
+const G=5.2;
+function reset(){genCourse();if(ter)ter.clear();ter=mkTerrain(gy,{top:0xc9c9d6,body:0x7c7c8c,deco:()=>{const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.6+Math.random()*.9,0),mat(0x9a9aa8));r.userData.dy=.3;return r}});buildPads();x=0;y=gy(0);vx=vy=0;ang=0;fuel=1;score=0;target=1;dockT=0;lastPad=0;ter.update(x)}
+function start(){reset();st='play';MIV.start();say('Land on PAD 1','#5eead4',1300)}
+function end(t){st='over';shake=.3;beep(100,.5,'sawtooth',.1);MIV.over(score);setTimeout(()=>{show(score+' points',t+'. You docked at '+(target-1)+(target===2?' pad':' pads')+'. Tap to fly again.');begin(start)},700)}
+reset();show('Moon Rover','A precision landing game on the Moon. Each glowing pad is a target, with a bull\'s-eye in the middle. Drive with Right/D (brake with Left/A) and fire the booster with Space or Up (or hold the top of the screen) to jump the trenches between pads. Come to a stop on the pad to dock: the closer to the centre and the softer the landing, the more points and fuel you get back. The booster burns fuel quickly, so plan each jump. Fall into a trench or run dry away from a pad and the mission ends. Trenches get wider as you go.');begin(start);
+function wrap(a){return Math.atan2(Math.sin(a),Math.cos(a))}
+const ind=document.createElement('div');ind.style.cssText='position:fixed;right:14px;bottom:16px;z-index:2;font:700 14px Sora,system-ui,sans-serif;color:#5eead4;background:rgba(8,10,16,.6);border:1px solid rgba(94,234,212,.35);padding:8px 12px;border-radius:12px;pointer-events:none';document.body.appendChild(ind);
+loop((dt,t)=>{let gas=keys.ArrowRight||keys.KeyD?1:0,brk=keys.ArrowLeft||keys.KeyA?1:0,bst=keys.Space||keys.ArrowUp||keys.KeyW;if(P.down){if(P.y>.35)bst=1;else if(P.x>0)gas=1;else brk=1}if(st!=='play'){gas=brk=bst=0}
+ ind.style.display=st==='play'?'block':'none';
+ if(st==='play'){const steps=4;for(let s=0;s<steps;s++){const h=dt/steps;vy-=G*h;if(bst&&fuel>0){vx+=Math.cos(ang)*6.5*h;vy+=Math.sin(ang)*6.5*h+3.4*h;fuel=Math.max(0,fuel-h*.16)}if(gas&&ground)fuel=Math.max(0,fuel-h*.006);x+=vx*h;y+=vy*h;const g=gy(x),sl=slopeOf(gy,x),sa=Math.atan(sl);
+   if(y<=g&&g>-20){if(!ground){const imp=-vy;maxImp=imp;if(Math.abs(wrap(ang-sa))>1.35){end('Rolled the rover');break}if(imp>12.5){end('Landed too hard');break}if(imp>2.5){shake=.12;beep(160,.08,'square',.05)}for(let k=0;k<10;k++)MIV.fx(new THREE.Vector3(x,y+.2,(Math.random()-.5)),0xbfc3cf,1,1.8)}
+    y=g;ground=true;airT=0;const n=Math.hypot(1,sl),tx=1/n,ty=sl/n;let s2=vx*tx+vy*ty;s2+=(gas*6.5-brk*(s2>0?9:4))*h-s2*.1*h;s2=Math.max(-5,Math.min(14,s2));vx=tx*s2;vy=ty*s2;ang+=wrap(sa-ang)*Math.min(1,h*10)}
+   else{ground=false;airT+=h;ang+=(gas-brk)*2.2*h}}
+  if(st==='play'){if(y<-12)end('Lost in a trench');
+   const p=pads[target];if(p&&ground&&Math.abs(x-p.x)<3.6&&Math.abs(vx)<.9){dockT+=dt;if(dockT>.55){const d=Math.abs(x-p.x);const acc=d<.9?100:d<2?60:30;const soft=maxImp<2.5?20:maxImp<5?10:0;const g=(acc+soft)*Math.ceil(target/3);score+=g;MIV.score(score);fuel=Math.min(1,fuel+(acc===100?.6:acc===60?.42:.28));say((acc===100?'BULL\'S-EYE! ':acc===60?'Docked! ':'Edge dock ')+'+'+g,acc===100?'#3dff8a':'#ffd23f',1200);beep(acc===100?1318:990,.25,'triangle',.08);MIV.fx(new THREE.Vector3(x,y+1,0),[0x5eead4,0xffc83d,0xffffff],30,4);p.g.children.forEach(c=>{if(c.material&&c.material.emissive)c.material.emissiveIntensity=.05});target++;dockT=0;lastPad=target-1}}else dockT=0;
+   if(fuel<=0&&ground&&Math.abs(vx)<.15&&Math.abs(x-(pads[target]||{x:1e9}).x)>3.6){end('Out of fuel')}}
+  const np=pads[target];ind.textContent=np?'PAD '+target+' · '+Math.max(0,Math.round(np.x-x))+' m '+(np.x>x?'→':'←'):'';
+  hud.textContent='Score '+score+'   ·   Pad '+target+'   ·   Fuel '+Math.round(fuel*100)+'%   ·   '+(ground?Math.abs(vx).toFixed(1)+' m/s':'Airborne');ter.update(x)}
+ flame.visible=!!(bst&&fuel>0&&st==='play');flame.scale.y=1+Math.random()*.6;rv.position.set(x,y,0);rv.rotation.z=ang;wh.forEach(w=>w.rotation.y-=vx*dt*2.4);
+ padG.children.forEach(g=>{g.children[3].rotation.y=t*.6;g.children[4].quaternion.copy(C.quaternion)});
+ const cz=C.aspect<1?1.5:1;C.position.set(x+4.5,y+4.5*cz,15*cz);C.lookAt(x+4.5,y+.8,0);earth.position.x=x+30;earth.rotation.y+=dt*.02;stars.position.x=x*.9});

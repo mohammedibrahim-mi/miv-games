@@ -83,6 +83,13 @@ nav.main .nb{font:500 10.5px/1 var(--mono);font-style:normal;color:var(--ac);mar
 .snd .ico{width:18px;height:18px}
 .snd.off{color:var(--mu2)}
 .snd.off::after{content:"";position:absolute;left:8px;right:8px;top:17px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+#gload{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:var(--mu)}
+#gload.on{display:flex}
+#gload p{margin:0;font-size:15px}
+#gload i{width:26px;height:26px;border-radius:50%;border:2px solid var(--s3);border-top-color:var(--ac);animation:gspin .8s linear infinite}
+#gload .btn,#gload.fail i{display:none}
+#gload.fail .btn{display:inline-flex}
+@keyframes gspin{to{transform:rotate(1turn)}}
 .hots{padding:clamp(20px,2.6vw,36px) 0 clamp(8px,1vw,16px)}
 .hotg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .hot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--s1);color:var(--tx);text-decoration:none;transition:border-color .2s}

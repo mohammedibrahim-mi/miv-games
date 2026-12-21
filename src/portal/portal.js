@@ -1,5 +1,5 @@
 
-const GAMES=RAW.split('\n').map((l,n)=>{const p=l.split('|');return{id:p[0],name:p[1],cat:p[2],imp:p[3],hook:p[4],ctl:p[5],n:n,play:!!document.getElementById('src-'+p[0])}});
+const GAMES=RAW.split('\n').map((l,n)=>{const p=l.split('|');return{id:p[0],name:p[1],cat:p[2],imp:p[3],hook:p[4],ctl:p[5],n:n,play:true}});
 const BY={};GAMES.forEach(g=>BY[g.id]=g);
 /* Shelf order: Racing always first, Cricket always last */
 const CATS=['Racing','Action & Shooting','Open World','Casino','Driving','Arcade','Puzzle','Board','Skill','Adventure','Casual','Physics','Sports','Strategy','2 Player','Cricket'];
@@ -196,13 +196,21 @@ addEventListener('hashchange',route);
 let cur=null,frame=null,overs=0,adTimer=null,isPaused=false,t0=0,autoLow=false,lastScore=0;
 const view=$('#view'),stage=$('#stage');
 function post(t,d){if(frame&&frame.contentWindow)frame.contentWindow.postMessage({miv:1,t:t,d:d},'*')}
-const KEYC={};function keysOf(id){if(KEYC[id])return KEYC[id];const src=$('#src-'+id).textContent;const k=new Set(src.match(/\b(Arrow(?:Up|Down|Left|Right)|Key[A-Z]|Space|Enter|Shift(?:Left|Right)|Digit[0-9])\b/g)||[]);if(/\bjoy\(\)/.test(src))['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(x=>k.add(x));k.delete('KeyP');return KEYC[id]={keys:[...k],asp:/C\.aspect|innerWidth\s*<\s*innerHeight|innerHeight\s*>\s*innerWidth/.test(src)}}
+const KEYC={};function keysOf(id){if(KEYC[id])return KEYC[id];const src=SRC['g:'+id]||'';const k=new Set(src.match(/\b(Arrow(?:Up|Down|Left|Right)|Key[A-Z]|Space|Enter|Shift(?:Left|Right)|Digit[0-9])\b/g)||[]);if(/\bjoy\(\)/.test(src))['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(x=>k.add(x));k.delete('KeyP');return KEYC[id]={keys:[...k],asp:/C\.aspect|innerWidth\s*<\s*innerHeight|innerHeight\s*>\s*innerWidth/.test(src)}}
 const TOUCH=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
 function meta(g){const kk=keysOf(g.id);return JSON.stringify({keys:kk.keys,asp:kk.asp,pad:(D.pad||{})[g.id],id:g.id,name:g.name,cat:g.cat,ctl:g.ctl,coins:coins(),best:D.best[g.id]!=null?D.best[g.id]:null,music:D.music!==false,q:D.q||'high',nomusic:NOMUSIC.includes(g.id),calm:matchMedia('(prefers-reduced-motion: reduce)').matches}).replace(/</g,'\\u003c')}
-/* Three.js is fetched once from this site and inlined into each game frame: sandboxed frames cannot share a cache, so a src tag would download it again for every game */
-const WEB=/^https?:$/.test(location.protocol),THREE_SRC=WEB?new URL('vendor/three.min.js',location.origin+location.pathname.replace(/[^/]*$/,'')).href:THREE_URL;let threeTxt='';
-if(WEB)fetch(THREE_SRC).then(r=>r.ok?r.text():'').then(t=>{if(t.length>4e5&&!/<\/script/i.test(t))threeTxt=t}).catch(()=>{});
-function doc(g){return'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Sora:wght@500;600;700;800&family=Inter:wght@400;500&family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><style>'+$('#kitcss').textContent+'</style></head><body><div id="hud"></div><div id="msg"></div>'+(threeTxt?'<script>'+threeTxt+'<\/script>':'<script src="'+THREE_SRC+'"><\/script>')+'<script>const MIVMETA='+meta(g)+';\n'+$('#kit').textContent+'\n'+$('#src-'+g.id).textContent+'<\/script></body></html>'}
+/* ---- Game files: the page ships without them. The engine is fetched once in the background and each game's code when it is opened.
+   Everything is inlined into the frame, because sandboxed frames cannot share a cache and would download it again for every game ---- */
+const SRC={},WAIT={},BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
+function grab(key,url){if(SRC[key])return Promise.resolve(SRC[key]);if(WAIT[key])return WAIT[key];
+ const once=()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);return fetch(url,{signal:c.signal}).then(r=>{if(!r.ok)throw Error(r.status+' '+url);return r.text()}).then(x=>{if(!x||/<\/script/i.test(x))throw Error('bad file '+url);return x}).finally(()=>clearTimeout(t))};
+ return WAIT[key]=once().catch(once).then(x=>{delete WAIT[key];return SRC[key]=x},e=>{delete WAIT[key];throw e})}
+const grabGame=id=>grab('g:'+id,BASE+'play/'+id+'.js?v='+VERS[id]);
+const grabEngine=()=>Promise.all([grab('three',BASE+'vendor/three.min.js').catch(()=>grab('three',THREE_URL)),grab('kit',BASE+'play/_kit.js?v='+VERS._kit),grab('css',BASE+'play/_kit.css?v='+VERS._css)]);
+grabEngine().catch(()=>{});
+/* a finger or pointer landing on a card starts its download early */
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('[data-id]');if(c&&BY[c.dataset.id])grabGame(c.dataset.id).catch(()=>{})},{passive:true});
+function doc(g){return'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Sora:wght@500;600;700;800&family=Inter:wght@400;500&family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><style>'+SRC.css+'</style></head><body><div id="hud"></div><div id="msg"></div>'+'<script>'+SRC.three+'<\/script><script>const MIVMETA='+meta(g)+';\n'+SRC.kit+'\n'+SRC['g:'+g.id]+'<\/script></body></html>'}
 function rel(g){const r=seeded(hashS(g.id));return GAMES.filter(x=>x.id!==g.id&&x.cat===g.cat).sort((a,b)=>(D.plays[a.id]?1:0)-(D.plays[b.id]?1:0)||r()-.5).slice(0,6)}
 function fmtT(s){const m=Math.round((s||0)/60);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'}
 function updateSide(g){const b=D.best[g.id];try{const m=medalOf(g.id),ng=nextGoal(g.id);$('#sMed').innerHTML=[1,2,3].map(k=>`<i class="${m>=k?'on':''}">${MED[k]}</i>`).join('');$('#sGoal').textContent=ng?'Next: '+ng.ic+' '+ng.name+' at '+fmt(ng.target):'Finish a run with a score to win bronze.'}catch(e){}$('#vBest').textContent=b!=null?fmt(b):'–';$('#sBest').textContent=b!=null?fmt(b):'–';$('#sRuns').textContent=fmt(D.plays[g.id]||0);$('#sTime').textContent=fmtT(D.time[g.id]);
@@ -214,14 +222,17 @@ function syncProxy(){$$('[data-proxy]').forEach(b=>{const t=$('#'+b.dataset.prox
 function setPause(p){if($('#adbreak').classList.contains('on'))return;syncProxy();if(!cur)return;isPaused=p;$('#pauseOv').classList.toggle('on',p);post(p?'pause':'resume');$('#bPause').innerHTML=ico(p?'play':'pause');$('#bPause').setAttribute('aria-label',p?'Resume':'Pause');if(!p){try{frame.focus()}catch(e){}}}
 function load(g){clearTimeout(window._ab);clearInterval(adTimer);flushTime();if(frame){frame.remove();frame=null}$$('#stage .over').forEach(o=>o.classList.remove('on'));isPaused=false;autoLow=false;$('#bPause').innerHTML=ico('pause');
  $('#vScore').textContent='0';$('#vLvBox').hidden=true;lastScore=0;
- frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts allow-pointer-lock');frame.setAttribute('allow','autoplay; gamepad; fullscreen');frame.title=g.name;frame.srcdoc=doc(g);stage.prepend(frame);Tilt.sync(g);frame.addEventListener('load',()=>{post('mute',D.muted);if(Tilt.on)post('tilt',{on:true,x:0,y:0});try{frame.focus()}catch(e){}})}
+ const tk=++loadTk,ld=$('#gload');ld.className='';clearTimeout(loadT);loadT=setTimeout(()=>{if(tk===loadTk)ld.className='on'},180);$('#gloadT').textContent='Loading '+g.name;
+ Promise.all([grabEngine(),grabGame(g.id)]).then(()=>{if(tk!==loadTk||cur!==g)return;clearTimeout(loadT);ld.className='';mount(g)},()=>{if(tk!==loadTk||cur!==g)return;clearTimeout(loadT);$('#gloadT').textContent=g.name+' could not load. Check your connection.';ld.className='on fail'})}
+let loadTk=0,loadT=0;$('#gloadB').onclick=()=>{if(cur)load(cur)};
+function mount(g){frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts allow-pointer-lock');frame.setAttribute('allow','autoplay; gamepad; fullscreen');frame.title=g.name;frame.srcdoc=doc(g);stage.prepend(frame);Tilt.sync(g);frame.addEventListener('load',()=>{post('mute',D.muted);if(isPaused||$('#helpOv').classList.contains('on'))post('pause');if(Tilt.on)post('tilt',{on:true,x:0,y:0});try{frame.focus()}catch(e){}})}
 function open(id){const g=BY[id];if(!g)return;cur=g;$('#vTitle').textContent=g.name;$('#vCat').textContent=g.cat;$('#vHook').textContent=g.hook;$('#vCtl').innerHTML='<strong style="color:var(--tx)">Controls:</strong> '+esc(g.ctl);
  $('#pTitle').textContent=g.name;$('#pCtl').textContent='Controls: '+g.ctl;$('#hTitle').textContent=g.name;$('#hCat').textContent=g.cat+' · How to play';$('#hHook').textContent=g.hook;$('#hCtl').textContent=g.ctl;$('#hImp').textContent='A fresh take on the classic '+g.imp.toLowerCase()+' game.';
  $('#vRel').innerHTML=rel(g).map(x=>`<button data-id="${x.id}" title="${esc(x.name)}" aria-label="Play ${esc(x.name)}"><img src="${cover(x.id)}" alt="" loading="lazy"></button>`).join('');
  updateSide(g);clearTimeout(window._vc);view.classList.remove('closing');view.classList.add('on');document.body.style.overflow='hidden';load(g);
  D.recent=[g.id,...D.recent.filter(x=>x!==g.id)];Store.save()}
 function flushTime(){if(cur&&t0){const s=Math.min(1800,(performance.now()-t0)/1000);D.time[cur.id]=Math.round((D.time[cur.id]||0)+s);t0=0;Store.save()}}
-function close(silent){flushTime();if(Tilt.on)Tilt.stop();if(frame){frame.remove();frame=null}clearInterval(adTimer);clearTimeout(window._ab);if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){}view.classList.add('closing');clearTimeout(window._vc);window._vc=setTimeout(()=>view.classList.remove('on','fs','closing'),280);document.body.style.overflow='';cur=null;
+function close(silent){flushTime();loadTk++;clearTimeout(loadT);if(Tilt.on)Tilt.stop();if(frame){frame.remove();frame=null}clearInterval(adTimer);clearTimeout(window._ab);if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){}view.classList.add('closing');clearTimeout(window._vc);window._vc=setTimeout(()=>view.classList.remove('on','fs','closing'),280);document.body.style.overflow='';cur=null;
  if(!silent&&BY[decodeURIComponent(location.hash.slice(1))]){try{history.replaceState(null,'',location.pathname+location.search+(page==='lib'?'#library':page==='stats'?'#stats':''))}catch(e){location.hash=''}}showPage(page)}
 $('#vRel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id});
 /* ---- Tilt steering: the game frame cannot read motion sensors, so the site does and forwards them ---- */

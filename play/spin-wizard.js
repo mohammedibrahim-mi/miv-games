@@ -1,0 +1,3 @@
+/* Spin Wizard: draw each delivery with a swipe. Length from how far, drift from the curve, turn from the hook at the end. */
+CK.bowlGame({mode:'spin',title:'Spin Wizard',overs:2,target:20,wkts:3,night:false,
+ intro:'Bowl leg-spin and googlies with your finger. Swipe up the screen: a longer swipe pitches it fuller, a curve adds drift in the air, and a hook at the end makes it turn (hook left for a leg-break that spins away from the bat, hook right for a googly that spins back in). Batters who charge can be stumped. Defend 19 in two overs and take three wickets. Keys: Left/Right/Up bowl a leg-break/googly/top-spinner.'});

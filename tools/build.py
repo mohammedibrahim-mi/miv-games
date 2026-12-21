@@ -14,12 +14,14 @@ Inputs
   src/engine/kit.css    styles injected into every game frame
   src/portal/*          the website shell: head (styles), body (markup), portal.js (logic)
 """
-import json, os, re, subprocess, sys, tempfile
+import hashlib, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 read = lambda *a: open(P(*a), encoding='utf-8').read()
 THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+
+KITS = ['kit', 'cricket', 'neon', 'arcade']
 
 def main():
     lines = [l for l in read('data', 'games.txt').splitlines() if l.strip() and not l.startswith('#')]
@@ -34,26 +36,31 @@ def main():
     pop = [i for i in json.loads(read('data', 'popularity.json')) if i in ids]
     for k in shelves: shelves[k] = [i for i in shelves[k] if i in ids]
 
-    srcs = ''
+    # code for the game frames goes to play/, fetched on demand; ?v= is a content hash so files can be cached for good
+    os.makedirs(P('play'), exist_ok=True)
+    for f in os.listdir(P('play')): os.unlink(P('play', f))
+    vers = {}
+    def emit(key, name, text):
+        if re.search(r'</script', text, re.I): sys.exit(name + ': source must not contain </script')
+        open(P('play', name), 'w', encoding='utf-8').write(text)
+        vers[key] = hashlib.sha1(text.encode()).hexdigest()[:8]
     for i in ids:
-        s = read('src', 'games', i + '.js')
-        if '</script' in s: sys.exit(i + ': game source must not contain </script')
-        srcs += '<script type="text/plain" id="src-%s">\n%s\n</script>\n' % (i, s)
+        emit(i, i + '.js', read('src', 'games', i + '.js'))
+    emit('_kit', '_kit.js', '\n'.join(read('src', 'engine', k + '.js') for k in KITS))
+    emit('_css', '_kit.css', read('src', 'engine', 'kit.css'))
 
     code = read('src', 'portal', 'portal.js')
     for ph, val in [('PO_LIST', pop), ('FEATURED_LIST', shelves['featured']), ('TREND_LIST', shelves['trend']),
                     ('POPULAR_LIST', shelves['popular']), ('NEW_LIST', shelves['new']), ('UPD_LIST', shelves['upd'])]:
         code = code.replace(ph, json.dumps(val))
 
-    out = read('src', 'portal', 'head.html') + read('src', 'portal', 'body.html').replace('__N__', str(len(ids))) + srcs
-    out += '<script type="text/plain" id="kit">' + read('src', 'engine', 'kit.js') + '\n' + read('src', 'engine', 'cricket.js') + '\n' + read('src', 'engine', 'neon.js') + '\n' + read('src', 'engine', 'arcade.js') + '</script>\n'
-    out += '<script type="text/plain" id="kitcss">' + read('src', 'engine', 'kit.css') + '</script>\n'
-    out += "<script>\n{\nconst THREE_URL='%s';\nconst RAW=`%s`;\n%s\n}\n</script>\n</body>\n</html>\n" % (THREE_URL, '\n'.join(lines), code)
+    out = read('src', 'portal', 'head.html') + read('src', 'portal', 'body.html').replace('__N__', str(len(ids)))
+    out += "<script>\n{\nconst THREE_URL='%s';\nconst VERS=%s;\nconst RAW=`%s`;\n%s\n}\n</script>\n</body>\n</html>\n" % (THREE_URL, json.dumps(vers, separators=(',', ':')), '\n'.join(lines), code)
     open(P('index.html'), 'w', encoding='utf-8').write(out)
     print('built index.html: %d games, %d KB' % (len(ids), len(out) // 1024))
 
     if '--check' in sys.argv:
-        kit = read('src', 'engine', 'kit.js') + '\n' + read('src', 'engine', 'cricket.js') + '\n' + read('src', 'engine', 'neon.js') + '\n' + read('src', 'engine', 'arcade.js'); fails = 0
+        kit = '\n'.join(read('src', 'engine', k + '.js') for k in KITS); fails = 0
         for i in ids:
             with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
                 f.write('(function(){' + kit + '\n' + read('src', 'games', i + '.js') + '\n})'); name = f.name

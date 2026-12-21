@@ -1,0 +1,25 @@
+S.background=new THREE.Color(0x1d1a2e);lights(1.15);
+const N=24;let grid=[],target=[],st='menu',level=1,score=0,cutting=false,ang=0,beamY=0,time=0;
+const blk=new THREE.Group();blk.position.set(-3,2,0);S.add(blk);const cellG=new THREE.BoxGeometry(.2,.2,.6);const cm=mat(0xc89a5a);
+const inst=new THREE.InstancedMesh(cellG,cm,N*N);blk.add(inst);
+const sil=new THREE.Group();sil.position.set(3.2,2,0);S.add(sil);const tInst=new THREE.InstancedMesh(new THREE.PlaneGeometry(.2,.2),new THREE.MeshBasicMaterial({color:0x35e0ff}),N*N);sil.add(tInst);
+const frame=new THREE.Mesh(new THREE.PlaneGeometry(5.2,5.2),new THREE.MeshBasicMaterial({color:0x2a2545}));frame.position.set(3.2,2,-.05);S.add(frame);
+const laser=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,10),new THREE.MeshBasicMaterial({color:0xff3b30}));S.add(laser);const emitter=new THREE.Mesh(new THREE.BoxGeometry(.6,.6,.6),mat(0x444a55));S.add(emitter);
+const cur=new THREE.Vector3(-3,2,0);const tipM=new THREE.Mesh(new THREE.RingGeometry(.12,.2,20),new THREE.MeshBasicMaterial({color:0xffd23f}));S.add(tipM);const SHAPES=[(x,y)=>Math.hypot(x,y)<.8,(x,y)=>Math.abs(x)+Math.abs(y)<.9,(x,y)=>y>-.75&&Math.abs(x)<(.85-y*.5)*.55+.1&&y<.8,(x,y)=>Math.hypot(x,y)<.85&&Math.hypot(x-.35,y-.2)>.45,(x,y)=>{const a=Math.atan2(y,x),r=Math.hypot(x,y);return r<.45+.35*Math.abs(Math.cos(a*2.5))},(x,y)=>(Math.abs(x)<.25&&Math.abs(y)<.85)||(Math.abs(y)<.25&&Math.abs(x)<.85),(x,y)=>Math.pow(x*x+y*y-.45,3)<x*x*y*y*y*1.6&&Math.hypot(x,y)<.95];
+const dummy=new THREE.Object3D();
+function idx(i,j){return j*N+i}function uv(i){return(i+.5)/N*2-1}
+function gen(){const f=SHAPES[(level-1)%SHAPES.length];grid=new Array(N*N).fill(1);target=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++)target.push(f(uv(i),-uv(j))?1:0);
+ let k=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){dummy.position.set(uv(i)*2.4,-uv(j)*2.4,0);dummy.scale.setScalar(target[idx(i,j)]?1:.0001);dummy.updateMatrix();tInst.setMatrixAt(k++,dummy.matrix)}tInst.instanceMatrix.needsUpdate=true;sync();time=25;ang=0}
+function sync(){let k=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){dummy.position.set(uv(i)*2.4,-uv(j)*2.4,0);dummy.scale.setScalar(grid[idx(i,j)]?1:.0001);dummy.updateMatrix();inst.setMatrixAt(k++,dummy.matrix)}inst.instanceMatrix.needsUpdate=true}
+function accuracy(){let tp=0,fp=0,fn=0;for(let i=0;i<N*N;i++){if(grid[i]&&target[i])tp++;else if(grid[i])fp++;else if(target[i])fn++}return tp/(tp+fp+fn*2)}
+function finish(){const a=accuracy();const g=Math.round(a*a*300+time*5);score+=g;MIV.score(score);say(Math.round(a*100)+'% match! +'+g,a>.8?'#3dff8a':'#ffd23f',1300);beep(a>.8?1046:500,.3,'triangle');if(a<.5){st='over';setTimeout(()=>{MIV.over(score);show(score+' points','That one was only '+Math.round(a*100)+'% · tap to carve again');begin(start)},1300)}else{st='wait';setTimeout(()=>{level++;st='play';gen()},1400)}}
+addEventListener('pointerdown',()=>{if(st==='play'&&ok())cutting=true});addEventListener('pointerup',()=>cutting=false);addEventListener('keydown',e=>{if(e.code==='Space')cutting=true;if(e.code==='Enter'&&st==='play')finish()});addEventListener('keyup',e=>{if(e.code==='Space')cutting=false});
+const db=btnBar([['✔ Done',()=>{if(st==='play')finish()},'#3dff8a']],'right:12px;bottom:14px');db.children[0].addEventListener('pointerdown',e=>e.stopPropagation());
+function start(){level=1;score=0;st='play';MIV.start();gen()}
+show('Shape Carve','The wooden block spins slowly. Move the pointer (or arrows) over it and HOLD (mouse, finger or Space) to fire the laser and burn away wood under the yellow ring. The spin keeps moving the wood under your beam, so plan your cuts. Carve the block until it matches the blue silhouette, then press Done (or Enter). Cutting too much costs as much as leaving too much!');begin(start);
+loop((dt,t)=>{if(st==='play'){time=Math.max(0,time-dt);ang+=dt*(.25+level*.04);
+  const kx=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),ky=(keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0);if(kx||ky){cur.x+=kx*dt*2.5;cur.y+=ky*dt*2.5}else{const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(P.x,P.y),C);const h=new THREE.Vector3();if(rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),0),h)){cur.x=h.x;cur.y=h.y}}
+  if(cutting){const lx0=cur.x-blk.position.x,ly0=cur.y-blk.position.y;const ca=Math.cos(-ang),sa=Math.sin(-ang);const lx=lx0*ca-ly0*sa,ly=lx0*sa+ly0*ca;let n=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=idx(i,j);if(!grid[k])continue;if(Math.hypot(uv(i)*2.4-lx,-uv(j)*2.4-ly)<.2){grid[k]=0;n++}}if(n){sync();if(Math.random()<.5)beep(1500+Math.random()*500,.02,'sawtooth',.02)}}
+  if(time<=0)finish();hud.textContent='Level '+level+'   ·   Match '+Math.round(accuracy()*100)+'%   ·   Score '+score+'   ·   '+Math.ceil(time)+' s'}
+ blk.rotation.z=ang;tipM.position.set(cur.x,cur.y,.4);tipM.material.color.set(cutting?0xff3b30:0xffd23f);laser.position.set((cur.x-7)/2,cur.y,.4);laser.scale.set(1,1,Math.abs(cur.x+7)/10);laser.rotation.set(0,Math.PI/2,0);laser.visible=cutting;emitter.position.set(-7,cur.y,.4);
+ C.position.set(0,2,10);C.lookAt(0,2,0)});

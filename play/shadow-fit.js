@@ -1,0 +1,24 @@
+S.background=new THREE.Color(0x2a2138);R.shadowMap.enabled=true;
+S.add(new THREE.AmbientLight(0xffffff,.45));const lamp=new THREE.DirectionalLight(0xfff1d0,.9);lamp.position.set(0,0,10);lamp.target.position.set(0,0,-6);lamp.castShadow=true;lamp.shadow.mapSize.set(1024,1024);Object.assign(lamp.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});S.add(lamp,lamp.target);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(16,12),new THREE.MeshStandardMaterial({color:0xf3e8d8}));wall.position.z=-6;wall.receiveShadow=true;S.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,14),mat(0x6b4a6b));floor.rotation.x=-Math.PI/2;floor.position.set(0,-3,0);S.add(floor);
+const lampM=new THREE.Mesh(new THREE.CylinderGeometry(.6,.9,1,16),mat(0xffd23f,{emissive:0x6a5a00}));lampM.rotation.x=Math.PI/2;lampM.position.set(0,-2.4,8);S.add(lampM);
+let cubes=[],obj=null,ghost=null,q=new THREE.Quaternion(),tq=new THREE.Quaternion(),st='menu',lvl=0,moves=0,par=0;
+const AXV={x:new THREE.Vector3(1,0,0),y:new THREE.Vector3(0,1,0),z:new THREE.Vector3(0,0,1)};
+let raw=[];function poly(n){const c=[[0,0,0]],k=a=>a.join(',');const set=new Set([k(c[0])]);while(c.length<n){const b=c[Math.floor(Math.random()*c.length)];const d=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]][Math.floor(Math.random()*6)];const p=[b[0]+d[0],b[1]+d[1],b[2]+d[2]];if(!set.has(k(p))){set.add(k(p));c.push(p)}}const m=[0,1,2].map(i=>c.reduce((s,p)=>s+p[i],0)/n);raw=c.map(p=>p.slice());return c.map(p=>p.map((v,i)=>v-m[i]))}
+function sil(qq){const pts=raw.map(p=>{const v=new THREE.Vector3(...p).applyQuaternion(qq);return[Math.round(v.x),Math.round(v.y)]});const mx=Math.min(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1]));return[...new Set(pts.map(p=>(p[0]-mx)+','+(p[1]-my)))].sort().join('|')}
+function rotQ(qq,a){return new THREE.Quaternion().setFromAxisAngle(AXV[a],Math.PI/2).multiply(qq)}
+function bfs(target){const key=qq=>[qq.x,qq.y,qq.z,qq.w].map(v=>Math.round(v*100)).join(',');let fr=[new THREE.Quaternion()],seen=new Set([key(fr[0])]);for(let d=0;d<8;d++){for(const s of fr)if(sil(s)===target)return d;const nx=[];for(const s of fr)for(const a of ['x','y','z']){const n=rotQ(s,a);const k1=key(n),k2=key(new THREE.Quaternion(-n.x,-n.y,-n.z,-n.w));if(!seen.has(k1)&&!seen.has(k2)){seen.add(k1);nx.push(n)}}fr=nx}return 8}
+function build(){if(obj)S.remove(obj);if(ghost)S.remove(ghost);const n=Math.min(7,4+Math.floor(lvl/2));let tgt;for(let t=0;t<40;t++){cubes=poly(n);tgt=new THREE.Quaternion();const k=2+Math.floor(Math.random()*3);for(let i=0;i<k;i++)tgt=rotQ(tgt,['x','y','z'][Math.floor(Math.random()*3)]);if(sil(tgt)!==sil(new THREE.Quaternion()))break}
+ const col=[0xff5a5f,0x35e0ff,0x3dd68c,0xffd23f,0xb46cff][lvl%5];obj=new THREE.Group();cubes.forEach(p=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.96,.96,.96),mat(col,{roughness:.4}));m.position.set(...p);m.castShadow=true;obj.add(m)});S.add(obj);
+ ghost=new THREE.Group();cubes.forEach(p=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0x3dff8a,transparent:true,opacity:.35}));m.position.set(...p);ghost.add(m)});ghost.quaternion.copy(tgt);ghost.scale.set(1,1,.02);ghost.position.set(0,0,-5.9);
+ const gw=new THREE.Group();gw.add(ghost);S.add(gw);ghost.updateMatrixWorld();const flat=new THREE.Group();ghost.children.forEach(c=>{const wp=new THREE.Vector3();c.getWorldPosition(wp);const f=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x3dff8a,transparent:true,opacity:.35,depthWrite:false}));f.position.set(wp.x,wp.y,-5.95);flat.add(f)});S.remove(gw);ghost=flat;S.add(ghost);
+ const tsil=sil(tgt);obj.userData.t=tsil;q=new THREE.Quaternion();tq=q.clone();obj.quaternion.copy(q);moves=0;par=bfs(tsil);hudT()}
+function hudT(){hud.textContent='Level '+(lvl+1)+'   ·   Turns '+moves+'   ·   Fewest possible '+par}
+function turn(a){if(st!=='play')return;tq=rotQ(tq,a);moves++;beep(500,.05,'triangle',.05);hudT();if(sil(tq)===obj.userData.t){setTimeout(()=>{lvl++;MIV.score(lvl*100);beep(1046,.3,'triangle');st='won';show('Perfect shadow!',moves+' turns (fewest '+par+') · tap for the next shape');begin(()=>{st='play';build()})},500)}}
+btnBar([['↻ X',()=>turn('x'),'#ff5a5f'],['↻ Y',()=>turn('y'),'#3dd68c'],['↻ Z',()=>turn('z'),'#35e0ff']],'left:50%;transform:translateX(-50%);bottom:14px;justify-content:center');
+addEventListener('keydown',e=>{if(e.code==='KeyX'||e.code==='ArrowUp')turn('x');if(e.code==='KeyY'||e.code==='ArrowRight')turn('y');if(e.code==='KeyZ'||e.code==='ArrowLeft')turn('z')});
+function start(){lvl=0;st='play';build();MIV.start()}
+build();show('Shadow Fit','A lamp throws the shape\'s shadow on the wall. Turn the shape 90° at a time around X, Y or Z (buttons or X/Y/Z keys) until its shadow exactly fills the green outline.');begin(start);
+C.position.set(4.5,2.5,8);C.lookAt(0,0,-3);
+loop(dt=>{if(obj){obj.quaternion.slerp(tq,Math.min(1,dt*10))}});

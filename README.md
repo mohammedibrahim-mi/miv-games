@@ -4,7 +4,7 @@
 
 ## Deploy on Vercel
 
-The site is fully static and already built: `index.html` at the repo root, plus `covers/`, `vendor/` and `dev.jpg`.
+The site is fully static and already built: `index.html` at the repo root, plus `play/`, `covers/`, `vendor/` and `dev.jpg`.
 
 1. In Vercel, choose **Add New → Project** and import this repository.
 2. Framework preset: **Other**. Leave the build command and output directory empty (the root is served as-is).
@@ -17,6 +17,7 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 | Path | What it is |
 | --- | --- |
 | `index.html` | The built site (generated, do not edit by hand) |
+| `play/` | The engine and each game's code, fetched when a game is opened (generated, do not edit by hand) |
 | `covers/` | Cover art for every game |
 | `vendor/three.min.js` | Three.js r128 (MIT), fetched once by the site and inlined into each game frame |
 | `src/games/` | One file per game (129) |
@@ -32,7 +33,8 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 
 1. Edit files under `src/` or `data/`.
 2. Run `python3 tools/build.py --check` (the check needs Node.js; it syntax-checks every game).
-3. Commit the updated `index.html` with your changes. Vercel redeploys on push.
+   To try it locally, run `python3 -m http.server` in the repo root and open http://localhost:8000. Opening `index.html` straight from disk cannot load games.
+3. Commit the updated `index.html` and `play/` with your changes. Vercel redeploys on push.
 
 To add a game: create `src/games/<id>.js`, add a line to `data/games.txt`, add `covers/<id>.jpg`, then rebuild. For a new category, also add it to `CATS` in `src/portal/portal.js` and to `CAT_PAL` in `tools/make_cat_art.py`, then run that script.
 
