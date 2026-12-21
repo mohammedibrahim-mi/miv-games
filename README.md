@@ -21,7 +21,7 @@ The site is fully static and already built: `index.html` at the repo root, plus 
 | `covers/` | Cover art for every game |
 | `vendor/three.min.js` | Three.js r128 (MIT), fetched once by the site and inlined into each game frame |
 | `src/games/` | One file per game (129). A large game can be a folder instead: its `.js` files are joined in name order (see `palm-vice/`) |
-| `models/`, `images/` | Optional files for the Palm Vice hero, see below |
+| `models/`, `images/` | Optional files for the MIV City 7 hero, see below |
 | `src/archive/` | 89 games removed because their gameplay repeated another game; kept for reference |
 | `src/engine/` | Shared game engine (`kit.js`), genre kits (`cricket.js`, `neon.js`, `arcade.js`) and in-game styles (`kit.css`) |
 | `src/portal/` | Website shell: `head.html` (styles), `body.html` (markup), `portal.js` (logic) |
@@ -74,7 +74,9 @@ Racing games read keys through `NR.pad()` rather than naming key codes, so the e
 
 Game code runs inside a sandboxed iframe together with the engine. These engine names are reserved, so games must not redeclare them: `R S C P SH AC T0 keys hud msg mat top pedals fit pm shake paused muted MIV SAYEL CK NR AX`.
 
-### Palm Vice: your own hero
+### MIV City 7: your own hero
+
+MIV City 7: Chennai lives in `src/games/palm-vice/`. The id stays `palm-vice` so players keep their saves.
 
 The game ships with a built-in hero. Two optional files at the top of the repository replace parts of it. Without them nothing breaks.
 
